@@ -32,7 +32,7 @@
 # Gully Core SDK
 
 TypeScript tools for [Gully Core](https://gullycore.xyz), the shared liquidity core by Gully Labs, built on
-PancakeSwap Infinity's audited core. MIT licensed.
+the PancakeSwap Infinity core (forked). MIT licensed.
 
 | Package | What it is | npm |
 |---|---|---|
