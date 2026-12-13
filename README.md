@@ -1,3 +1,34 @@
+<!-- gully-header:start (generated: gully-labs/.github brand/readme, do not edit by hand) -->
+<a href="https://gullycore.xyz">
+  <picture>
+    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-core-sdk-dark-narrow.svg">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-core-sdk-light-narrow.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-core-sdk-dark.svg">
+    <img alt="Gully Core: gully-core-sdk. Build on Gully Core. SDK, CLI and app template for Gully Core on Anubis, Robinhood Chain, Base, BNB Chain, Kinetiq Elysium and Gully Chain Testnet." src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-core-sdk-light.svg" width="100%">
+  </picture>
+</a>
+
+<p align="center">
+  <a href="https://gullycore.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/site-dark.svg"><img alt="Website: gullycore.xyz" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/site-light.svg" height="40"></picture></a>
+  <a href="https://app.gullycore.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/app-dark.svg"><img alt="Open the Gully Core app" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/app-light.svg" height="40"></picture></a>
+  <a href="https://docs.gullycore.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/docs-dark.svg"><img alt="Docs" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/docs-light.svg" height="40"></picture></a>
+  <a href="https://x.com/gullycore"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/x-dark.svg"><img alt="Gully Core on X" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/x-light.svg" height="40"></picture></a>
+  <a href="https://github.com/gully-labs/gully-core-sdk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/github-dark.svg"><img alt="Gully Core SDK on GitHub" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/github-light.svg" height="40"></picture></a>
+  <a href="https://www.npmjs.com/package/@gullylabs/core-sdk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/npm-dark.svg"><img alt="@gullylabs/core-sdk on npm" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/npm-light.svg" height="40"></picture></a>
+</p>
+<p align="center">
+  <a href="https://www.npmjs.com/package/@gullylabs/core-sdk"><img alt="npm @gullylabs/core-sdk" src="https://img.shields.io/npm/v/%40gullylabs%2Fcore-sdk?color=FD7716&label=npm%20%40gullylabs%2Fcore-sdk"></a>
+  <a href="https://github.com/gully-labs/gully-core-sdk/blob/HEAD/LICENSE"><img alt="Licence" src="https://img.shields.io/github/license/gully-labs/gully-core-sdk?color=FD7716"></a>
+  <a href="https://github.com/gully-labs/gully-core-sdk/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/gully-labs/gully-core-sdk/actions/workflows/ci.yml/badge.svg"></a>
+</p>
+
+**What it is:** TypeScript tools for [Gully Core](https://gullycore.xyz): the SDK, the `gullycore` CLI and an app template for a DEX or a launchpad. MIT.  
+**Install:** `npm i @gullylabs/core-sdk viem`  
+**First call:** `npm create @gullylabs/core-app@latest my-app`: scaffold a DEX or a launchpad app
+
+---
+<!-- gully-header:end -->
+
 # Gully Core SDK
 
 TypeScript tools for [Gully Core](https://gullycore.xyz), the shared liquidity core by Gully Labs, built on
