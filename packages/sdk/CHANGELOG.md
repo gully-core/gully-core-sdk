@@ -3,6 +3,19 @@
 MIT. Source: <https://github.com/gully-labs/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
+## 0.6.0 (2026-12-14)
+
+- **Quick launch in one call**, `@gullylabs/core-sdk/launchpad`: `quickLaunch({ public, wallet }, { name, symbol, image, launcher })`
+  and `planQuickLaunch` (the same input, sends nothing). The launch is the Gully Core app's Quick launch: No tax, a
+  $3,000 opening market cap, one concentrated-range pool holding all 1,000,000,000 tokens, liquidity locked forever.
+  It reads the kit's limits, builds `createLaunch`, SIMULATES the exact transaction from the launcher and refuses to
+  send one that would revert. The plan carries the exact fee (`launchFeeWei`, `launchFeeUsd` where a live price
+  exists), a plain-words `summary` and the simulation result. Exports `QUICK_LAUNCH`, `QuickLaunchError`,
+  `quickLaunchSummary`, `quickLaunchErrorText`. No key handling: the wallet client is the caller's.
+- `examples/simple-launch/launch.ts`: the ten-line version, compiled and run by `test/examples.test.ts`; the docs
+  page "Launch a token" shows this file.
+- `test/fork/quickLaunch.fork.test.ts`: a fork test per chain (`GULLYCORE_FORK_TESTS=1`, off by default).
+
 ## 0.5.0 (2026-12-06)
 
 - **New entry point `@gullylabs/core-sdk/cairn`**: Cairn (Gully Oracle) price feeds on Kinetiq Elysium 99901, mainnet

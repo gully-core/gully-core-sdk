@@ -1,5 +1,12 @@
 # Changelog — `@gullylabs/core-cli`
 
+## 0.8.0 (2026-12-14)
+
+- **`gullycore launch --quick`**: the app's Quick launch from a terminal (No tax, $3,000 opening market cap, one locked
+  pool, 1,000,000,000 supply). Needs `--name` and `--symbol`; `--image ipfs://<cid>` is the icon. The review is plain
+  words with the cost in USD where a live price exists; the exact transaction is simulated first. `--dry-run` simulates
+  and never signs; sending asks you to type the ticker, or pass `--yes`. Needs `@gullylabs/core-sdk` 0.6.0.
+
 ## 0.7.0 (2026-12-08)
 
 - **`--json` on every command.** Every command, help screen, version, usage mistake and error prints exactly

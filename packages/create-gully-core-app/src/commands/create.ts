@@ -3,7 +3,7 @@
 
 import { relative } from "node:path";
 
-import { boolFlag, parseArgs, stringFlag, type ParsedArgs } from "../util/args.js";
+import { ArgError, boolFlag, parseArgs, stringFlag, type ParsedArgs } from "../util/args.js";
 import { bold, cyan, dim, info, step, warn } from "../util/log.js";
 import { ask, askChoice, isInteractive } from "../util/prompt.js";
 import {
@@ -15,6 +15,7 @@ import {
   type ResolveInput,
   type ScaffoldOptions,
 } from "../options.js";
+import { scaffoldLaunchPage } from "../launchTemplate.js";
 import { scaffold } from "../scaffold.js";
 import { CLI_VERSION } from "../version.js";
 
@@ -43,6 +44,8 @@ ${bold("Options")}
                            swap,pools,launchpad,splits,locks,airdrops.
                            dex = swap,pools,locks,airdrops; launchpad = launchpad,
                            splits,locks,airdrops; both = everything.
+  --template <app|launch>  app (default): the full DEX / Launchpad app. launch: a one-page launch site,
+                           name + ticker + icon in, one signature out (SDK quickLaunch). Takes --chain and --name.
   --name <string>          Product name shown in the UI. Defaults from the directory name.
   --package-manager <pm>   npm | pnpm | yarn | bun. Only affects the printed next steps.
   --yes                    Never prompt. Every unset option takes its default, and any
@@ -169,6 +172,15 @@ export async function runCreate(argv: readonly string[]): Promise<number> {
     info(CLI_VERSION);
     return 0;
   }
+
+  if (stringFlag(args, "template") === "launch") {
+    const r = await scaffoldLaunchPage({ directory: args.positionals[0] ?? "", chain: stringFlag(args, "chain"), appName: stringFlag(args, "name") });
+    step(`launch page on ${r.chainName} (${r.chainId}), ${r.filesWritten} files written`);
+    info(["", bold("Next"), `  cd ${relative(process.cwd(), r.directory) || "."}`, "  npm install", "  npm run dev", "", dim("No contracts were deployed and no transaction was sent. Your wallet signs; the page holds no key."), ""].join("\n"));
+    return 0;
+  }
+  const tpl = stringFlag(args, "template");
+  if (tpl !== undefined && tpl !== "app") throw new ArgError(`--template must be app or launch, received "${tpl}"`);
 
   const base: ResolveInput = {
     directory: args.positionals[0] ?? "",
