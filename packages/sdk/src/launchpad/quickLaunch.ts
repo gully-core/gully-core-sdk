@@ -37,7 +37,7 @@ import {
 } from "viem";
 
 import { defaultQuote, getDeployment, nativeValueAllowed, type GullyCoreDeployment } from "../deployments/index.js";
-import { formatUsdAmount, marketCapFromOpeningPrice, openingPriceFromMarketCap, resolveNativeUsd, type NativeUsdRate } from "../price/index.js";
+import { formatUsdAmount, marketCapFromOpeningPrice, openingPriceFromMarketCap, openingPriceFromNativeMarketCap, resolveNativeUsd, type NativeUsdRate } from "../price/index.js";
 import { LAUNCHPAD_KIT_V2_ABI, LAUNCH_LEGS_ABI } from "./generated/abi.js";
 import { PRESET, PRESET_PARAMS } from "./presets.js";
 import { LAUNCH_TOKEN_DECIMALS, buildLaunchV2, launchSplitBounds, type BuiltLaunchV2, type LaunchDraftV2 } from "./kitV2/build.js";
@@ -85,6 +85,11 @@ export interface QuickLaunchInput {
   readonly marketCapUsd?: number | undefined;
   /** The pool's quote. Default: the chain's own (`defaultQuote`): the native coin, or its ERC-20 where native is gas only. */
   readonly quote?: Address | undefined;
+  /**
+   * Opening market cap in whole units of the quote ("5" = 5 HYPE), for a chain with no live dollar price (Kinetiq Elysium
+   * today). Used only when no dollar price is available; the plan then shows no dollar figure anywhere.
+   */
+  readonly marketCapQuote?: string | undefined;
   /** Dollars per ONE whole quote unit, from a source the caller trusts. Default: the SDK's live resolver, or 1 for a dollar token. */
   readonly usd?: NativeUsdRate | undefined;
 }
@@ -204,19 +209,23 @@ export async function planQuickLaunch(client: PublicClient, input: QuickLaunchIn
 
   const capUsd = input.marketCapUsd ?? QUICK_LAUNCH.openingCapUsd;
   if (!(capUsd > 0)) fail("The opening market cap must be above zero.");
-  if (rate === null) {
+  let price: bigint;
+  if (rate !== null) {
+    price = openingPriceFromMarketCap({
+      usdTarget: { amount: BigInt(Math.round(capUsd * 100)), decimals: 2 },
+      totalSupply: supply,
+      tokenDecimals: LAUNCH_TOKEN_DECIMALS,
+      quoteUsd: rate,
+      quoteDecimals: quote.decimals,
+    });
+  } else if (input.marketCapQuote !== undefined && /^\d+(\.\d+)?$/.test(input.marketCapQuote.trim()) && Number(input.marketCapQuote) > 0) {
+    price = openingPriceFromNativeMarketCap({ quoteTarget: parseUnits(input.marketCapQuote.trim(), quote.decimals), totalSupply: supply, tokenDecimals: LAUNCH_TOKEN_DECIMALS });
+  } else {
     fail(
       `There is no live dollar price for ${quote.symbol} on ${deployment.name}, so a dollar market cap cannot be turned into a price. ` +
-        `Pass usd: { answer, answerDecimals } from a price you trust.`,
+        `Pass marketCapQuote (whole ${quote.symbol}, for example "5") or usd: { answer, answerDecimals } from a price you trust.`,
     );
   }
-  const price = openingPriceFromMarketCap({
-    usdTarget: { amount: BigInt(Math.round(capUsd * 100)), decimals: 2 },
-    totalSupply: supply,
-    tokenDecimals: LAUNCH_TOKEN_DECIMALS,
-    quoteUsd: rate,
-    quoteDecimals: quote.decimals,
-  });
   if (price === 0n) fail("That market cap is below one raw unit of the quote per token at this supply. Raise it.");
 
   const meta = input.metadataURI ?? encodeInlineTokenMetadataURI({
@@ -279,7 +288,7 @@ export async function planQuickLaunch(client: PublicClient, input: QuickLaunchIn
   const nativeSymbol = deployment.nativeCurrency.symbol;
   const feeUsd = nativeRate === null || built.value === 0n ? null : usdOfWei(built.value, nativeRate, deployment.nativeCurrency.decimals);
   const capQuote = formatPrice(price * (supply / 10n ** BigInt(LAUNCH_TOKEN_DECIMALS)), quote.decimals);
-  const capUsdText = formatUsdAmount(marketCapFromOpeningPrice({ price, totalSupply: supply, tokenDecimals: LAUNCH_TOKEN_DECIMALS, quoteUsd: rate, quoteDecimals: quote.decimals }));
+  const capUsdText = rate === null ? null : formatUsdAmount(marketCapFromOpeningPrice({ price, totalSupply: supply, tokenDecimals: LAUNCH_TOKEN_DECIMALS, quoteUsd: rate, quoteDecimals: quote.decimals }));
   const plan: QuickLaunchPlan = {
     chainId,
     chainName: deployment.name,

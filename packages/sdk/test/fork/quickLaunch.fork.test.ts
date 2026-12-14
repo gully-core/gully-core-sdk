@@ -22,6 +22,8 @@ import { planQuickLaunch, quickLaunch } from "../../src/launchpad/quickLaunch.js
 const ON = process.env["GULLYCORE_FORK_TESTS"] === "1" && spawnSync("anvil", ["--version"], { stdio: "ignore" }).status === 0;
 const WANT = (process.env["GULLYCORE_FORK_CHAINS"] ?? "8453,56,4663,99901,6714").split(",").map((s) => Number(s.trim()));
 const DEV_KEY: Hex = "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
+/** A chain with no live dollar price opens at a cap in its own quote (whole units). */
+const CAP_QUOTE: Readonly<Record<number, string>> = { 99901: "100" };
 const IMAGE = "ipfs://bafkreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy";
 
 let port = 18_600;
@@ -94,12 +96,12 @@ describe.skipIf(!ON)("quick launch on a fork of each chain", () => {
       const publicClient = createPublicClient({ chain, transport: http(f.url, { timeout: 240_000, retryCount: 0 }) });
       const walletClient = createWalletClient({ chain, account, transport: http(f.url, { timeout: 240_000, retryCount: 0 }) });
 
-      const plan = await planQuickLaunch(publicClient, { name: "Mochi", symbol: "mochi", image: IMAGE, launcher: account.address });
+      const plan = await planQuickLaunch(publicClient, { name: "Mochi", symbol: "mochi", image: IMAGE, launcher: account.address, ...(CAP_QUOTE[chainId] !== undefined ? { marketCapQuote: CAP_QUOTE[chainId] } : {}) });
       console.log(`${d.name} (${chainId}) fee ${plan.launchFeeWei} wei ${plan.nativeSymbol} = ${plan.launchFeeUsd === null ? "no USD price" : "$" + plan.launchFeeUsd}; cap ${plan.openingCap.usd ?? plan.openingCap.quote}; quote ${plan.quote.symbol}; sim ${plan.simulation.ok ? "ok" : plan.simulation.error}`);
       expect(plan.simulation.ok, plan.simulation.error).toBe(true);
       expect(plan.issues.filter((i) => i.severity === "error")).toEqual([]);
 
-      const r = await quickLaunch({ public: publicClient, wallet: walletClient }, { name: "Mochi", symbol: "mochi", image: IMAGE, launcher: account.address });
+      const r = await quickLaunch({ public: publicClient, wallet: walletClient }, { name: "Mochi", symbol: "mochi", image: IMAGE, launcher: account.address, ...(CAP_QUOTE[chainId] !== undefined ? { marketCapQuote: CAP_QUOTE[chainId] } : {}) });
       expect(r.receipt.status).toBe("success");
       const [name, symbol, supply] = await Promise.all([
         publicClient.readContract({ address: r.token, abi: erc20Abi, functionName: "name" }),

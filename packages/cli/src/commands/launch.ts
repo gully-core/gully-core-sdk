@@ -764,6 +764,7 @@ async function runQuickLaunch(a: QuickArgs): Promise<number> {
       userSalt: salt,
       ...(image !== undefined ? { image } : {}),
       ...(capUsd !== undefined ? { marketCapUsd: capUsd } : {}),
+      ...(cmd.str("market-cap") !== undefined ? { marketCapQuote: cmd.str("market-cap") } : {}),
       ...(quoteFlag !== undefined && isAddress(quoteFlag) ? { quote: getAddress(quoteFlag) } : {}),
       ...(cmd.str("description") !== undefined ? { description: cmd.str("description") } : {}),
       ...(cmd.str("website") !== undefined ? { website: cmd.str("website") } : {}),
