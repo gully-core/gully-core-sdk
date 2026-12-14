@@ -52,8 +52,11 @@ describe("examples/simple-launch", () => {
   });
 
   it("stops with a plain sentence on an empty name, before touching the wallet", { timeout: 60_000 }, async () => {
-    const specifier = "../../../examples/simple-launch/launch.js"; // a variable: tsc must not pull the example into this package
-    const { launchToken } = (await import(/* @vite-ignore */ specifier)) as { launchToken: (...a: unknown[]) => Promise<unknown> };
+    // import.meta.glob: vite loads (and aliases) the file, while tsc never pulls the example into this package
+    const files = (import.meta as unknown as { glob: (p: string) => Record<string, () => Promise<unknown>> }).glob("../../../examples/simple-launch/launch.ts");
+    const load = Object.values(files)[0];
+    if (load === undefined) throw new Error("examples/simple-launch/launch.ts not found");
+    const { launchToken } = (await load()) as { launchToken: (...a: unknown[]) => Promise<unknown> };
     const sendTransaction = vi.fn();
     const wallet = { account: { address: "0x00000000000000000000000000000000000000aa" }, sendTransaction } as never;
     const pub = { chain: { id: 8453 } } as never;
