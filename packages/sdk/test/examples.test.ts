@@ -52,7 +52,8 @@ describe("examples/simple-launch", () => {
   });
 
   it("stops with a plain sentence on an empty name, before touching the wallet", { timeout: 60_000 }, async () => {
-    const { launchToken } = await import("../../../examples/simple-launch/launch.js");
+    const specifier = "../../../examples/simple-launch/launch.js"; // a variable: tsc must not pull the example into this package
+    const { launchToken } = (await import(/* @vite-ignore */ specifier)) as { launchToken: (...a: unknown[]) => Promise<unknown> };
     const sendTransaction = vi.fn();
     const wallet = { account: { address: "0x00000000000000000000000000000000000000aa" }, sendTransaction } as never;
     const pub = { chain: { id: 8453 } } as never;
