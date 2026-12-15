@@ -42,6 +42,8 @@ export * from "./params.js";
 export * from "./tickMath.js";
 /* LaunchpadKitV2: address prediction, leg keys, CL ranges, Bin shapes, fees, validation. */
 export * from "./kitV2/index.js";
+/* One-call launch with the app's Quick launch defaults: plan + simulate, then send. */
+export * from "./quickLaunch.js";
 
 /** Launchpad ABIs re-exported under short names, matching `events`' `EventAbis`. */
 export const LaunchpadAbis = {

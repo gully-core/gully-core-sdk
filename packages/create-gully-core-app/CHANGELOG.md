@@ -1,5 +1,11 @@
 # Changelog — `@gullylabs/create-core-app`
 
+## 0.6.0 (2026-12-14)
+
+- **`--template launch`**: a one-page launch site (name, ticker and icon in, a plain review, one wallet signature out) on
+  the SDK's `quickLaunch`. `npx @gullylabs/create-core-app my-launch --template launch --chain base`. The default
+  template (DEX / Launchpad / both) is unchanged.
+
 ## 0.5.0 (2026-12-06)
 
 - The template installs `@gullylabs/core-sdk` ^0.5.0 (0.4.x was never published).

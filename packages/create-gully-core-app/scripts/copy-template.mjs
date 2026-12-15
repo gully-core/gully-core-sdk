@@ -57,3 +57,17 @@ if (!existsSync(join(to, "gullycore.config.ts"))) {
 }
 
 console.log(`copy-template: template -> dist${sep}template`);
+
+// The one-page launch template (--template launch).
+const launchFrom = join(pkgRoot, "template-launch");
+const launchTo = join(pkgRoot, "dist", "template-launch");
+if (!existsSync(launchFrom)) {
+  console.error(`copy-template: nothing at ${launchFrom}`);
+  process.exit(1);
+}
+await rm(launchTo, { recursive: true, force: true });
+await cp(launchFrom, launchTo, {
+  recursive: true,
+  filter: (src) => !src.split(sep).some((s) => IGNORED_DIRS.has(s)) && !IGNORED_FILES.has(src.split(sep).pop()),
+});
+console.log(`copy-template: template-launch -> dist${sep}template-launch`);
