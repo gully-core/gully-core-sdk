@@ -74,10 +74,10 @@ export const SITE_SPEC: CommandSpec = {
     salt: { kind: "string", describe: "32-byte salt (default: derived from the name)", placeholder: "<0x…>" },
   },
   examples: [
-    "gullycore site create --chain gully-testnet",
-    "gullycore site create --chain gully-testnet --kind dex --name 'Frog Swap' --dex-fee 0.3 --keystore me.json --yes",
-    "gullycore site edit 0x… --chain gully-testnet --lp-share 10 --keystore me.json",
-    "gullycore site show 0x… --chain gully-testnet --json",
+    "gullycore site create --chain base",
+    "gullycore site create --chain base --kind dex --name 'Frog Swap' --dex-fee 0.3 --keystore me.json --yes",
+    "gullycore site edit 0x… --chain base --lp-share 10 --keystore me.json",
+    "gullycore site show 0x… --chain base --json",
   ],
 };
 

@@ -7,7 +7,7 @@ import type { Address } from "viem";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { commandTree } from "../src/commands/completion.js";
-import { STOCKS_SPECS, STOCK_NOTICE, STOCK_QUOTE_CHAINS, STOCK_TRADE_CHAIN, gapText, runStocks, runStocksList, runStocksQuote, runStocksSwap, runStocksVenues, stockFeeText, usdText } from "../src/commands/stocks.js";
+import { STOCKS_SPECS, STOCK_NOTICE, STOCK_QUOTE_CHAINS, STOCK_TRADE_CHAINS, gapText, runStocks, runStocksList, runStocksQuote, runStocksSwap, runStocksVenues, stockFeeText, usdText } from "../src/commands/stocks.js";
 import { buildPoolSwap } from "../src/lib/callpath.js";
 import { EXIT } from "../src/util/log.js";
 import { BOOK, KEY, SENDER, TOKEN_A, TOKEN_B, stockChain, throwawayKeystore } from "./helpers/fixture.js";
@@ -128,9 +128,11 @@ describe("gullycore stocks: shape and words", () => {
     expect((await capture(() => runStocks([]))).code).toBe(EXIT.USAGE);
     await expect(capture(() => runStocks(["short"]))).rejects.toMatchObject({ exitCode: EXIT.USAGE });
   });
-  it("the one chain a stock may be traded on is the test network, and it is one of the quote chains", () => {
-    expect(STOCK_TRADE_CHAIN).toBe(485590);
-    expect([...STOCK_QUOTE_CHAINS].sort()).toEqual([4663, 485590, 56, 8453].sort());
+  it("a stock may be traded only on a test network that is also a quote chain; never on a mainnet", () => {
+    /* Shipped: no trade chain (Gully Chain Testnet 485590 is retired); the test setup registers that record again. */
+    for (const id of STOCK_TRADE_CHAINS) expect(STOCK_QUOTE_CHAINS).toContain(id);
+    for (const id of [4663, 56, 8453]) expect(STOCK_QUOTE_CHAINS).toContain(id);
+    for (const id of [4663, 56, 8453, 1]) expect(STOCK_TRADE_CHAINS).not.toContain(id);
   });
   it("dollars, gaps and fees read plainly", () => {
     expect(usdText(1234.5)).toBe("$1,234.50");

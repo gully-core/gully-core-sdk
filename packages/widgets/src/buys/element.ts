@@ -9,7 +9,7 @@
  * ```
  *
  * Attributes (see `./model.ts` `parseBuysAttributes` for every default):
- *   chain    chain id (8453, 56, 4663, 99901, 6714, 485590)
+ *   chain    chain id (8453, 56, 4663, 99901, 6714)
  *   token    the token's address (every Gully Core pool of it on the chain), or
  *   pool     one pool id (bytes32)
  *   layout   `feed` (card list, default) | `strip` (one bar across the page) | `toast` (corner pop-ups)
@@ -154,7 +154,7 @@ export const BUYS_CSS = `
 }
 `;
 
-const CHAIN_NAMES: Readonly<Record<number, string>> = { 8453: "Base", 56: "BNB Chain", 4663: "Robinhood Chain", 99901: "Kinetiq Elysium", 6714: "Anubis", 485590: "Gully Chain Testnet" };
+const CHAIN_NAMES: Readonly<Record<number, string>> = { 8453: "Base", 56: "BNB Chain", 4663: "Robinhood Chain", 99901: "Kinetiq Elysium", 6714: "Anubis" };
 
 const TOAST_MS = 9_000;
 const MAX_TOASTS = 3;

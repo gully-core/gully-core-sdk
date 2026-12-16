@@ -36,7 +36,7 @@ import { EXIT, UsageError, UserError } from "../util/log.js";
  * The chains Gully Core is planned on, in order. Only the address book says which of them are live: this
  * list is what `gullycore chain list` walks, so a planned chain with no record shows as that.
  */
-export const CHAIN_TARGETS: readonly number[] = [485590, 6714, 4663, 8453, 56, 99901, 999];
+export const CHAIN_TARGETS: readonly number[] = [6714, 4663, 8453, 56, 99901, 999];
 
 /** One line a chain needs beside its name. */
 export const CHAIN_NOTES: Readonly<Record<number, string>> = {
@@ -63,8 +63,6 @@ function chainAliases(): Map<string, number> {
   }
   add("hyperliquid", 999);
   add("bnb", 56);
-  add("testnet", 485590);
-  add("gully", 485590);
   return out;
 }
 
@@ -169,7 +167,7 @@ export interface ChainOptions {
 export function resolveChain(opts: ChainOptions): ChainContext {
   const env = opts.env ?? process.env;
   if (opts.chain === undefined) {
-    throw new UsageError("--chain is required", "e.g. --chain gully-testnet, or a chain id; gullycore config set network <chain> sets a default");
+    throw new UsageError("--chain is required", "e.g. --chain base, or a chain id; gullycore config set network <chain> sets a default");
   }
   const chainId = parseChain(opts.chain);
   const base = getDeployment(chainId);
@@ -270,7 +268,7 @@ export function firstLine(text: string): string {
 
 /** Common flags every chain-touching command takes. */
 export const CHAIN_FLAGS = {
-  chain: { kind: "string", describe: "chain name or id (gully-testnet, 485590, …); else the network setting", placeholder: "<chain>" },
+  chain: { kind: "string", describe: "chain name or id (base, 8453, …); else the network setting", placeholder: "<chain>" },
   network: { kind: "string", describe: "the same as --chain", placeholder: "<chain>" },
   rpc: { kind: "string", describe: "your own RPC URL(s), comma list; else GULLYCORE_RPC_<chainId>; else the public endpoints. A given RPC is used alone, never mixed with public ones", placeholder: "<url>" },
   deployment: {

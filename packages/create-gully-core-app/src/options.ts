@@ -27,7 +27,6 @@ export const SUPPORTED_CHAINS: ReadonlyMap<number, string> = new Map<number, str
   [4663, "Robinhood Chain"],
   [99901, "Kinetiq Elysium"],
   [6714, "Anubis Network"],
-  [485590, "Gully Chain Testnet"],
 ]);
 
 /**
@@ -50,9 +49,6 @@ const CHAIN_ALIASES: ReadonlyMap<string, number> = new Map([
   ["99901", 99901],
   ["anubis", 6714],
   ["6714", 6714],
-  ["gullytestnet", 485590],
-  ["testnet", 485590],
-  ["485590", 485590],
   ["bnb", 56],
   ["bsc", 56],
   ["binance", 56],

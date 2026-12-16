@@ -79,8 +79,8 @@ Team splits, locks and airdrops (multisend and Merkle drops).
 ## Shared core, not a full fork
 
 The tenant does **not** deploy `Vault`, `CLPoolManager` or `BinPoolManager`. Their
-pools live in the core Gully Core deploys and verifies on the chosen chain: Anubis
-(6714) or Gully Chain Testnet (485590), as recorded in the `@gullylabs/core-sdk`
+pools live in the core Gully Core deploys and verifies on the chosen chain: Base
+(8453), BNB Chain (56), Robinhood Chain (4663), Kinetiq Elysium (99901) or Anubis (6714), as recorded in the `@gullylabs/core-sdk`
 address book. A chain the book does not record is refused
 by the scaffolder with that list; nothing is "coming soon" that Gully Core has not
 announced.
@@ -231,7 +231,7 @@ marker comment is gone, and `scaffold()` fails loudly if any marker survives.
 
 | Flag | Meaning |
 |---|---|
-| `--chain <name\|id>` | `base` / `8453`, `bnb` / `bsc` / `56`, `robinhood` / `4663`, `elysium` / `99901`, `anubis` / `6714`, `gully-testnet` / `485590`. Required. The list is the SDK address book's; `test/scaffold.test.ts` keeps the two in step. |
+| `--chain <name\|id>` | `base` / `8453`, `bnb` / `bsc` / `56`, `robinhood` / `4663`, `elysium` / `99901`, `anubis` / `6714`. Required. The list is the SDK address book's; `test/scaffold.test.ts` keeps the two in step. |
 | `--fee-wallet <address>` | Where the front end's swap fee is paid. Required when `--fee-bps > 0`. |
 | `--fee-bps <n>` | Fee in basis points of the swap **output**, `0..100`. Default `0`. |
 | `--features <set>` | `dex` (swap, pools, locks, airdrops), `launchpad` (launchpad, splits, locks, airdrops), `both` (everything), or a comma list of `swap,pools,launchpad,splits,locks,airdrops`. |

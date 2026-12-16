@@ -660,21 +660,6 @@ export const CHAIN_RPCS = {
       { url: 'https://base-sepolia-rpc.publicnode.com', latencyMs: 162, eip1153: true },
     ],
   },
-  /* Gully Chain Testnet (485590): an Arbitrum Orbit L3 (Nitro v3.12.1, ArbOS 51) settling to Arbitrum Sepolia, ETH gas.
-     Gully Core's testnet target from 2026-10-25. Read
-     2026-10-25 from testnet-rpc.gullychain.xyz: eth_chainId 485590, genesis 0x32f58173…9ea8, TSTORE+TLOAD and PUSH0
-     pass. ONE public endpoint exists (Gully's own; a keyed provider is the operator's, via GULLYCORE_RPC_485590), so
-     the chain is in SINGLE_ENDPOINT_CHAINS. eth_getLogs serves at most 30,000 blocks per request (LOG_RANGE_LIMITS). CLOCK: Nitro, so the EVM's block.number is the PARENT chain's
-     (Arbitrum Sepolia's, which is itself Ethereum Sepolia's: 11,992,816 while eth_blockNumber read 189);
-     ArbSys(0x64).arbBlockNumber() returns the L3 block. Blocks are produced only when transactions arrive. */
-  gullyTestnet: {
-    chainId: 485590,
-    name: 'Gully Chain Testnet',
-    supportsEip1153: true,
-    endpoints: [
-      { url: 'https://testnet-rpc.gullychain.xyz', latencyMs: 190, eip1153: true },
-    ],
-  },
   stableTestnet: {
     chainId: 2201,
     name: 'Stable Testnet',
@@ -734,7 +719,7 @@ export type ChainKey = keyof typeof CHAIN_RPCS
  * unreachable to us whenever that one host is. Treat a self-hosted or paid node via
  * `GULLYCORE_RPC_6714` as a REQUIREMENT there, not an optimisation.
  */
-export const SINGLE_ENDPOINT_CHAINS: readonly ChainKey[] = ['anubis', 'gullyTestnet', 'elysium']
+export const SINGLE_ENDPOINT_CHAINS: readonly ChainKey[] = ['anubis', 'elysium']
 
 /**
  * Chains carrying FEWER than the five-endpoint target.
@@ -760,8 +745,6 @@ export const THIN_ENDPOINT_CHAINS: readonly ChainKey[] = [
   'stableTestnet',
   // 4 since 2026-09-26: xrpc.cl/sepolia removed for answering getLogs with an empty list.
   'sepolia',
-  // One endpoint (Gully's own), 2026-10-25: also in SINGLE_ENDPOINT_CHAINS.
-  'gullyTestnet',
   // One endpoint (Kinetiq's own), 2026-11-09: also in SINGLE_ENDPOINT_CHAINS.
   'elysium',
 ]
@@ -914,9 +897,6 @@ export const LOG_RANGE_LIMITS: Readonly<Record<string, number>> = {
   /* Robinhood, 2026-10-11: the official RPC answered 10,000,002 blocks and refused 20,000,000
      with -32602 "only 10000000 are allowed"; 10,000,000 is its stated limit. */
   "https://rpc.mainnet.chain.robinhood.com": 10_000_000,
-  /* Gully Chain Testnet, 2026-10-25: blocks 0..29,999 passed the range check and 0..30,000 answered -32012 "getLogs
-     request exceeded max allowed range" (details.maxAllowedRange 30000); 30,000 is its stated limit. */
-  "https://testnet-rpc.gullychain.xyz": 30_000,
   /* Anubis, 2026-11-07: a span of 5,000 answered and 5,001 returned -32000 "exceed maximum block range: 5000". */
   "https://rpc.anubispace.org": 5_000,
   /* Kinetiq Elysium, Kinetiq's own RPC, 2026-11-09 17:20 UTC (from a Gully server): with an address filter 10,000 / 100,000 /

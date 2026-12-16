@@ -1,5 +1,9 @@
 # Changelog — `@gullylabs/create-core-app`
 
+## Unreleased
+
+- Gully Chain Testnet (485590, `gully-testnet`) is retired and no longer accepted by `--chain`.
+
 ## 0.6.0 (2026-12-14)
 
 - **`--template launch`**: a one-page launch site (name, ticker and icon in, a plain review, one wallet signature out) on

@@ -37,12 +37,12 @@ describe("attributes", () => {
     expect(p.attrs).toMatchObject({ chainId: 8453, layout: "feed", theme: "dark", sells: false, stepUsd: 10, emoji: "🟢", limit: 10, rpc: null, api: "https://app.gullycore.xyz/v1", site: "https://app.gullycore.xyz", pollSeconds: 15 });
     expect(p.attrs.target).toEqual({ kind: "token", token: TOKEN });
   });
-  it("testnet reads the testnet API and app; a pool attribute wins over token", () => {
-    const p = parseBuysAttributes(attrs({ chain: "485590", token: TOKEN, pool: POOL, layout: "STRIP", theme: "system", sells: "", step: "2.5", emoji: "🐸🐸🐸", limit: "99", corner: "top-left", poll: "1" }));
+  it("a pool attribute wins over token; every chain reads the app API and app", () => {
+    const p = parseBuysAttributes(attrs({ chain: "8453", token: TOKEN, pool: POOL, layout: "STRIP", theme: "system", sells: "", step: "2.5", emoji: "🐸🐸🐸", limit: "99", corner: "top-left", poll: "1" }));
     expect(p.ok).toBe(true);
     if (!p.ok) return;
     expect(p.attrs.target).toEqual({ kind: "pool", poolId: POOL });
-    expect(p.attrs).toMatchObject({ layout: "strip", theme: "auto", sells: true, stepUsd: 2.5, emoji: "🐸🐸", limit: 50, corner: "top-left", pollSeconds: 5, api: "https://testnet.gullycore.xyz/v1", site: "https://testnet.gullycore.xyz" });
+    expect(p.attrs).toMatchObject({ layout: "strip", theme: "auto", sells: true, stepUsd: 2.5, emoji: "🐸🐸", limit: 50, corner: "top-left", pollSeconds: 5, api: "https://app.gullycore.xyz/v1", site: "https://app.gullycore.xyz" });
   });
   it("refuses a missing chain, an unknown chain, a bad token, a bad pool, and nothing to follow", () => {
     expect(parseBuysAttributes(attrs({ token: TOKEN })).ok).toBe(false);
@@ -58,10 +58,10 @@ describe("attributes", () => {
     expect(p.ok && p.attrs.rpc).toBe("https://r.example");
   });
   it("every served chain has an API, an app and a keyless RPC", () => {
-    for (const id of [8453, 56, 4663, 99901, 6714, 485590]) {
+    for (const id of [8453, 56, 4663, 99901, 6714]) {
       expect(parseBuysAttributes(attrs({ chain: String(id), token: TOKEN })).ok).toBe(true);
       expect(keylessRpcFor(id)).toBe(`https://rpc.gullyrpc.xyz/gullychain/evm/${id}`);
-      expect(apiBaseFor(id)).toMatch(/^https:\/\/(app|testnet)\.gullycore\.xyz\/v1$/);
+      expect(apiBaseFor(id)).toBe("https://app.gullycore.xyz/v1");
       expect(txUrl(id, `0x${"ab".repeat(32)}`)).toMatch(/^https:\/\/.+\/tx\/0xab/);
     }
     expect(txUrl(99901, `0x${"ab".repeat(32)}`)).toBe(`https://elysium.kinetiq.xyz/explorer/tx/0x${"ab".repeat(32)}`);
@@ -180,7 +180,7 @@ describe("figures", () => {
   });
   it("links: the app's token page with the chain key, the chain's explorer", () => {
     expect(tokenPageUrl("https://app.gullycore.xyz/", 8453, TOKEN)).toBe(`https://app.gullycore.xyz/tokens/${TOKEN}?net=base`);
-    expect(tokenPageUrl("https://testnet.gullycore.xyz", 485590, TOKEN)).toBe(`https://testnet.gullycore.xyz/tokens/${TOKEN}?net=gullyTestnet`);
+    expect(parseBuysAttributes(attrs({ chain: "485590", token: TOKEN })).ok).toBe(false);
   });
 });
 

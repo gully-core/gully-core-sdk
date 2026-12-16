@@ -58,7 +58,7 @@ export const ORACLE_POOL_SPEC: CommandSpec = {
   usage: "gullycore oracle pool <poolId> [--window <seconds>] --chain <chain>",
   bytes32Positional: true,
   flags: { ...CHAIN_FLAGS, ...API_FLAGS, window: { kind: "string", describe: "the averaging window, seconds (the oracle's minimum to 86400)", placeholder: "<seconds>", defaultLabel: "1800" } },
-  examples: ["gullycore oracle pool 0x… --chain gully-testnet", "gullycore oracle pool 0x… --window 3600 --chain gully-testnet --json"],
+  examples: ["gullycore oracle pool 0x… --chain base", "gullycore oracle pool 0x… --window 3600 --chain base --json"],
 };
 
 export const ORACLE_SPECS = [ORACLE_FEEDS_SPEC, ORACLE_READ_SPEC, ORACLE_POOL_SPEC];

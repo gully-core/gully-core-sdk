@@ -31,8 +31,8 @@ import type { GullyCoreChainId } from "@gullylabs/core-sdk";
  *
  * Aliased from the SDK rather than written out, so this union cannot fall
  * behind the address book it indexes: Base (8453), BNB Chain (56), Robinhood
- * Chain (4663), Kinetiq Elysium (99901), Anubis Network (6714) and Gully Chain
- * Testnet (485590) as this template ships.
+ * Chain (4663), Kinetiq Elysium (99901) and Anubis Network (6714) as this
+ * template ships.
  */
 export type SupportedChainId = GullyCoreChainId;
 

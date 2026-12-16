@@ -69,7 +69,7 @@ export const LAUNCHPAD_EARNINGS_SPEC: CommandSpec = {
   summary: "what an address can withdraw now from launches: launch fees, LP fees, trading fees and creator tax",
   usage: "gullycore launchpad earnings --account <address> --chain <chain> [--launchpad <address>] [--from-block <n>]",
   flags: { ...CHAIN_FLAGS, account: { kind: "string", describe: "the address that earned: a Launchpad's fee wallet or a creator", placeholder: "<address>" }, ...SCAN_FLAGS },
-  examples: ["gullycore launchpad earnings --account 0x… --launchpad 0x… --chain gully-testnet --json"],
+  examples: ["gullycore launchpad earnings --account 0x… --launchpad 0x… --chain base --json"],
 };
 
 export const LAUNCHPAD_CLAIM_SPEC: CommandSpec = {
@@ -77,7 +77,7 @@ export const LAUNCHPAD_CLAIM_SPEC: CommandSpec = {
   summary: "withdraw everything the sender earned from launches, one call per balance, each simulated first",
   usage: "gullycore launchpad claim --chain <chain> [--launchpad <address>] [--from-block <n>] [signing]",
   flags: { ...CHAIN_FLAGS, ...SCAN_FLAGS, ...SIGNER_FLAGS },
-  examples: ["gullycore launchpad claim --launchpad 0x… --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore launchpad claim --launchpad 0x… --chain base --dry-run --from 0x…"],
 };
 
 export const LAUNCHPAD_SPECS = [LAUNCHPAD_REGISTER_SPEC, LAUNCHPAD_SETTINGS_SPEC, LAUNCHPAD_SHOW_SPEC, LAUNCHPAD_EARNINGS_SPEC, LAUNCHPAD_CLAIM_SPEC];

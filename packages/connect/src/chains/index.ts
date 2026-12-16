@@ -55,7 +55,6 @@ import {
   anubis,
   arcTestnet,
   base,
-  gullyChainTestnet,
   bsc,
   hyperEvm,
   ink,
@@ -73,7 +72,6 @@ import {
 export {
   anubis,
   arcTestnet,
-  gullyChainTestnet,
   base,
   bsc,
   hyperEvm,
@@ -116,7 +114,7 @@ export const GULLYCORE_MAINNET_CHAINS = [
  * Empty: Gully Core has no testnet deployment. See the header of this file for the
  * testnets that are unlisted and why their definitions were kept.
  */
-export const GULLYCORE_TESTNET_CHAINS = [gullyChainTestnet] as const satisfies readonly Chain[]
+export const GULLYCORE_TESTNET_CHAINS = [] as const satisfies readonly Chain[]
 
 /**
  * Every Gully Core target chain.
@@ -169,8 +167,8 @@ export const GULLYCORE_UNLISTED_CHAINS = [
    (Gully Chain mainnet and the rest follow their own deploys). */
 export const GULLYCORE_DEPLOYED_CHAIN_IDS: readonly number[] = GULLYCORE_CHAIN_IDS
 
-/** Default chain for a fresh session: Gully Chain Testnet. */
-export const GULLYCORE_DEFAULT_CHAIN: Chain = gullyChainTestnet
+/** Default chain for a fresh session: Base (the Gully Chain testnet 485590 is retired). */
+export const GULLYCORE_DEFAULT_CHAIN: Chain = base
 
 /** Lookup by id across the whole Gully Core list. */
 export function gullycoreChainById(chainId: number): Chain | undefined {

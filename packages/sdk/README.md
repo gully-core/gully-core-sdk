@@ -8,8 +8,8 @@
 
 TypeScript SDK for **Gully Core**: a hooks platform on its own Infinity-architecture core (Vault, CL and Bin pool managers) that Launchpads and DEXes ship on without deploying an AMM.
 
-**Live on Anubis (6714), Robinhood Chain (4663), Base (8453), BNB Chain (56), Kinetiq Elysium (99901) and
-Gully Chain Testnet (485590).** Every chain runs launch release 3 and fee controller V5. Every address ships
+**Live on Anubis (6714), Robinhood Chain (4663), Base (8453), BNB Chain (56) and Kinetiq Elysium
+(99901).** Every chain runs launch release 3 and fee controller V5. Every address ships
 in this package's address book, generated from the public deployment records in
 [gully-labs/gully-core](https://github.com/gully-labs/gully-core/tree/main/deployments) and checked against
 <https://gullycore.xyz/manifest.json>. MIT.
@@ -25,7 +25,6 @@ npm install @gullylabs/core-sdk viem
 | Base | 8453 | Live, source-verified | ETH | ETH |
 | BNB Chain | 56 | Live, source-verified | BNB | BNB |
 | Kinetiq Elysium | 99901 | Live, source-verified | HYPE | HYPE |
-| Gully Chain Testnet | 485590 | Live, source-verified (testnet) | ETH | ETH |
 
 HyperEVM (999) is planned and not deployed: `getDeployment(999)` returns `undefined`.
 
@@ -42,7 +41,7 @@ HyperEVM (999) is planned and not deployed: `getDeployment(999)` returns `undefi
 ## Quickstart
 
 Quote, swap, launch, create a Launchpad, lock. There are no pools on Anubis yet, so the quote and the
-swap need a pool you opened; on Gully Chain Testnet they work today. This listing is compiled by the
+swap need a pool you opened; on Base they work today. This listing is compiled by the
 test suite.
 
 ```ts
@@ -54,7 +53,7 @@ import {
 import { buildErc20Approve, buildTokenLock, readChainNow, readErc20Allowance, readFeeGate, timeLockSchedule, validateTokenLock } from "@gullylabs/core-sdk/lock";
 
 // Set up. Every address comes from the book. Never paste one.
-const chainId = 6714; // Anubis. Use 485590 for Gully Chain Testnet.
+const chainId = 6714; // Anubis. Use 8453 for Base.
 const book = requireDeployment(chainId);
 const client = createPublicClient({ transport: gullycoreTransport(chainId) });
 const wallet = createWalletClient({ transport: custom(provider) });
@@ -159,7 +158,7 @@ Gully Core is one shared liquidity core (a single Vault with concentrated-liquid
 managers) that Launchpads and DEXes build on instead of deploying their own AMM. The SDK is the
 typed way in:
 
-- **One address book.** `GULLYCORE_CHAIN_IDS` is `[6714, 485590]` (Anubis, Gully Chain Testnet);
+- **One address book.** `GULLYCORE_CHAIN_IDS` is `[56, 4663, 6714, 8453, 99901]`;
   `getDeployment(id)` returns every contract on that chain, `null` where one is not shipped, and the
   block to start log scans from.
 - **Cross-chain reads.** `readPadAcrossChains` asks each chain about a Launchpad or DEX by its
@@ -410,7 +409,7 @@ if (gullycore) {
   gullycore.deployedAtBlock;                    // start log scans here, not at genesis
 }
 
-for (const id of GULLYCORE_CHAIN_IDS) {         // 6714, 4663, 8453, 56, 99901, 485590
+for (const id of GULLYCORE_CHAIN_IDS) {         // 56, 4663, 6714, 8453, 99901
   const d = getDeployment(id)!;
   console.log(d.name, d.vault, explorerAddressUrl(id, d.vault));
 }

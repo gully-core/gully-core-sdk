@@ -260,12 +260,12 @@ Real-time buys of a token on any website, with no Telegram group tracking it and
 
 <gully-buys chain="8453" token="0x…token…" layout="feed"></gully-buys>
 <gully-buys chain="99901" token="0x…token…" layout="strip" theme="light"></gully-buys>
-<gully-buys chain="485590" token="0x…token…" layout="toast" sells></gully-buys>
+<gully-buys chain="6714" token="0x…token…" layout="toast" sells></gully-buys>
 ```
 
 | Attribute | |
 |---|---|
-| `chain` | 8453 Base, 56 BNB Chain, 4663 Robinhood Chain, 99901 Kinetiq Elysium, 6714 Anubis, 485590 Gully Chain Testnet |
+| `chain` | 8453 Base, 56 BNB Chain, 4663 Robinhood Chain, 99901 Kinetiq Elysium, 6714 Anubis |
 | `token` / `pool` | the token's address (every pool of it), or one pool id |
 | `layout` | `feed` (card list, default), `strip` (one bar across the page), `toast` (corner pop-ups; `corner` bottom-right, bottom-left, top-right, top-left) |
 | `sells` | present: sells shown too, in red; absent: buys only |

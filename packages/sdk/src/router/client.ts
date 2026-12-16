@@ -63,7 +63,6 @@ export type RouterErrorCode =
 export type GullyCoreRouterChainMode = "gully-core-pools-only" | "gully-core-and-other-venues";
 
 export const GULLYCORE_ROUTER_CHAINS: Readonly<Record<number, GullyCoreRouterChainMode>> = {
-  485590: "gully-core-pools-only",
   6714: "gully-core-pools-only",
   99901: "gully-core-pools-only",
   8453: "gully-core-and-other-venues",

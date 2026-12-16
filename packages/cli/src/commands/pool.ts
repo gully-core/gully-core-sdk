@@ -50,7 +50,7 @@ export const POOL_LIST_SPEC: CommandSpec = {
     token: { kind: "string", describe: "only pools holding this token", placeholder: "<address>" },
     "from-chain": { kind: "boolean", describe: "read the Initialize logs directly, skipping the API" },
   },
-  examples: ["gullycore pool list --chain gully-testnet", "gullycore pool list --chain 485590 --from-chain --json"],
+  examples: ["gullycore pool list --chain base", "gullycore pool list --chain 8453 --from-chain --json"],
 };
 
 export const POOL_INFO_SPEC: CommandSpec = {
@@ -59,7 +59,7 @@ export const POOL_INFO_SPEC: CommandSpec = {
   usage: "gullycore pool info <poolId> --chain <chain>",
   bytes32Positional: true,
   flags: { ...CHAIN_FLAGS, ...API_FLAGS },
-  examples: ["gullycore pool info 0x… --chain gully-testnet --json"],
+  examples: ["gullycore pool info 0x… --chain base --json"],
 };
 
 export const POOL_CREATE_SPEC: CommandSpec = {
@@ -78,7 +78,7 @@ export const POOL_CREATE_SPEC: CommandSpec = {
     "bin-step": { kind: "string", describe: "Bin step", placeholder: "<n>", defaultLabel: "10" },
     hook: { kind: "string", describe: "a hook contract; its bitmap is read from it", placeholder: "<address>" },
   },
-  examples: ["gullycore pool create --token-a WETH --token-b USDC.e --price 3500 --fee 0.3 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore pool create --token-a WETH --token-b USDC.e --price 3500 --fee 0.3 --chain base --dry-run --from 0x…"],
 };
 
 const HOOK_BITMAP_ABI = parseAbi(["function getHooksRegistrationBitmap() view returns (uint16)"]);

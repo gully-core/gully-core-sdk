@@ -85,7 +85,7 @@ export const ORDERS_PLACE_SPEC: CommandSpec = {
     tip: { kind: "string", describe: "left for whoever executes the fill, in the sold currency; default 0", placeholder: "<n>" },
     ...SIGNER_FLAGS,
   },
-  examples: ["gullycore orders place 0x<poolId> --sell WETH --amount 0.01 --price 2500 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore orders place 0x<poolId> --sell WETH --amount 0.01 --price 2500 --chain base --dry-run --from 0x…"],
 };
 
 export const ORDERS_LIST_SPEC: CommandSpec = {
@@ -93,7 +93,7 @@ export const ORDERS_LIST_SPEC: CommandSpec = {
   summary: "the limit orders an address placed: resting, filled (ready to withdraw), closed",
   usage: "gullycore orders list --maker <address> --chain <chain> [--from-block <n>]",
   flags: { ...CHAIN_FLAGS, maker: { kind: "string", describe: "the address that placed the orders", placeholder: "<address>" }, ...SCAN_FLAGS },
-  examples: ["gullycore orders list --maker 0x… --chain gully-testnet --json"],
+  examples: ["gullycore orders list --maker 0x… --chain base --json"],
 };
 
 export const ORDERS_CANCEL_SPEC: CommandSpec = {
@@ -101,7 +101,7 @@ export const ORDERS_CANCEL_SPEC: CommandSpec = {
   summary: "cancel a limit order that has not filled; everything it holds goes back (the maker only)",
   usage: "gullycore orders cancel <orderId> --chain <chain> [--to <address>] [signing]",
   flags: { ...CHAIN_FLAGS, to: { kind: "string", describe: "where the tokens go; default: the sender", placeholder: "<address>" }, ...SIGNER_FLAGS },
-  examples: ["gullycore orders cancel 12 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore orders cancel 12 --chain base --dry-run --from 0x…"],
 };
 
 export const ORDERS_WITHDRAW_SPEC: CommandSpec = {
@@ -109,7 +109,7 @@ export const ORDERS_WITHDRAW_SPEC: CommandSpec = {
   summary: "take the proceeds of a filled limit order (the maker only)",
   usage: "gullycore orders withdraw <orderId> --chain <chain> [--to <address>] [signing]",
   flags: { ...CHAIN_FLAGS, to: { kind: "string", describe: "where the proceeds go; default: the sender", placeholder: "<address>" }, ...SIGNER_FLAGS },
-  examples: ["gullycore orders withdraw 12 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore orders withdraw 12 --chain base --dry-run --from 0x…"],
 };
 
 export const DCA_CREATE_SPEC: CommandSpec = {
@@ -131,7 +131,7 @@ export const DCA_CREATE_SPEC: CommandSpec = {
     recipient: { kind: "string", describe: "who receives each slice's output; default: the sender", placeholder: "<address>" },
     ...SIGNER_FLAGS,
   },
-  examples: ["gullycore dca create 0x<poolId> --sell USDC.e --amount-per-slice 5 --slices 10 --every 1d --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore dca create 0x<poolId> --sell USDC.e --amount-per-slice 5 --slices 10 --every 1d --chain base --dry-run --from 0x…"],
 };
 
 export const DCA_LIST_SPEC: CommandSpec = {
@@ -139,7 +139,7 @@ export const DCA_LIST_SPEC: CommandSpec = {
   summary: "an address's live DCA plans: slices left, when the next one is due, the price bound",
   usage: "gullycore dca list --owner <address> --chain <chain> [--from-block <n>]",
   flags: { ...CHAIN_FLAGS, owner: { kind: "string", describe: "the address that created the plans", placeholder: "<address>" }, ...SCAN_FLAGS },
-  examples: ["gullycore dca list --owner 0x… --chain gully-testnet --json"],
+  examples: ["gullycore dca list --owner 0x… --chain base --json"],
 };
 
 export const DCA_CANCEL_SPEC: CommandSpec = {
@@ -147,7 +147,7 @@ export const DCA_CANCEL_SPEC: CommandSpec = {
   summary: "stop a DCA plan; the rest of its escrow goes back (the owner only)",
   usage: "gullycore dca cancel <planId> --chain <chain> [--to <address>] [signing]",
   flags: { ...CHAIN_FLAGS, to: { kind: "string", describe: "where the rest goes; default: the sender", placeholder: "<address>" }, ...SIGNER_FLAGS },
-  examples: ["gullycore dca cancel 3 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore dca cancel 3 --chain base --dry-run --from 0x…"],
 };
 
 export const ORDERS_SPECS = [ORDERS_PLACE_SPEC, ORDERS_LIST_SPEC, ORDERS_CANCEL_SPEC, ORDERS_WITHDRAW_SPEC];

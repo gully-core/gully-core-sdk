@@ -30,7 +30,7 @@ my target chain. I am NOT deploying core contracts.
 
 ## My setup
 
-- Chain: Anubis (6714)                   <-- or Gully Chain Testnet 485590
+- Chain: Anubis (6714)                   <-- or Base 8453, BNB Chain 56, Robinhood 4663, Elysium 99901
 - Quote token: <symbol>                   <-- the token users price against
 - My fee wallet: 0x0000000000000000000000000000000000000000   <-- REPLACE. Not optional: a zero
   recipient does not revert, it forfeits whatever it is paid. Refuse to wire it and ask me.

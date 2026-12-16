@@ -34,7 +34,7 @@ export const FEES_SPEC: CommandSpec = {
     pool: { kind: "string", describe: "also read this pool's protocol and LP fee", placeholder: "<poolId>" },
     launchpad: { kind: "string", describe: "ask whether this Launchpad has Gully terms (release 3)", placeholder: "<address>" },
   },
-  examples: ["gullycore fees --chain gully-testnet", "gullycore fees --chain 485590 --pool 0x… --json"],
+  examples: ["gullycore fees --chain base", "gullycore fees --chain 8453 --pool 0x… --json"],
 };
 
 /**
@@ -124,7 +124,7 @@ export const TOKENS_LIST_SPEC: CommandSpec = {
   summary: "the tokens the address book lists; --all adds what the API has indexed",
   usage: "gullycore tokens list --chain <chain> [--all] [--limit <n>]",
   flags: { ...CHAIN_FLAGS, ...API_FLAGS, all: { kind: "boolean", describe: "include every token the API has indexed (launches too)" }, limit: { kind: "string", describe: "how many with --all", placeholder: "<n>", defaultLabel: "50" } },
-  examples: ["gullycore tokens list --chain gully-testnet"],
+  examples: ["gullycore tokens list --chain base"],
 };
 
 export const TOKENS_INFO_SPEC: CommandSpec = {
@@ -132,7 +132,7 @@ export const TOKENS_INFO_SPEC: CommandSpec = {
   summary: "one token, as its contract answers",
   usage: "gullycore tokens info <token> --chain <chain> [--holder <address>]",
   flags: { ...CHAIN_FLAGS, holder: { kind: "string", describe: "also read this address's balance", placeholder: "<address>" } },
-  examples: ["gullycore tokens info WETH --chain gully-testnet --holder 0x…"],
+  examples: ["gullycore tokens info WETH --chain base --holder 0x…"],
 };
 
 async function tokensList(argv: readonly string[]): Promise<number> {
@@ -221,7 +221,7 @@ export const CHAIN_STATUS_SPEC: CommandSpec = {
   summary: "one chain, live: RPC, head block, core contracts, launch kit, API",
   usage: "gullycore chain status --chain <chain>",
   flags: { ...CHAIN_FLAGS, ...API_FLAGS },
-  examples: ["gullycore chain status --chain gully-testnet", "gullycore chain status --chain anubis --json"],
+  examples: ["gullycore chain status --chain base", "gullycore chain status --chain anubis --json"],
 };
 
 interface ChainRow {

@@ -3,6 +3,10 @@
 MIT. Source: <https://github.com/gully-labs/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
+## Unreleased
+
+- **Breaking:** Gully Chain Testnet (485590) is retired and leaves the address book (`GULLYCORE_DEPLOYMENTS`, `GULLYCORE_CHAIN_IDS`), `CHAIN_RPCS` (`gullyTestnet`), `SAFE_CONTRACTS` and `GULLYCORE_ROUTER_CHAINS`; `records/gully-core-485590.json` is removed.
+
 ## 0.6.0 (2026-12-14)
 
 - **Quick launch in one call**, `@gullylabs/core-sdk/launchpad`: `quickLaunch({ public, wallet }, { name, symbol, image, launcher })`

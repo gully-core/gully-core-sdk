@@ -343,9 +343,9 @@ describe("GULLYCORE_DEPLOYMENTS", () => {
     for (const id of GULLYCORE_MAINNET_CHAIN_IDS) expect(GULLYCORE_CHAIN_IDS).toContain(id);
   });
 
-  it("admits the chains with a Gully Core record (BNB 56, Robinhood 4663, Anubis 6714, Base 8453, Kinetiq Elysium 99901, Gully Chain Testnet 485590), and nothing else", () => {
-    expect([...GULLYCORE_CHAIN_IDS]).toEqual([56, 4663, 6714, 8453, 99901, 485590]);
-    for (const id of [1, 11155111, 998, 84532, 999]) expect(isGullyCoreChainId(id), `${id}`).toBe(false);
+  it("admits the chains with a Gully Core record (BNB 56, Robinhood 4663, Anubis 6714, Base 8453, Kinetiq Elysium 99901), and nothing else", () => {
+    expect([...GULLYCORE_CHAIN_IDS]).toEqual([56, 4663, 6714, 8453, 99901]);
+    for (const id of [1, 11155111, 998, 84532, 999, 485590]) expect(isGullyCoreChainId(id), `${id}`).toBe(false);
   });
 
 });

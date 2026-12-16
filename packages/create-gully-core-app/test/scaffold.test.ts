@@ -64,10 +64,9 @@ describe("options", () => {
     expect(normalizeChain("elysium")).toBe(99901);
     expect(normalizeChain("Anubis")).toBe(6714);
     // every display name --help prints is accepted, any case and spacing
-    expect(normalizeChain("gully chain testnet")).toBe(485590);
+    expect(normalizeChain("anubis network")).toBe(6714);
     expect(normalizeChain("BNB Chain")).toBe(56);
     expect(normalizeChain("kinetiq elysium")).toBe(99901);
-    expect(normalizeChain("gully-testnet")).toBe(485590);
     expect(normalizeChain("bnb")).toBe(56);
     expect(normalizeChain("bsc")).toBe(56);
     expect(normalizeChain("robinhood")).toBe(4663);
@@ -79,14 +78,14 @@ describe("options", () => {
     /* `polygon` is one the SDK does not target at all; Sepolia and the chains the owner
        took off the rollout (Monad, Ink, Cronos, Arc) are refused the same way: nothing is
        deployed there and nothing is announced, so they are not "coming soon". */
-    for (const chain of ["polygon", "sepolia", "11155111", "hyperevm", "999", "monad", "143", "ink", "57073", "cronos", "25", "arc", "5042"]) {
-      expect(() => normalizeChain(chain)).toThrow(/Gully Core's shared core is deployed on: Base \(8453\), BNB Chain \(56\), Robinhood Chain \(4663\), Kinetiq Elysium \(99901\), Anubis Network \(6714\), Gully Chain Testnet \(485590\)/);
+    for (const chain of ["polygon", "485590", "gully-testnet", "sepolia", "11155111", "hyperevm", "999", "monad", "143", "ink", "57073", "cronos", "25", "arc", "5042"]) {
+      expect(() => normalizeChain(chain)).toThrow(/Gully Core's shared core is deployed on: Base \(8453\), BNB Chain \(56\), Robinhood Chain \(4663\), Kinetiq Elysium \(99901\), Anubis Network \(6714\)\. /);
       expect(() => normalizeChain(chain)).not.toThrow(/Coming soon/);
     }
   });
 
-  it("accepts the six deployed chains, marked deployed", () => {
-    for (const [chain, id, name] of [["8453", 8453, "Base"], ["bnb", 56, "BNB Chain"], ["robinhood", 4663, "Robinhood Chain"], ["elysium", 99901, "Kinetiq Elysium"], ["anubis", 6714, "Anubis Network"], ["485590", 485590, "Gully Chain Testnet"]] as const) {
+  it("accepts the five deployed chains, marked deployed", () => {
+    for (const [chain, id, name] of [["8453", 8453, "Base"], ["bnb", 56, "BNB Chain"], ["robinhood", 4663, "Robinhood Chain"], ["elysium", 99901, "Kinetiq Elysium"], ["anubis", 6714, "Anubis Network"]] as const) {
       expect(normalizeChain(chain)).toBe(id);
       const options = resolveOptions({ directory: "x", chain });
       expect(options.chainName).toBe(name);
