@@ -136,7 +136,6 @@ const GULLY_TESTNET_1_4_1: SafeContracts = {
 };
 
 export const SAFE_CONTRACTS: Readonly<Record<number, SafeContracts>> = {
-  485590: GULLY_TESTNET_1_4_1,
   /* Kinetiq Elysium (99901): the Gully-route set, 1.4.1 + passkey 0.2.1, the same nine addresses as Gully Chain testnet (the Gully Core contracts repo PR #402
      l3/safe/chains/99901.json); all 15 exact-match verified on verify.gullychain.xyz, 2026-11-09 (Multisig lane). */
   99901: GULLY_TESTNET_1_4_1,

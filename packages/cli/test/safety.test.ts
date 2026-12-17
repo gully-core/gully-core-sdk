@@ -75,7 +75,7 @@ describe("writes", () => {
   });
 
   it("--yes on a mainnet needs the network named on this command line", () => {
-    const ctx = resolveChain({ chain: "485590", deployment: OVERRIDE, env: {} });
+    const ctx = resolveChain({ chain: "485590", rpc: "http://127.0.0.1:1", deployment: OVERRIDE, env: {} });
     expect(ctx.isMainnet).toBe(true);
     parseCommand(["--yes"], LAUNCH_SPEC);
     expect(exitOf(() => assertMayWrite(ctx, true))).toBe(EXIT.REFUSED);
@@ -87,11 +87,11 @@ describe("writes", () => {
 
   it("a testnet takes --yes from a default", () => {
     parseCommand(["--yes"], LAUNCH_SPEC);
-    expect(exitOf(() => assertMayWrite(resolveChain({ chain: "485590", env: {} }), true))).toBe(0);
+    expect(exitOf(() => assertMayWrite(resolveChain({ chain: "485590", rpc: "http://127.0.0.1:1", env: {} }), true))).toBe(0);
   });
 
   it("an override that does not say counts as a mainnet", () => {
-    expect(resolveChain({ chain: "485590", deployment: '{"name":"x"}', env: {} }).isMainnet).toBe(false);
+    expect(resolveChain({ chain: "485590", rpc: "http://127.0.0.1:1", deployment: '{"name":"x"}', env: {} }).isMainnet).toBe(false);
     expect(resolveChain({ chain: "8453", deployment: '{"name":"x"}', env: {} }).isMainnet).toBe(true);
   });
 
@@ -162,7 +162,7 @@ describe("URLs that may hold a key are never printed", () => {
   it("prints a placeholder for a user's own RPC in a cast line", () => {
     const ctx = resolveChain({ chain: "485590", rpc: "https://rpc.example/v2/SECRET", env: {} });
     expect(printableRpc(ctx)).toBe('"$GULLYCORE_RPC_485590"');
-    expect(printableRpc(resolveChain({ chain: "485590", env: {} }))).toBe("https://testnet-rpc.gullychain.xyz");
+    expect(printableRpc(resolveChain({ chain: "6714", env: {} }))).toBe("https://rpc.anubispace.org");
   });
   it("an RPC failure reports the short message only, with exit code 5", () => {
     const http = new HttpRequestError({ url: "https://rpc.example/v2/SECRET", details: "nope" });

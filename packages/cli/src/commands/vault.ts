@@ -92,7 +92,7 @@ export const VAULT_LIST_SPEC: CommandSpec = {
   summary: "the vaults the chain's factory has made",
   usage: "gullycore vault list --chain <chain> [--limit <n>]",
   flags: { ...CHAIN_FLAGS, limit: { kind: "string", describe: "how many, newest first", placeholder: "<n>", defaultLabel: "25" } },
-  examples: ["gullycore vault list --chain gully-testnet"],
+  examples: ["gullycore vault list --chain base"],
 };
 
 export const VAULT_INFO_SPEC: CommandSpec = {
@@ -100,7 +100,7 @@ export const VAULT_INFO_SPEC: CommandSpec = {
   summary: "one vault: pool, curator, totals, ranges, fixed settings, whether it can rebalance",
   usage: "gullycore vault info <vault> --chain <chain> [--account <address>]",
   flags: { ...CHAIN_FLAGS, account: { kind: "string", describe: "also show this address's shares and what they are worth", placeholder: "<address>" } },
-  examples: ["gullycore vault info 0x… --chain gully-testnet"],
+  examples: ["gullycore vault info 0x… --chain base"],
 };
 
 export const VAULT_POOLS_SPEC: CommandSpec = {
@@ -108,7 +108,7 @@ export const VAULT_POOLS_SPEC: CommandSpec = {
   summary: "the pools that can host a vault: CL pools with a price oracle hook",
   usage: "gullycore vault pools --chain <chain> [--from-chain]",
   flags: { ...CHAIN_FLAGS, ...API_FLAGS, "from-chain": { kind: "boolean", describe: "read the pool list from the chain's logs instead of the API" } },
-  examples: ["gullycore vault pools --chain gully-testnet"],
+  examples: ["gullycore vault pools --chain base"],
 };
 
 const STRATEGY_FLAGS = {
@@ -137,8 +137,8 @@ export const VAULT_CREATE_SPEC: CommandSpec = {
     salt: { kind: "string", describe: "32 bytes that fix the vault address with your wallet (default: random)", placeholder: "<bytes32>" },
   },
   examples: [
-    "gullycore vault create --pool 0x… --chain gully-testnet --dry-run --from 0x…",
-    "gullycore vault create --pool 0x… --base-width 2000 --cooldown 7200 --curator-fee 500 --chain gully-testnet --keystore me.json",
+    "gullycore vault create --pool 0x… --chain base --dry-run --from 0x…",
+    "gullycore vault create --pool 0x… --base-width 2000 --cooldown 7200 --curator-fee 500 --chain base --keystore me.json",
   ],
 };
 
@@ -153,7 +153,7 @@ export const VAULT_DEPOSIT_SPEC: CommandSpec = {
     amount0: { kind: "string", describe: "currency0 to deposit, whole tokens", placeholder: "<n>" },
     amount1: { kind: "string", describe: "currency1 to deposit, whole tokens", placeholder: "<n>" },
   },
-  examples: ["gullycore vault deposit 0x… --amount0 1 --amount1 3500 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore vault deposit 0x… --amount0 1 --amount1 3500 --chain base --dry-run --from 0x…"],
 };
 
 export const VAULT_WITHDRAW_SPEC: CommandSpec = {
@@ -169,7 +169,7 @@ export const VAULT_WITHDRAW_SPEC: CommandSpec = {
     shares: { kind: "string", describe: "this many shares, in the vault's smallest unit", placeholder: "<n>" },
     recipient: { kind: "string", describe: "who receives the tokens (default: the sender)", placeholder: "<address>" },
   },
-  examples: ["gullycore vault withdraw 0x… --all --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore vault withdraw 0x… --all --chain base --dry-run --from 0x…"],
 };
 
 export const VAULT_HARVEST_SPEC: CommandSpec = {
@@ -177,7 +177,7 @@ export const VAULT_HARVEST_SPEC: CommandSpec = {
   summary: "collect a vault's trading fees and add them back to its position (anyone may)",
   usage: "gullycore vault harvest <vault> --chain <chain> [signing]",
   flags: { ...CHAIN_FLAGS, ...SIGNER_FLAGS },
-  examples: ["gullycore vault harvest 0x… --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore vault harvest 0x… --chain base --dry-run --from 0x…"],
 };
 
 export const VAULT_REBALANCE_SPEC: CommandSpec = {
@@ -185,7 +185,7 @@ export const VAULT_REBALANCE_SPEC: CommandSpec = {
   summary: "re-centre a vault's range on the average price, when its rules allow (anyone may)",
   usage: "gullycore vault rebalance <vault> --chain <chain> [signing]",
   flags: { ...CHAIN_FLAGS, ...SIGNER_FLAGS },
-  examples: ["gullycore vault rebalance 0x… --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore vault rebalance 0x… --chain base --dry-run --from 0x…"],
 };
 
 export const VAULT_SPECS = [VAULT_LIST_SPEC, VAULT_INFO_SPEC, VAULT_POOLS_SPEC, VAULT_CREATE_SPEC, VAULT_DEPOSIT_SPEC, VAULT_WITHDRAW_SPEC, VAULT_HARVEST_SPEC, VAULT_REBALANCE_SPEC];

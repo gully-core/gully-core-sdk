@@ -15,7 +15,7 @@ export const CONFIG_SPEC: CommandSpec = {
   summary: "settings: network, slippage, keystore (a path), api, rpc.<chainId>. Never a key or a password",
   usage: "gullycore config list\n  gullycore config get <key>\n  gullycore config set <key> <value>\n  gullycore config unset <key>\n  gullycore config path",
   flags: { json: CHAIN_FLAGS.json },
-  examples: ["gullycore config set network gully-testnet", "gullycore config set slippage 0.5", "gullycore config set rpc.485590 https://my-node.example"],
+  examples: ["gullycore config set network base", "gullycore config set slippage 0.5", "gullycore config set rpc.8453 https://my-node.example"],
 };
 
 /** Refuses what cannot work now rather than at the moment a swap needs it. */

@@ -54,7 +54,7 @@ describe("airdrop product rules", () => {
 
   it("500 recipients: every proof verifies against the root and the claims file rebuilds it", () => {
     const parsed = parseRecipientsCsv(csvOf(500, "3"), { decimals: 18 });
-    const a = buildAirdrop({ chainId: 485590, currency: TOKEN, recipients: parsed.rows, symbol: "T", decimals: 18 });
+    const a = buildAirdrop({ chainId: 8453, currency: TOKEN, recipients: parsed.rows, symbol: "T", decimals: 18 });
     expect(a.recipients).toHaveLength(500);
     expect(verifyDropClaimsFile(a.claimsFile).ok).toBe(true);
     for (const i of [0, 1, 255, 256, 499]) {

@@ -23,7 +23,7 @@ describe("Router API on Kinetiq Elysium 99901", () => {
   it("99901 is served, Gully Core pools only; the other chains keep their modes", () => {
     expect(routerChainMode(99901)).toBe("gully-core-pools-only");
     expect(routerChainMode(8453)).toBe("gully-core-and-other-venues");
-    expect(routerChainMode(485590)).toBe("gully-core-pools-only");
+    expect(routerChainMode(485590)).toBeNull();
     expect(routerChainMode(1)).toBeNull();
     for (const id of Object.keys(GULLYCORE_ROUTER_CHAINS)) expect(getDeployment(Number(id)), `chain ${id} in the address book`).toBeDefined();
   });

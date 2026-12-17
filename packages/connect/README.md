@@ -92,7 +92,7 @@ export function App() {
 
 `GullyCoreWalletProvider` mounts `WagmiProvider -> QueryClientProvider ->
 RainbowKitProvider` in that order, applies the Gully Core theme, and targets
-`GULLYCORE_DEFAULT_CHAIN` (Gully Chain Testnet) for a fresh connection; pass
+`GULLYCORE_DEFAULT_CHAIN` (Base) for a fresh connection; pass
 `initialChain` to change it. Pass `queryClient` to share an
 existing TanStack client, and `theme` to override or disable the Gully Core theme.
 
@@ -127,8 +127,8 @@ COMING SOON
   …
 ```
 
-**Available** is `GULLYCORE_DEPLOYED_CHAIN_IDS`: Anubis (6714) and Gully Chain Testnet (485590),
-the chains in `@gullylabs/core-sdk`'s address book. **Coming
+**Available** is `GULLYCORE_DEPLOYED_CHAIN_IDS`: BNB Chain (56), Robinhood Chain (4663), Anubis (6714),
+Base (8453) and Kinetiq Elysium (99901), the chains in `@gullylabs/core-sdk`'s address book. **Coming
 soon** is everything else in the config: endpoint-verified chains with no contracts yet. Testnet
 is a per-row `TEST` tag, not a group — it qualifies a chain, it does not decide
 whether the app works.
@@ -192,8 +192,7 @@ import { GULLYCORE_CHAINS, GULLYCORE_DEPLOYED_CHAIN_IDS, hyperEvm, monad } from 
 ```
 
 `GULLYCORE_CHAINS` offers **twelve** mainnets (Anubis, HyperEVM, Robinhood Chain,
-Ethereum, Base, BNB Smart Chain, Linea, Ink, X Layer, Monad, Plasma, Stable) and
-Gully Chain Testnet. Every entry takes its identity — name,
+Ethereum, Base, BNB Smart Chain, Linea, Ink, X Layer, Monad, Plasma, Stable). Every entry takes its identity — name,
 `nativeCurrency`, `blockExplorers` — from wagmi's curated registry; the one
 field this package replaces is `rpcUrls.default.http`, which carries a probed,
 fastest-first list of three to five public endpoints per chain

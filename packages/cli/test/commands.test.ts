@@ -69,15 +69,15 @@ const QUOTE = {
 describe("gullycore chain", () => {
   it("list: only the book's chains are deployed; every target is listed and none is invented", () => {
     const rows = chainRows();
-    expect(rows.map((r) => r.chainId).slice(0, 7)).toEqual([485590, 6714, 4663, 8453, 56, 99901, 999]);
-    expect(rows.filter((r) => r.deployed).map((r) => r.chainId)).toEqual([485590, 6714, 4663, 8453, 56, 99901]);
+    expect(rows.map((r) => r.chainId).slice(0, 6)).toEqual([6714, 4663, 8453, 56, 99901, 999]);
+    expect(rows.filter((r) => r.deployed).map((r) => r.chainId)).toEqual([6714, 4663, 8453, 56, 99901]);
     expect(rows.find((r) => r.chainId === 6714)?.network).toBe("mainnet");
     expect(rows.find((r) => r.chainId === 999)?.status).toBe("no deployment yet");
     expect(rows.find((r) => r.chainId === 6714)?.note).toMatch(/gasDAI/);
   });
   it("list --json is one document", async () => {
     const r = await capture(() => runChain(["list", "--json"]));
-    expect(parse(r.stdout).result.chains).toHaveLength(7);
+    expect(parse(r.stdout).result.chains).toHaveLength(6);
     expect(r.stdout).not.toContain("audited");
   });
   it("human output opens with the brand line, with the exact audit wording", async () => {
@@ -328,7 +328,7 @@ describe("gullycore swap", () => {
     await expect(capture(() => runSwapExec([...swapArgs(), "--pool", POOL_ID, "--from", SENDER, "--min-out", "0.5"]))).rejects.toMatchObject({ exitCode: EXIT.REFUSED });
   });
   it("exec through the router builds approvals locally and refuses an unknown spender", () => {
-    const ctx = resolveChain({ chain: "485590", env: {} });
+    const ctx = resolveChain({ chain: "485590", rpc: "http://127.0.0.1:1", env: {} });
     const t = { token: TOKEN_A, amount: 5n, permit2: BOOK.permit2, targets: [BOOK.universalRouter], expiry: 10n, symbol: "AAA" };
     const steps = approvalsFrom(ctx, SENDER, [{ kind: "erc20-approve", token: TOKEN_A, spender: BOOK.permit2, to: TOKEN_A, data: "0xdead", amount: 2n ** 200n }], t);
     expect(steps[0]?.tx.data).not.toBe("0xdead");

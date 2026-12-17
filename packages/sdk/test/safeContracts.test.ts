@@ -42,7 +42,7 @@ const ADDRESS_KEYS = ["singleton", "l2Singleton", "proxyFactory", "multiSend", "
 
 describe("SAFE_CONTRACTS", () => {
   it("covers the chains whose canonical deployment was read, and every Gully Core chain", () => {
-    expect([...SAFE_CONTRACT_CHAIN_IDS].sort((a, b) => a - b)).toEqual([56, 999, 4663, 6714, 8453, 84532, 99901, 485590, 11155111]);
+    expect([...SAFE_CONTRACT_CHAIN_IDS].sort((a, b) => a - b)).toEqual([56, 999, 4663, 6714, 8453, 84532, 99901, 11155111]);
     const book: Readonly<Record<number, GullyCoreDeployment>> = GULLYCORE_DEPLOYMENTS;
     for (const chainId of GULLYCORE_CHAIN_IDS as readonly number[]) {
       expect(safeContractsFor(chainId), `chain ${chainId}`).toBeDefined();
@@ -144,9 +144,9 @@ describe("governance Safe vs batch target", () => {
       expect(g, `chain ${chainId}`).toBe(SAFE_CONTRACTS[chainId]);
       expect(g!.version).toBe("1.4.1");
     }
-    // What the testnet proxy 0xC552…b240 points at (storage slot 0, read on chain 2026-11-05).
-    expect(governanceSafeContracts(485590)!.l2Singleton).toBe("0x76667330c237Fb40f28d74563cdAAae4b06C23Ec");
-    expect(governanceSafeContracts(485590)!.fallbackHandler).toBe("0xcB4a8d3609A7CCa2D9c063a742f75c899BF2f7b5");
+    // Kinetiq Elysium shares the Gully-route v1.4.1 set (l3/safe/chains/99901.json).
+    expect(governanceSafeContracts(99901)!.l2Singleton).toBe("0x76667330c237Fb40f28d74563cdAAae4b06C23Ec");
+    expect(governanceSafeContracts(99901)!.fallbackHandler).toBe("0xcB4a8d3609A7CCa2D9c063a742f75c899BF2f7b5");
     // Anubis reached the canonical set through the Safe singleton factory (deployment record, `reused`).
     expect(governanceSafeContracts(6714)!.l2Singleton).toBe("0x29fcB43b46531BcA003ddC8FCB67FFE91900C762");
   });

@@ -24,7 +24,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { KIT, TOP_LEVEL } from "./generate-deployments.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const CHAIN_IDS = [6714, 4663, 8453, 56, 99901, 485590];
+export const CHAIN_IDS = [6714, 4663, 8453, 56, 99901];
 export const SOLANA_CLUSTERS = ["devnet"];
 const DEFAULT_DEPLOYMENTS = "https://raw.githubusercontent.com/gully-labs/gully-core/main/deployments";
 const DEFAULT_MANIFEST = "https://gullycore.xyz/manifest.json";

@@ -1,5 +1,9 @@
 # Changelog — `@gullylabs/core-cli`
 
+## Unreleased
+
+- **Breaking:** Gully Chain Testnet (485590, `gully-testnet` / `testnet` / `gully`) is retired: no longer a chain target or alias. `STOCK_TRADE_CHAIN` becomes `STOCK_TRADE_CHAINS` (empty: no network takes stock swaps until the next testnet); examples use `--chain base`. `smoke:testnet` removed.
+
 ## 0.8.0 (2026-12-14)
 
 - **`gullycore launch --quick`**: the app's Quick launch from a terminal (No tax, $3,000 opening market cap, one locked

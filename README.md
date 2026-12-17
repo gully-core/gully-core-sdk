@@ -4,7 +4,7 @@
     <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-core-sdk-dark-narrow.svg">
     <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-core-sdk-light-narrow.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-core-sdk-dark.svg">
-    <img alt="Gully Core: gully-core-sdk. Build on Gully Core. SDK, CLI and app template for Gully Core on Anubis, Robinhood Chain, Base, BNB Chain, Kinetiq Elysium and Gully Chain Testnet." src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-core-sdk-light.svg" width="100%">
+    <img alt="Gully Core: gully-core-sdk. Build on Gully Core. SDK, CLI and app template for Gully Core on Anubis, Robinhood Chain, Base, BNB Chain and Kinetiq Elysium." src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-core-sdk-light.svg" width="100%">
   </picture>
 </a>
 
@@ -76,7 +76,6 @@ Every address in the SDK is generated from the public deployment records in
 | Base | 8453 | ETH | `https://rpc.gullyrpc.xyz/gullychain/evm/8453` |
 | BNB Chain | 56 | BNB | `https://rpc.gullyrpc.xyz/gullychain/evm/56` |
 | Kinetiq Elysium | 99901 | HYPE | `https://rpc.gullyrpc.xyz/gullychain/evm/99901` |
-| Gully Chain Testnet | 485590 | ETH (testnet) | `https://rpc.gullyrpc.xyz/gullychain/evm/485590` |
 
 The keyless endpoints are rate limited. For production traffic use your own Gully RPC key
 (<https://gullyrpc.xyz>) or any RPC for the chain.
@@ -93,7 +92,7 @@ mkdir quote && cd quote && npm init -y && npm i @gullylabs/core-sdk viem
 import { createPublicClient, http, parseEther, formatUnits } from "viem";
 import { applySlippage, quoteExactInputSingle, requireDeployment } from "@gullylabs/core-sdk";
 
-const chainId = Number(process.argv[2] ?? 485590); // any chain id from the table above
+const chainId = Number(process.argv[2] ?? 8453);   // any chain id from the table above
 const book = requireDeployment(chainId);           // every address comes from the book: never paste one
 const client = createPublicClient({ transport: http(`https://rpc.gullyrpc.xyz/gullychain/evm/${chainId}`) });
 
@@ -116,20 +115,18 @@ console.log("out", formatUnits(result[0], 18), "min out at 0.5%", formatUnits(ap
 ```
 
 ```bash
-node quote.mjs 485590   # Gully Chain Testnet
 node quote.mjs 8453     # Base
 ```
 
 The same quote from the CLI, with the pool found for you:
 
 ```bash
-gullycore pool list --chain 485590 --from-chain
-gullycore swap quote --chain 485590 --pool <poolId> --in ETH --out <token> --amount 0.01
+gullycore pool list --chain 8453 --from-chain
+gullycore swap quote --chain 8453 --pool <poolId> --in ETH --out <token> --amount 0.01
 ```
 
 Per chain:
 
-- **Gully Chain Testnet (485590):** pools exist today; this is the place to try a quote and a swap.
 - **Base (8453), BNB Chain (56), Robinhood Chain (4663), Kinetiq Elysium (99901):** the contracts are live and
   source-verified. A quote needs a pool on that chain; `gullycore pool list --chain <id>` shows what exists.
 - **Anubis (6714):** gasDAI pays gas only, so a swap from the native coin is refused. Quote token-to-token pools,

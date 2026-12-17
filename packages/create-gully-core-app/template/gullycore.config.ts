@@ -94,8 +94,8 @@ export default defineGullyCoreDex({
        `eth_getCode` against every address it is about to use.
 
        As this template ships the book records Base (8453), BNB Chain (56),
-       Robinhood Chain (4663), Kinetiq Elysium (99901), Anubis Network (6714) and
-       Gully Chain Testnet (485590). A chain Gully Core has
+       Robinhood Chain (4663), Kinetiq Elysium (99901) and Anubis Network (6714).
+       A chain Gully Core has
        announced but not deployed on would be accepted too: the app then renders
        one "Coming soon" page and nothing else — no half-working screens, no
        reads against addresses that do not exist — and starts working when the

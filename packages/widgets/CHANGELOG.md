@@ -1,5 +1,9 @@
 # Changelog — `@gullylabs/core-widgets`
 
+## Unreleased
+
+- `<gully-buys>`: Gully Chain Testnet (485590) is retired and no longer a served chain; every chain reads app.gullycore.xyz.
+
 ## 0.4.0 (2026-11-28, on npm with core-sdk 0.4.0; prepared 2026-11-12)
 
 Buy alerts for any website, no Telegram group needed.

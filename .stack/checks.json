@@ -4,12 +4,6 @@
  "checks": [
   {
    "type": "addresses",
-   "file": "packages/sdk/records/gully-core-485590.json",
-   "chain": "485590",
-   "complete": true
-  },
-  {
-   "type": "addresses",
    "file": "packages/sdk/records/gully-core-6714.json",
    "chain": "6714",
    "complete": true

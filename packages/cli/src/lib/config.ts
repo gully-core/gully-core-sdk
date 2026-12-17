@@ -91,7 +91,7 @@ export function getSetting(config: GullyCoreConfig, key: string): string | undef
 export function setSetting(config: GullyCoreConfig, key: string, value: string | null): GullyCoreConfig {
   if (key.startsWith("rpc.")) {
     const id = key.slice(4);
-    if (!/^\d+$/.test(id)) throw new UsageError(`rpc settings are per chain id, like rpc.485590, received ${key}`);
+    if (!/^\d+$/.test(id)) throw new UsageError(`rpc settings are per chain id, like rpc.8453, received ${key}`);
     const rpc: Record<string, string> = { ...(config.rpc ?? {}) };
     if (value === null) delete rpc[id];
     else rpc[id] = value;

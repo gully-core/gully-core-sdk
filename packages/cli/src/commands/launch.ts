@@ -107,9 +107,9 @@ export const LAUNCH_SPEC: CommandSpec = {
   },
   examples: [
     "gullycore launch --quick --chain base --name Mochi --symbol MOCHI --image ipfs://<cid> --from 0x… --dry-run",
-    "gullycore launch --chain gully-testnet",
-    "gullycore launch --chain gully-testnet --name Mochi --symbol MOCHI --market-cap 2 --from 0x… --json",
-    "gullycore launch --chain gully-testnet --name Mochi --symbol MOCHI --keystore ./me.json --yes",
+    "gullycore launch --chain base",
+    "gullycore launch --chain base --name Mochi --symbol MOCHI --market-cap 2 --from 0x… --json",
+    "gullycore launch --chain base --name Mochi --symbol MOCHI --keystore ./me.json --yes",
   ],
 };
 

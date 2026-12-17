@@ -1,5 +1,9 @@
 # Changelog — `@gullylabs/core-connect`
 
+## Unreleased
+
+- **Breaking:** `gullyChainTestnet` (485590, retired) is removed; `GULLYCORE_TESTNET_CHAINS` is empty and `GULLYCORE_DEFAULT_CHAIN` is Base.
+
 ## 0.2.1 (2026-11-28)
 
 - Depends on `@gullylabs/core-sdk` 0.4.0 (0.2.0 pinned 0.3.1), so an app with the 0.4 SDK has one copy of it. No API

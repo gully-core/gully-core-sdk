@@ -5,10 +5,8 @@
    1. `pnpm pack` each package (workspace:* ranges become real versions) into .smoke/tarballs.
    2. A fresh project in .smoke/project installs the sdk, cli and create-core-app tarballs and viem from the npm registry.
    3. Checks, all read-only (nothing is signed or sent):
-      - ESM import and CommonJS require of @gullylabs/core-sdk resolve, with the six chains in the book;
+      - ESM import and CommonJS require of @gullylabs/core-sdk resolve, with the five chains in the book;
       - the installed CLI's dependency on the SDK is a real version, not a workspace range;
-      - Gully Chain Testnet (485590): the CLI lists pools from the chain's own logs, and the SDK quotes a swap on
-        one of them with the CL quoter (eth_call through the keyless Gully RPC endpoint);
       - a mainnet (Base, 8453 by default): every core contract in the book has code, the fee controller's
         builderFee() is the published 0.30 %, and the quoter answers a quote (or, where no pool exists yet,
         refuses it on chain with a revert, which proves the contract and RPC path);
@@ -56,10 +54,10 @@ check("CLI depends on a real SDK version", /^\d+\.\d+\.\d+/.test(cliPkg.dependen
 /* CommonJS */
 writeFileSync(join(project, "cjs.cjs"), `const sdk = require("@gullylabs/core-sdk");
 const d = require("@gullylabs/core-sdk/deployments");
-process.stdout.write(JSON.stringify({ ids: sdk.GULLYCORE_CHAIN_IDS, same: d.GULLYCORE_DEPLOYMENTS === sdk.GULLYCORE_DEPLOYMENTS, vault: sdk.requireDeployment(485590).vault }));`);
+process.stdout.write(JSON.stringify({ ids: sdk.GULLYCORE_CHAIN_IDS, same: d.GULLYCORE_DEPLOYMENTS === sdk.GULLYCORE_DEPLOYMENTS, vault: sdk.requireDeployment(8453).vault }));`);
 try {
   const r = JSON.parse(run("node", ["cjs.cjs"], project, { capture: true }));
-  check("require('@gullylabs/core-sdk') (CommonJS)", [...r.ids].map(Number).sort((a, b) => a - b).join() === "56,4663,6714,8453,99901,485590" && /^0x[0-9a-fA-F]{40}$/.test(r.vault), `chains ${r.ids.join(",")}`);
+  check("require('@gullylabs/core-sdk') (CommonJS)", [...r.ids].map(Number).sort((a, b) => a - b).join() === "56,4663,6714,8453,99901" && /^0x[0-9a-fA-F]{40}$/.test(r.vault), `chains ${r.ids.join(",")}`);
 } catch (e) { check("require('@gullylabs/core-sdk') (CommonJS)", false, String(e.stderr || e.message).slice(0, 300)); }
 
 /* CLI bin */
@@ -69,43 +67,16 @@ try { const v = run(bin("core-cli"), ["--version"], project, { capture: true }).
 try {
   const out = JSON.parse(run(bin("gullycore"), ["chain", "list", "--json"], project, { capture: true }));
   const rows = out.result?.chains ?? [];
-  check("gullycore chain list --json", rows.filter((c) => c.deployed).length === 6, `${rows.length} rows, ${rows.filter((c) => c.deployed).length} deployed`);
+  check("gullycore chain list --json", rows.filter((c) => c.deployed).length === 5, `${rows.length} rows, ${rows.filter((c) => c.deployed).length} deployed`);
 } catch (e) { check("gullycore chain list --json", false, String(e.stderr || e.message).slice(0, 300)); }
 
-/* Testnet pools from the chain's own logs, through the keyless RPC */
-let pools = [];
-try {
-  const out = JSON.parse(run(bin("gullycore"), ["pool", "list", "--chain", "485590", "--from-chain", "--json", "--rpc", `${rpcBase}/485590`], project, { capture: true }));
-  pools = out.result?.pools ?? out.result ?? [];
-  check("gullycore pool list --chain 485590 --from-chain", Array.isArray(pools) && pools.length > 0, `${Array.isArray(pools) ? pools.length : 0} pools`);
-} catch (e) { check("gullycore pool list --chain 485590 --from-chain", false, String(e.stderr || e.message).slice(0, 300)); }
-writeFileSync(join(smoke, "pools-485590.json"), JSON.stringify(pools, null, 2));
-
 /* ESM: quotes */
-writeFileSync(join(project, "quote.mjs"), `import { readFileSync } from "node:fs";
-import { createPublicClient, http, parseUnits } from "viem";
+writeFileSync(join(project, "quote.mjs"), `import { createPublicClient, http, parseUnits } from "viem";
 import { BUILDER_FEE_ABI, GULLYCORE_CHAIN_IDS, applySlippage, quoteExactInputSingle, requireDeployment } from "@gullylabs/core-sdk";
 
 const rpcBase = ${JSON.stringify(rpcBase)};
 const out = { ids: GULLYCORE_CHAIN_IDS };
 const client = (id) => createPublicClient({ transport: http(\`\${rpcBase}/\${id}\`, { retryCount: 3, retryDelay: 800 }) });
-
-// Testnet: quote a small exact-input swap on each listed CL pool until one fills.
-{
-  const book = requireDeployment(485590);
-  const c = client(485590);
-  const pools = JSON.parse(readFileSync(${JSON.stringify(join(smoke, "pools-485590.json"))}, "utf8"));
-  out.testnet = { tried: 0, quoted: null, errors: [] };
-  for (const p of pools.filter((p) => (p.type ?? p.kind ?? p.poolType) === "CL").slice(0, 12)) {
-    out.testnet.tried++;
-    const key = p.key ?? { currency0: p.currency0, currency1: p.currency1, hooks: p.hooks, poolManager: p.poolManager, fee: p.fee, parameters: p.parameters };
-    try {
-      const amountIn = parseUnits("0.0001", 18);
-      const { result } = await c.simulateContract(quoteExactInputSingle({ quoter: book.clQuoter, poolKey: key, tokenIn: key.currency0, amountIn }));
-      if (result[0] > 0n) { out.testnet.quoted = { poolId: p.poolId ?? p.id, amountIn: String(amountIn), amountOut: String(result[0]), minOut: String(applySlippage(result[0], 50)) }; break; }
-    } catch (e) { out.testnet.errors.push(String(e.shortMessage || e.message).slice(0, 120)); }
-  }
-}
 
 // Mainnet: code at every core contract, builderFee, and the quoter path.
 {
@@ -132,8 +103,7 @@ process.stdout.write(JSON.stringify(out, (_, v) => (typeof v === "bigint" ? Stri
 `);
 try {
   const r = JSON.parse(run("node", ["quote.mjs"], project, { capture: true }));
-  check("import '@gullylabs/core-sdk' (ESM), six chains", [...r.ids].length === 6, r.ids.join(","));
-  check("testnet 485590: SDK quote through keyless Gully RPC", r.testnet.quoted !== null, r.testnet.quoted ? `pool ${String(r.testnet.quoted.poolId).slice(0, 12)}… out ${r.testnet.quoted.amountOut}` : `tried ${r.testnet.tried}: ${r.testnet.errors.slice(0, 2).join(" | ")}`);
+  check("import '@gullylabs/core-sdk' (ESM), five chains", [...r.ids].length === 5, r.ids.join(","));
   const m = r.mainnet;
   check(`mainnet ${m.id}: code at every core contract`, Object.values(m.code).every((v) => v !== false), JSON.stringify(m.code));
   check(`mainnet ${m.id}: builderFee() == 3000 pips (0.30 %)`, m.builderFee === 3000, `builderFee ${m.builderFee} pips`);
@@ -142,10 +112,10 @@ try {
 
 /* create-app from the installed tarball */
 try {
-  run(bin("create-app"), ["smoke-app", "--chain", "gully-testnet", "--features", "dex", "--fee-bps", "0", "--yes", "--no-install"], project, { capture: true });
+  run(bin("create-app"), ["smoke-app", "--chain", "base", "--features", "dex", "--fee-bps", "0", "--yes", "--no-install"], project, { capture: true });
   check("create-app scaffolds a project", existsSync(join(project, "smoke-app", "gullycore.config.ts")));
 } catch (e) {
-  try { run(bin("create-app"), ["smoke-app", "--chain", "gully-testnet", "--features", "dex", "--fee-bps", "0", "--yes"], project, { capture: true }); check("create-app scaffolds a project", existsSync(join(project, "smoke-app", "gullycore.config.ts"))); }
+  try { run(bin("create-app"), ["smoke-app", "--chain", "base", "--features", "dex", "--fee-bps", "0", "--yes"], project, { capture: true }); check("create-app scaffolds a project", existsSync(join(project, "smoke-app", "gullycore.config.ts"))); }
   catch (e2) { check("create-app scaffolds a project", false, String(e2.stderr || e2.stdout || e2.message).slice(0, 400)); }
 }
 

@@ -2,8 +2,7 @@
 /* The address book against the deployment records in packages/sdk/records.
 
    Anubis is GENERATED from its record, so the check is that the generated file is current and holds
-   nothing the record does not. Gully Chain Testnet is written by hand (it carries the retired kit
-   generations), so each field is compared with its record. */
+   nothing the record does not. */
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -56,7 +55,7 @@ describe("the address book and the deployment records", () => {
     expect(() => execFileSync(process.execPath, [join(sdkRoot, "scripts", "generate-deployments.mjs"), "--check"], { stdio: "pipe" })).not.toThrow();
   });
 
-  for (const id of [6714, 485590] as const) {
+  for (const id of [6714] as const) {
     it(`${id}: every contract equals its record`, () => {
       const r = record(id);
       expect(r.chainId).toBe(id);
@@ -83,27 +82,27 @@ describe("the address book and the deployment records", () => {
 
 describe("a chain whose native coin pays gas only", () => {
   const anubis = requireDeployment(6714);
-  const testnet = requireDeployment(485590);
+  const base = requireDeployment(8453);
 
   it("says so", () => {
     expect(nativeValueAllowed(anubis)).toBe(false);
-    expect(nativeValueAllowed(testnet)).toBe(true);
+    expect(nativeValueAllowed(base)).toBe(true);
   });
 
   it("quotes in DAI, 18 decimals, and defaults to native elsewhere", () => {
     expect(defaultQuote(anubis)).toEqual({ address: CHAIN_6714.quoteToken, symbol: "DAI", decimals: 18 });
-    expect(defaultQuote(testnet)).toEqual({ address: "0x0000000000000000000000000000000000000000", symbol: "ETH", decimals: 18 });
+    expect(defaultQuote(base)).toEqual({ address: "0x0000000000000000000000000000000000000000", symbol: "ETH", decimals: 18 });
   });
 
   it("refuses a value before a wallet opens, and lets a zero value through", () => {
     expect(() => assertNativeValue(anubis, 1n)).toThrow(/gas only/);
     expect(() => assertNativeValue(anubis, 0n)).not.toThrow();
-    expect(() => assertNativeValue(testnet, 1n)).not.toThrow();
+    expect(() => assertNativeValue(base, 1n)).not.toThrow();
   });
 
   it("uses the deployment record's Multicall3 on Anubis, the canonical one elsewhere", () => {
     expect(multicall3For(6714)).toBe(record(6714).contracts["multicall3"]?.address);
-    expect(multicall3For(485590)).toBe("0xcA11bde05977b3631167028862bE2a173976CA11");
+    expect(multicall3For(8453)).toBe("0xcA11bde05977b3631167028862bE2a173976CA11");
   });
 });
 
@@ -123,6 +122,6 @@ describe("the README quickstart", () => {
     expect(readme).not.toMatch(/Live on [^.]*HyperEVM/);
     for (const name of ["Robinhood Chain", "Base", "BNB Chain", "Kinetiq Elysium"]) expect(readme).toContain(name);
     expect(readme).toContain("Anubis");
-    expect(readme).toContain("Gully Chain Testnet");
+    expect(readme).not.toContain("Gully Chain Testnet");
   });
 });

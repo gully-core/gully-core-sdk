@@ -7,8 +7,8 @@
  * commands show that: the price per share, what you would get, the fair price, how far apart they are, the
  * check's verdict, the fee and the venues.
  *
- * QUOTE ONLY ON EVERY MAINNET. `stocks swap` builds a transaction on Gully Chain Testnet (485590) and nowhere
- * else: on any other chain it refuses HERE, before one request is made, whatever the API would answer. The API
+ * QUOTE ONLY ON EVERY MAINNET. `stocks swap` builds a transaction only on a test network in STOCK_TRADE_CHAINS (none
+ * since Gully Chain Testnet 485590 was retired; the next testnet joins when it exists): on any other chain it refuses HERE, before one request is made, whatever the API would answer. The API
  * refuses a mainnet too (403 STOCK_TRADING_OFF); this file does not rely on that.
  *
  * On the test network nothing from the API is signed on trust. The target must be a Gully Core router from the
@@ -39,9 +39,9 @@ import { EXIT, UsageError, UserError } from "../util/log.js";
 import { approvalsFrom } from "./swap.js";
 
 /** The chains the stock router quotes on. */
-export const STOCK_QUOTE_CHAINS: readonly number[] = [4663, 8453, 56, 485590];
-/** The one chain a stock swap may be built on: Gully Chain Testnet. Never a mainnet. */
-export const STOCK_TRADE_CHAIN = 485590;
+export const STOCK_QUOTE_CHAINS: readonly number[] = [4663, 8453, 56];
+/** The test networks a stock swap may be built on. Never a mainnet. Empty since Gully Chain Testnet (485590) was retired. */
+export const STOCK_TRADE_CHAINS: readonly number[] = [];
 /** The API's own ceiling on a stock trade's slippage. */
 const STOCK_MAX_SLIPPAGE_BPS = 1_000;
 const STOCK_MAX_USD = 1_000_000;
@@ -66,7 +66,7 @@ export const STOCKS_QUOTE_SPEC: CommandSpec = {
   summary: "price a stock trade in dollars: price per share, fair price, the gap, the check, fee, venues",
   usage: "gullycore stocks quote --token <symbol|address> --side buy|sell --amount-usd <n> --chain <chain>",
   flags: { ...CHAIN_FLAGS, ...API_FLAGS, ...TOKEN_FLAG, ...SIDE_FLAG, ...USD_FLAG, ...SLIPPAGE_FLAGS },
-  examples: ["gullycore stocks quote --token AAPL --side buy --amount-usd 100 --chain robinhood", "gullycore stocks quote --token dLUMA --side sell --amount-usd 25 --chain gully-testnet --json"],
+  examples: ["gullycore stocks quote --token AAPL --side buy --amount-usd 100 --chain robinhood", "gullycore stocks quote --token dLUMA --side sell --amount-usd 25 --chain base --json"],
 };
 
 export const STOCKS_VENUES_SPEC: CommandSpec = {
@@ -79,8 +79,8 @@ export const STOCKS_VENUES_SPEC: CommandSpec = {
 
 export const STOCKS_SWAP_SPEC: CommandSpec = {
   name: "stocks swap",
-  summary: "trade a demo stock on Gully Chain Testnet; quote only on every other chain",
-  usage: "gullycore stocks swap --token <symbol|address> --side buy|sell --amount-usd <n> --chain gully-testnet [signing]",
+  summary: "trade a demo stock on a test network (none right now); quote only on every other chain",
+  usage: "gullycore stocks swap --token <symbol|address> --side buy|sell --amount-usd <n> --chain base [signing]",
   flags: {
     ...CHAIN_FLAGS,
     ...SIGNER_FLAGS,
@@ -91,7 +91,7 @@ export const STOCKS_SWAP_SPEC: CommandSpec = {
     ...SLIPPAGE_FLAGS,
     recipient: { kind: "string", describe: "who receives the output (default: the sender)", placeholder: "<address>" },
   },
-  examples: ["gullycore stocks swap --token dLUMA --side buy --amount-usd 5 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore stocks swap --token dLUMA --side buy --amount-usd 5 --chain base --dry-run --from 0x…"],
 };
 
 export const STOCKS_SPECS = [STOCKS_LIST_SPEC, STOCKS_QUOTE_SPEC, STOCKS_VENUES_SPEC, STOCKS_SWAP_SPEC];
@@ -483,7 +483,7 @@ export async function runStocksList(argv: readonly string[]): Promise<number> {
     return { ...t, chainId: ctx.chainId, priceFeed, routable: t.excluded === null };
   });
   out.line(ui.bold(`${rows.length} stock token${rows.length === 1 ? "" : "s"} on ${ctx.name}`));
-  out.line(ui.muted(trading && ctx.chainId === STOCK_TRADE_CHAIN ? "Test network: these can be traded with gullycore stocks swap." : "Quote only on this chain: gullycore stocks quote."));
+  out.line(ui.muted(trading && STOCK_TRADE_CHAINS.includes(ctx.chainId) ? "Test network: these can be traded with gullycore stocks swap." : "Quote only on this chain: gullycore stocks quote."));
   if (rows.length === 0) out.line("  None yet.");
   for (const r of rows) {
     const feed = r.priceFeed === "feed" ? "price feed: yes" : r.priceFeed === "demo-reference" ? "price: the demo's own reference" : "price feed: none recorded";
@@ -492,7 +492,7 @@ export async function runStocksList(argv: readonly string[]): Promise<number> {
   }
   out.line(ui.muted("gullycore stocks venues shows each one's price now and whether its market is open."));
   closingLines(out, null);
-  out.result("stocks list", { chainId: ctx.chainId, result: { chain: ctx.name, trading: trading && ctx.chainId === STOCK_TRADE_CHAIN, quoteOnly: !(trading && ctx.chainId === STOCK_TRADE_CHAIN), mainnet, tokens: rows, notice: STOCK_NOTICE } });
+  out.result("stocks list", { chainId: ctx.chainId, result: { chain: ctx.name, trading: trading && STOCK_TRADE_CHAINS.includes(ctx.chainId), quoteOnly: !(trading && STOCK_TRADE_CHAINS.includes(ctx.chainId)), mainnet, tokens: rows, notice: STOCK_NOTICE } });
   return 0;
 }
 
@@ -511,9 +511,9 @@ export async function runStocksQuote(argv: readonly string[]): Promise<number> {
   const stock = await resolveStock(api, ctx, requireFlag(cmd, "token", "a symbol from gullycore stocks list, or the token's address"));
   const q = await fetchQuote(api, ctx, { token: stock.address, label: stock.label, side, amountUsd, bps });
   review(out, ctx, q);
-  if (ctx.chainId !== STOCK_TRADE_CHAIN) out.line(ui.muted(`Quote only on ${ctx.name}: this cannot be traded from here.`));
+  if (!STOCK_TRADE_CHAINS.includes(ctx.chainId)) out.line(ui.muted(`Quote only on ${ctx.name}: this cannot be traded from here.`));
   closingLines(out, q.market);
-  out.result("stocks quote", { chainId: ctx.chainId, result: { ...quoteJson(q), quoteOnly: ctx.chainId !== STOCK_TRADE_CHAIN, notice: STOCK_NOTICE } });
+  out.result("stocks quote", { chainId: ctx.chainId, result: { ...quoteJson(q), quoteOnly: !STOCK_TRADE_CHAINS.includes(ctx.chainId), notice: STOCK_NOTICE } });
   return 0;
 }
 
@@ -569,7 +569,7 @@ export async function runStocksVenues(argv: readonly string[]): Promise<number> 
   out.line("");
   out.line(ui.muted("Fee rule: 0% Gully fee on Gully Core pools, the fill router's fee (0.15%) on other venues."));
   closingLines(out, anyClosed ? { state: "closed", session: null } : null);
-  out.result("stocks venues", { chainId: ctx.chainId, result: { chain: ctx.name, side: "buy", amountUsd, generatedAt: text(d["generatedAt"]), rows, quoteOnly: ctx.chainId !== STOCK_TRADE_CHAIN, notice: STOCK_NOTICE } });
+  out.result("stocks venues", { chainId: ctx.chainId, result: { chain: ctx.name, side: "buy", amountUsd, generatedAt: text(d["generatedAt"]), rows, quoteOnly: !STOCK_TRADE_CHAINS.includes(ctx.chainId), notice: STOCK_NOTICE } });
   return 0;
 }
 
@@ -654,8 +654,8 @@ export async function runStocksSwap(argv: readonly string[]): Promise<number> {
   }
   const ctx = resolveChain({ chain: cmd.str("chain"), rpc: cmd.str("rpc"), deployment: cmd.str("deployment") });
   /* THE RULE. Before any request, any read, any key: a stock is never traded off the test network. */
-  if (ctx.chainId !== STOCK_TRADE_CHAIN || ctx.isMainnet) {
-    throw new UserError(`Stock trading is quote only on ${ctx.name}. Use gullycore stocks quote.`, `stock swaps run on ${chainName(STOCK_TRADE_CHAIN)} (${STOCK_TRADE_CHAIN}) only; nothing was built or signed`, EXIT.REFUSED);
+  if (!STOCK_TRADE_CHAINS.includes(ctx.chainId) || ctx.isMainnet) {
+    throw new UserError(`Stock trading is quote only on ${ctx.name}. Use gullycore stocks quote.`, `${STOCK_TRADE_CHAINS.length === 0 ? "no network takes stock swaps right now" : `stock swaps run on ${STOCK_TRADE_CHAINS.map((id) => `${chainName(id)} (${id})`).join(", ")} only`}; nothing was built or signed`, EXIT.REFUSED);
   }
   const d = requireDeployment(ctx);
   const side = parseSide(cmd.str("side"));

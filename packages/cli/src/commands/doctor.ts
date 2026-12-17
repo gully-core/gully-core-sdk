@@ -45,7 +45,7 @@ export const DOCTOR_SPEC: CommandSpec = {
     terms: { kind: "string", describe: "the terms file to compare --site against", placeholder: "<file>" },
     project: { kind: "string", describe: "a scaffolded project: run its own gullycore:verify", placeholder: "<dir>" },
   },
-  examples: ["gullycore doctor --chain gully-testnet", "gullycore doctor --chain gully-testnet --address 0x… --json"],
+  examples: ["gullycore doctor --chain base", "gullycore doctor --chain base --address 0x… --json"],
 };
 
 export type CheckStatus = "ok" | "warn" | "fail" | "info";
