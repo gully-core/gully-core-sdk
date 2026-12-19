@@ -15,7 +15,18 @@
 //   { "type": "hosts", "file": "<path>", "domains": ["gullycore.xyz", ...] }  every https host of those domains is a registry host
 //   { "type": "socials", "file": "<path>", "product": "<id>" }       the file links every registry social of the product (default
 //        this repo's product) and links no other account of that product on the same social sites (e.g. an old X handle)
-// Exceptions live in the registry (kits.json `accept`, with an expiry date), never in this file or in checks.json.
+//   RouterHouse surfaces (2026-12-10), against snapshot.routerhouse (the feature manifest generated from the live API by
+//   gully-ops stack/routerhouse/gen-manifest.mjs). `paths` = files or folders (text files, read recursively):
+//   { "type": "rh-openapi", "file": "<json>" }                       the copy of openapi.json == the live API's (canonical hash)
+//   { "type": "rh-operations", "paths": [...] }                      every API operation path appears (Postman, Bruno, CLI, SDK)
+//   { "type": "rh-chains", "paths": [...], "by": "name"|"id" }        every live chain is named
+//   { "type": "rh-features", "paths": [...], "surface": "<kind>" }   every live feature with a word for that surface kind is there
+//   { "type": "rh-stale", "paths": [...] }                           no phrase the manifest marks stale (e.g. "Solana ... soon")
+//   (every rh-* check with `paths` also takes "exclude": [...] = files or folders left out, e.g. a copy of the live spec)
+//   { "type": "rh-venues", "file": "<json>", "select": "venues[]", "chain": "<key>", "id": "<key>", "routed": "<key>" }
+//        every venue the API lists is in the file with the same routed flag (a registry bundle, a vendored venue list)
+// Exceptions live in the registry (kits.json `accept`, with an expiry date; RouterHouse: stack/routerhouse/features.json
+// `accept`), never in this file or in checks.json.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,6 +52,25 @@ function select(o, p) {
   return cur;
 }
 const lf = (b) => Buffer.from(b.toString('utf8').split('\r\n').join('\n'), 'utf8');
+const sortKeys = (o) => (Array.isArray(o) ? o.map(sortKeys) : o && typeof o === 'object' ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sortKeys(o[k])])) : o);
+const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'build', 'coverage', '.stack']);
+/** Text of files and folders (recursive), for the rh-* checks. */
+function textOf(root, paths, exclude = []) {
+  const parts = [];
+  const skip = exclude.map((x) => path.join(root, x));
+  const walk = (p) => {
+    if (skip.some((x) => p === x || p.startsWith(x + path.sep))) return;
+    const st = fs.statSync(p);
+    if (st.isDirectory()) { for (const n of fs.readdirSync(p).sort()) if (!SKIP_DIRS.has(n)) walk(path.join(p, n)); return; }
+    if (st.size > 2_000_000) return;
+    const b = fs.readFileSync(p);
+    if (!b.subarray(0, 8000).includes(0)) parts.push(b.toString('utf8'));
+  };
+  for (const p of paths || []) walk(path.join(root, p));
+  return parts.join('\n');
+}
+/** An OpenAPI path as a regex that matches it written as {id}, :id, {{id}} or a sample value. */
+const pathRe = (p) => new RegExp(`${p.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{[^}]+\\?\}/g, `(?:\\{[^}/]+\\}|\\{\\{[^}/]+\\}\\}|:[A-Za-z_]+|\\$\\{[^}]+\\}|[^/\\s"'?{}]+)`)}(?![A-Za-z0-9_/-])`);
 const today = (now) => now.toISOString().slice(0, 10);
 
 export function run({ root, snapshot, checks, selfBytes, now = new Date() }) {
@@ -142,6 +172,57 @@ export function run({ root, snapshot, checks, selfBytes, now = new Date() }) {
         const other = [...new Set([...txt.matchAll(re)].map((m) => m[0]))].filter((u) => !known.has(norm(u)) && u.toLowerCase().includes(pid.toLowerCase()));
         if (!missing.length && !other.length) pass(`${label}: ${want.length} ${pid} social(s) = registry`);
         else fail(`${label}: ${missing.length ? `missing ${missing.join(',')} ` : ''}${other.length ? `not the registry's ${pid} account: ${other.join(', ')}` : ''}`.trim());
+      } else if (c.type.startsWith('rh-')) {
+        const rh = snapshot.routerhouse;
+        if (!rh) { fail(`${label}: the snapshot has no routerhouse manifest`); continue; }
+        // exceptions: features.json `accept` { repo, check, item, until, reason }
+        const acc = (item) => {
+          const a = (rh.accept || []).find((x) => x.repo === checks.repo && x.check === c.type && x.item === item);
+          if (!a) return false;
+          if (a.until < today(now)) { fail(`${label} ${item}: the registry's exception expired on ${a.until} (${a.reason})`); return true; }
+          warn(`${label} ${item}: known drift accepted until ${a.until} (${a.reason})`);
+          return true;
+        };
+        const where = (c.paths || [c.file]).join(', ');
+        if (c.type === 'rh-openapi') {
+          const h = crypto.createHash('sha256').update(JSON.stringify(sortKeys(JSON.parse(fs.readFileSync(file(c.file), 'utf8'))))).digest('hex');
+          if (h === rh.api.openapiSha256) pass(`${label}: = live OpenAPI ${rh.api.version} (${rh.api.operations.length} operations)`);
+          else fail(`${label}: not the live OpenAPI (${h.slice(0, 12)} vs ${rh.api.openapiSha256.slice(0, 12)}): copy https://api.routerhouse.xyz/openapi.json and regenerate`);
+        } else if (c.type === 'rh-operations') {
+          const txt = textOf(root, c.paths, c.exclude);
+          const missing = [...new Set(rh.api.operations.map((o) => o.op.split(' ')[1]))].filter((p) => !pathRe(p).test(txt) && !acc(p));
+          if (!missing.length) pass(`${label}: every API path in ${where}`);
+          else fail(`${label}: ${where} lacks ${missing.join(', ')}`);
+        } else if (c.type === 'rh-chains') {
+          const txt = textOf(root, c.paths, c.exclude).replace(/\s+/g, ' '); // a name wrapped over two lines still counts
+          const live = rh.chains.filter((x) => x.status === 'live');
+          const missing = live.filter((x) => !txt.includes(c.by === 'id' ? x.id : x.name)).map((x) => (c.by === 'id' ? x.id : x.name)).filter((x) => !acc(x));
+          if (!missing.length) pass(`${label}: ${live.length} live chain(s) named in ${where}`);
+          else fail(`${label}: ${where} does not name ${missing.join(', ')}`);
+        } else if (c.type === 'rh-features') {
+          const txt = textOf(root, c.paths, c.exclude);
+          const want = rh.features.filter((f) => f.state === 'live' && f.surfaces?.[c.surface]);
+          const missing = want.filter((f) => !new RegExp(f.surfaces[c.surface]).test(txt)).map((f) => f.id).filter((id) => !acc(id));
+          if (!missing.length) pass(`${label}: ${want.length} live feature(s) shown on ${c.surface}`);
+          else fail(`${label}: ${c.surface} (${where}) lacks live feature(s) ${missing.map((id) => `${id} /${want.find((f) => f.id === id).surfaces[c.surface]}/`).join(', ')}`);
+        } else if (c.type === 'rh-stale') {
+          const txt = textOf(root, c.paths, c.exclude);
+          const hits = (rh.stale || []).filter((s) => new RegExp(s.regex).test(txt) && !acc(s.feature));
+          if (!hits.length) pass(`${label}: no stale RouterHouse wording in ${where}`);
+          else fail(`${label}: stale wording in ${where}: ${hits.map((h) => `"${(txt.match(new RegExp(h.regex)) || [''])[0].slice(0, 80)}" (${h.why})`).join('; ')}`);
+        } else if (c.type === 'rh-venues') {
+          const rows = select(JSON.parse(fs.readFileSync(file(c.file), 'utf8')), c.select || 'venues[]');
+          const key = (ch, id) => `${ch}:${id}`;
+          const have = Object.fromEntries(rows.map((r) => [key(String(r?.[c.chain || 'chain']), String(r?.[c.id || 'id'])), r]));
+          const bad = [];
+          for (const ch of rh.chains) for (const v of ch.venues) {
+            const r = have[key(ch.id, v.id)];
+            if (!r) { if (!acc(key(ch.id, v.id))) bad.push(`${key(ch.id, v.id)} missing`); continue; }
+            if (c.routed && Boolean(r[c.routed]) !== v.routed && !acc(key(ch.id, v.id))) bad.push(`${key(ch.id, v.id)} routed=${Boolean(r[c.routed])}, API ${v.routed}`);
+          }
+          if (!bad.length) pass(`${label}: every API venue matches`);
+          else fail(`${label}: ${bad.slice(0, 12).join('; ')}${bad.length > 12 ? ` (+${bad.length - 12})` : ''}`);
+        } else fail(`${label}: unknown check type`);
       } else fail(`${label}: unknown check type`);
     } catch (e) { fail(`${label}: ${e.message}`); }
   }
