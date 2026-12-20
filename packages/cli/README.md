@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://gullycore.xyz">Website</a> ·
   <a href="https://docs.gullycore.xyz/cli/">Docs</a> ·
-  <a href="https://github.com/gully-labs/gully-core-sdk">GitHub</a>
+  <a href="https://github.com/gully-core/gully-core-sdk">GitHub</a>
 </p>
 
 # @gullycore/cli — the `gullycore` command
@@ -249,7 +249,7 @@ Generated projects compile against Gully Core's contracts, resolved in this orde
 3. a walk up from the output directory (and then the current directory) looking
    for `packages/core`
 4. none of those: the scaffolder fetches the public contracts repository
-   (<https://github.com/gully-labs/gully-core>) into the project as the git
+   (<https://github.com/gully-core/gully-core>) into the project as the git
    submodule `lib/gullycore-contracts`, at the one commit this release names, with
    its own submodules (as `git clone --recurse-submodules` gives them), and checks
    the commit after the fetch.

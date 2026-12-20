@@ -66,7 +66,7 @@
     "directory": "packages/create-gully-core-app"
   },
   "bugs": {
-    "url": "https://github.com/gully-labs/gully-core-sdk/issues"
+    "url": "https://github.com/gully-core/gully-core-sdk/issues"
   },
   "author": "Gully Labs (https://gullylabs.xyz)"
 }

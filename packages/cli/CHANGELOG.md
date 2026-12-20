@@ -111,7 +111,7 @@
   token there.
 - `launch` follows launch kit release 2: the fixed 1,000,000,000 supply, the fixed 50% protocol share, and a
   tax that may last forever (`--tax-days forever`). Any tax used to be refused on such a kit.
-- `gullycore new` and `devnet` fetch the public contracts, https://github.com/gully-labs/gully-core at
+- `gullycore new` and `devnet` fetch the public contracts, https://github.com/gully-core/gully-core at
   e98ab87, with their submodules. `devnet` deploys plainly: the public contracts carry no CREATE3 factory,
   so its deployment JSON has no `create3Factory` field any more.
 - The bundled terminal logo was another project's. It now comes from Gully Chain kit v4's gc-icon.svg, carried
@@ -133,7 +133,7 @@
 Ported version; never published to npm by Gully Labs.
 
 - With no Gully Core checkout on disk, `create-gully-core-hook` / `gullycore new` fetches the public
-  contracts repository (<https://github.com/gully-labs/gully-core>) into the project as the
+  contracts repository (<https://github.com/gully-core/gully-core>) into the project as the
   submodule `lib/gullycore-contracts`, at one pinned commit, and checks the commit after the fetch.
 - Generated hooks, tests and deploy scripts carry GPL-2.0-or-later.
 - Generated app projects depend on `@gullylabs/core-sdk` ^0.2.0 from npm.

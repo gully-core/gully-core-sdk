@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://gullycore.xyz">Website</a> ·
   <a href="https://docs.gullycore.xyz">Docs</a> ·
-  <a href="https://github.com/gully-labs/gully-core-sdk">GitHub</a>
+  <a href="https://github.com/gully-core/gully-core-sdk">GitHub</a>
 </p>
 
 # @gullycore/create-app

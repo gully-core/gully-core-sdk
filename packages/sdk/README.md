@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://gullycore.xyz">Website</a> ·
   <a href="https://docs.gullycore.xyz">Docs</a> ·
-  <a href="https://github.com/gully-labs/gully-core-sdk">GitHub</a>
+  <a href="https://github.com/gully-core/gully-core-sdk">GitHub</a>
 </p>
 
 # @gullycore/sdk
@@ -13,7 +13,7 @@ TypeScript SDK for **Gully Core**: a hooks platform on its own Infinity-architec
 **Live on Anubis (6714), Robinhood Chain (4663), Base (8453), BNB Chain (56) and Kinetiq Elysium
 (99901).** Every chain runs launch release 3 and fee controller V5. Every address ships
 in this package's address book, generated from the public deployment records in
-[gully-labs/gully-core](https://github.com/gully-labs/gully-core/tree/main/deployments) and checked against
+[gully-core/gully-core](https://github.com/gully-core/gully-core/tree/main/deployments) and checked against
 <https://gullycore.xyz/manifest.json>. MIT.
 
 ```bash
@@ -826,8 +826,8 @@ The bitmap offsets, the `parameters` layout and the dependency rules were read f
 |---|---|
 | Website | <https://gullycore.xyz> |
 | Docs | <https://docs.gullycore.xyz> |
-| Source | <https://github.com/gully-labs/gully-core-sdk> |
-| Contracts | <https://github.com/gully-labs/gully-core> |
+| Source | <https://github.com/gully-core/gully-core-sdk> |
+| Contracts | <https://github.com/gully-core/gully-core> |
 | Org | <https://github.com/gully-labs> |
 
 Issues and pull requests belong on the source repo above. The package is developed in Gully Labs'

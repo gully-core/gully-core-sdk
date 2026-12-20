@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 /* Writes src/deployments/generated/chain<id>.ts from a Gully Core deployment record.
 
-     records/gully-core-<id>.json   byte copy of deployments/<id>.json in the public gully-labs/gully-core repo
-                                    (https://github.com/gully-labs/gully-core). Never edited here; scripts/sync-check.mjs
+     records/gully-core-<id>.json   byte copy of deployments/<id>.json in the public gully-core/gully-core repo
+                                    (https://github.com/gully-core/gully-core). Never edited here; scripts/sync-check.mjs
                                     fails when it differs from that repo or from https://gullycore.xyz/manifest.json.
      records/chain-<id>.json        what the record does not hold (names, block numbers, tokens). No contract address.
 
