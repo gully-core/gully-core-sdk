@@ -1,13 +1,19 @@
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
 import { afterEach, describe, expect, it } from "vitest";
 
-import { KIT, setColour, stripAnsi } from "../src/lib/brand.js";
-import { logoMode, markRows, renderLogo } from "../src/lib/logo.js";
-import { GC_ICON_SVG_B64, ICON_PNG, MARK } from "../src/lib/logo.generated.js";
+import { BRAND_LINE, LINKS, setColour, stripAnsi } from "../src/lib/brand.js";
+import { MARK, logoMode, renderLogo } from "../src/lib/logo.js";
+import { setJsonStdout } from "../src/lib/output.js";
+import { CLI_VERSION } from "../src/version.js";
 
-const KEYS = ["GULLYCORE_LOGO", "CI", "TERM_PROGRAM", "KITTY_WINDOW_ID", "TERM", "LC_TERMINAL", "GHOSTTY_RESOURCES_DIR"];
+const KEYS = ["GULLYCORE_LOGO", "CI", "NO_COLOR", "TERM", "FORCE_COLOR"];
 const saved = Object.fromEntries(KEYS.map((k) => [k, process.env[k]]));
 const tty = { isTTY: true } as NodeJS.WriteStream;
 const pipe = { isTTY: false } as NodeJS.WriteStream;
+const RETIRED = /Gully (ID|Pay|RPC|AI|Multisig|Chain|Studio)\b|@gullylabs\/core-cli|create-core-app|audited/;
 
 function env(vars: Record<string, string>): void {
   for (const k of KEYS) delete process.env[k];
@@ -20,36 +26,32 @@ afterEach(() => {
     else process.env[k] = saved[k];
   }
   setColour(true);
+  setJsonStdout(false);
 });
 
-describe("logo: Gully Core's own", () => {
-  it("carries no trace of the old blue palette", async () => {
-    const { readFileSync, readdirSync } = await import("node:fs");
-    const dir = new URL("../src/lib/", import.meta.url);
-    for (const f of readdirSync(dir)) expect(readFileSync(new URL(f, dir), "utf8"), f).not.toMatch(/2b8bff/i);
-    expect(KIT.gullycoreBlue).toBe("#00C878");
-  });
-  it("carries the kit's gc-icon.svg byte for byte, the hash the kit-v4 records", async () => {
-    const { createHash } = await import("node:crypto");
-    const { existsSync, readFileSync } = await import("node:fs");
-    const bytes = Buffer.from(GC_ICON_SVG_B64, "base64");
-    expect(createHash("sha256").update(bytes).digest("hex").slice(0, 12)).toBe("4f86d2a0c2bb");
-    const kit = new URL("../../../apps/web/public/identity/gc-icon.svg", import.meta.url);
-    if (existsSync(kit)) expect(bytes.equals(readFileSync(kit))).toBe(true);
-  });
-  it("renders that file: a real PNG, and an emerald mark in the blocks", () => {
-    expect(Buffer.from(ICON_PNG, "base64").subarray(1, 4).toString("latin1")).toBe("PNG");
-    const pixels = MARK.join(",").split(",").filter(Boolean);
-    expect(pixels.length).toBeGreaterThan(20);
-    for (const hex of pixels) {
-      const [r, g, b] = [hex.slice(0, 2), hex.slice(2, 4), hex.slice(4, 6)].map((h) => Number.parseInt(h, 16)) as [number, number, number];
-      expect(g, hex).toBeGreaterThan(r);
-      expect(g, hex).toBeGreaterThan(b);
+describe("the mark: the kit's hex-C icon as ASCII", () => {
+  it("is six lines of plain ASCII, at most 12 columns", () => {
+    expect(MARK).toHaveLength(6);
+    for (const row of MARK) {
+      expect(row.length).toBeLessThanOrEqual(12);
+      expect(row).toMatch(/^[\x20-\x7e]*$/);
     }
   });
+  it("renders as at most six lines, in the kit orange, with the name and the links", () => {
+    env({});
+    setColour(true);
+    const out = renderLogo(tty, "ascii");
+    expect(out.trimEnd().split("\n")).toHaveLength(6);
+    expect(out).toContain("\u001B[38;2;253;119;22m");
+    const plain = stripAnsi(out);
+    expect(plain).toContain("Gully Core");
+    expect(plain).toContain("gullycore.xyz");
+    expect(plain).toContain("docs.gullycore.xyz");
+    expect(plain).not.toMatch(RETIRED);
+  });
 });
 
-describe("logo: never where it could reach a parser", () => {
+describe("the mark never reaches a parser", () => {
   it("is off when the stream is not a TTY", () => {
     env({});
     setColour(true);
@@ -57,56 +59,56 @@ describe("logo: never where it could reach a parser", () => {
     expect(renderLogo(pipe)).toBe("");
   });
   it("is off when colour is off (NO_COLOR, TERM=dumb)", () => {
-    env({});
+    env({ NO_COLOR: "1" });
     setColour(false);
     expect(logoMode(tty)).toBe("off");
   });
-  it("is off under CI unless explicitly forced", () => {
+  it("is off under CI unless forced on", () => {
     env({ CI: "true" });
     setColour(true);
     expect(logoMode(tty)).toBe("off");
-    env({ CI: "true", GULLYCORE_LOGO: "blocks" });
-    expect(logoMode(tty)).toBe("blocks");
+    env({ CI: "true", GULLYCORE_LOGO: "on" });
+    expect(logoMode(tty)).toBe("ascii");
+  });
+  it("is off while --json owns stdout, even when forced", () => {
+    env({ GULLYCORE_LOGO: "on" });
+    setJsonStdout(true);
+    expect(logoMode(tty)).toBe("off");
   });
   it("GULLYCORE_LOGO=off wins over everything", () => {
-    env({ GULLYCORE_LOGO: "off", TERM_PROGRAM: "iTerm.app" });
+    env({ GULLYCORE_LOGO: "off" });
     setColour(true);
     expect(logoMode(tty)).toBe("off");
   });
 });
 
-describe("logo: A (image protocol) where the terminal has one, B (blocks) elsewhere", () => {
-  it("uses Kitty graphics in Kitty and Ghostty", () => {
-    setColour(true);
-    env({ KITTY_WINDOW_ID: "1" });
-    expect(logoMode(tty)).toBe("kitty");
-    env({ TERM_PROGRAM: "ghostty" });
-    expect(logoMode(tty)).toBe("kitty");
-    expect(renderLogo(tty, "kitty")).toMatch(/^\u001B_Ga=T,f=100,t=d,c=\d+/);
-  });
-  it("uses iTerm2 inline images in iTerm2 and WezTerm", () => {
-    setColour(true);
-    env({ TERM_PROGRAM: "iTerm.app" });
-    expect(logoMode(tty)).toBe("iterm");
-    env({ TERM_PROGRAM: "WezTerm" });
-    expect(logoMode(tty)).toBe("iterm");
-    expect(renderLogo(tty, "iterm")).toMatch(/^\u001B\]1337;File=inline=1;/);
-  });
-  it("falls back to blocks in any other colour terminal", () => {
-    setColour(true);
-    env({ TERM_PROGRAM: "vscode" });
-    expect(logoMode(tty)).toBe("blocks");
-  });
-});
+/* The built binary, as a user runs it: piped (not a TTY) and with NO_COLOR, so the screen is the plain text. */
+const BIN = fileURLToPath(new URL("../dist/bin/gullycore.js", import.meta.url));
+describe.skipIf(!existsSync(BIN))("the built gullycore binary", () => {
+  const run = (args: string[], extra: Record<string, string> = {}) =>
+    spawnSync(process.execPath, [BIN, ...args], { encoding: "utf8", env: { ...process.env, NO_COLOR: "1", ...extra } });
 
-describe("logo: the block rendering is the kit mark, two pixels per cell", () => {
-  it("has one row per two pixel rows, and the wordmark beside it", () => {
-    setColour(true);
-    env({});
-    expect(markRows()).toHaveLength(MARK.length / 2);
-    const plain = stripAnsi(renderLogo(tty, "blocks"));
-    expect(plain).toContain("Gully Core");
-    expect(plain).not.toMatch(/latch|deepcore|protocol/i);
-    expect(plain).toMatch(/[▀▄]/);
+  it("--help: no escape codes, no banner, the links and the update line, no retired name", () => {
+    const r = run(["--help"]);
+    expect(r.status).toBe(0);
+    expect(r.stdout).not.toContain("\u001B");
+    expect(r.stdout).not.toContain(MARK[1]);
+    expect(r.stdout).not.toMatch(RETIRED);
+    for (const url of Object.values(LINKS)) expect(r.stdout).toContain(url);
+    expect(r.stdout).toContain("npm install -g @gullycore/cli@latest");
+    expect(r.stdout).toContain(BRAND_LINE);
+    expect(r.stdout.split("\n").slice(0, 2).join("\n")).toMatchInlineSnapshot(`
+      "gullycore v${CLI_VERSION}
+      Gully Core by Gully Labs · a fork of PancakeSwap Infinity"
+    `);
+  });
+  it("--version: the version and the docs URL on one line", () => {
+    const r = run(["--version"]);
+    expect(r.stdout).toBe(`gullycore ${CLI_VERSION} · https://docs.gullycore.xyz\n`);
+  });
+  it("--version --json: one JSON document, no banner even when forced", () => {
+    const r = run(["--version", "--json"], { GULLYCORE_LOGO: "on", FORCE_COLOR: "1" });
+    const doc = JSON.parse(r.stdout) as { result: { version: string; docs: string } };
+    expect(doc.result).toEqual({ version: CLI_VERSION, docs: "https://docs.gullycore.xyz" });
   });
 });

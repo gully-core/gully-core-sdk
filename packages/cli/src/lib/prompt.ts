@@ -10,7 +10,7 @@
  *   transcript test) without a pty.
  *
  * Kit palette: clack draws its own chrome with `node:util`'s `styleText` in terminal colours (cyan,
- * green, yellow). `installKitPalette` remaps those names onto the kit's emerald, Success and Muted,
+ * green, yellow). `installKitPalette` remaps those names onto the kit's orange, Up and Muted,
  * so the whole screen stays in the brand's colours. It patches the process-wide builtin, which is why
  * only the `gullycore` binary calls it and the library surface never does.
  */
@@ -70,11 +70,11 @@ export function installKitPalette(): void {
       return `\u001B[38;2;${(n >> 16) & 255};${(n >> 8) & 255};${n & 255}m${t}\u001B[39m`;
     };
     const COLOUR: Record<string, string> = {
-      cyan: KIT.gullycoreBlue,
-      blue: KIT.gullycoreBlue,
-      blueBright: KIT.gullycoreBlue,
-      cyanBright: KIT.gullycoreBlue,
-      magenta: KIT.gullycoreBlue,
+      cyan: KIT.accent,
+      blue: KIT.accent,
+      blueBright: KIT.accent,
+      cyanBright: KIT.accent,
+      magenta: KIT.accent,
       green: KIT.success,
       greenBright: KIT.success,
       gray: KIT.muted,

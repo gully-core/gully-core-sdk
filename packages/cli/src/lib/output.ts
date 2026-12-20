@@ -78,6 +78,11 @@ export function failureEnvelope(command: string, message: string, hint: string |
  */
 let jsonStdout = false;
 
+/** True while a --json run owns stdout: nothing decorative may be printed. */
+export function jsonStdoutOn(): boolean {
+  return jsonStdout;
+}
+
 export function setJsonStdout(on: boolean): void {
   jsonStdout = on;
 }

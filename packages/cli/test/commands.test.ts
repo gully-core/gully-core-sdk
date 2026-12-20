@@ -80,9 +80,9 @@ describe("gullycore chain", () => {
     expect(parse(r.stdout).result.chains).toHaveLength(6);
     expect(r.stdout).not.toContain("audited");
   });
-  it("human output opens with the brand line, with the exact audit wording", async () => {
+  it("human output opens with the brand line, and claims no audit", async () => {
     const r = await capture(() => runChain(["list"]));
-    expect(r.stdout.split("\n")[0]).toBe("Gully Core by Gully Labs · built on PancakeSwap Infinity's audited core");
+    expect(r.stdout.split("\n")[0]).toBe("Gully Core by Gully Labs · a fork of PancakeSwap Infinity");
   });
   it("status reads the chain live", async () => {
     rpc.on(BOOK.launchpadV2.launchpadKitV2 as `0x${string}`, LAUNCHPAD_KIT_V2_RULES_ABI, "MIN_TRADE_FEE_PIPS", 10_000);

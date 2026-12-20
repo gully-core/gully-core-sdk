@@ -160,7 +160,7 @@ describe("--json on every command", () => {
 
     const version = await run(["--version", "--json"]);
     expect(version.code).toBe(0);
-    expect(version.doc).toMatchObject({ command: "gullycore", ok: true, result: { version: CLI_VERSION } });
+    expect(version.doc).toMatchObject({ command: "gullycore", ok: true, result: { version: CLI_VERSION, docs: "https://docs.gullycore.xyz" } });
 
     const none = await run(["--json"]);
     expect(none.code).toBe(EXIT.USAGE);
@@ -267,7 +267,7 @@ describe("--json on every command", () => {
 
   it("without --json nothing is wrapped: the screen goes to stdout as it always did", async () => {
     const r = await capture(() => runCli(["--version"]));
-    expect(r.stdout).toBe(`${CLI_VERSION}\n`);
+    expect(r.stdout).toBe(`gullycore ${CLI_VERSION} · https://docs.gullycore.xyz\n`);
     const bad = await capture(() => runCli(["frobnicate"]));
     expect(bad.code).toBe(EXIT.USAGE);
     expect(bad.stdout).toBe("");

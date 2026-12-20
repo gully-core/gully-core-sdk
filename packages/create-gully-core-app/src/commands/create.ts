@@ -18,6 +18,10 @@ import {
 import { scaffoldLaunchPage } from "../launchTemplate.js";
 import { scaffold } from "../scaffold.js";
 import { CLI_VERSION } from "../version.js";
+import { LINKS, NPM_PACKAGE, banner } from "../util/banner.js";
+
+/** `--version`: the version and where the docs are, on one line. */
+export const VERSION_LINE = `@gullycore/create-app ${CLI_VERSION} · ${LINKS.docs}`;
 
 const HELP = `
 ${bold("@gullycore/create-app")} — the Gully Core app template (DEX, Launchpad or both) on Gully Core's shared core.
@@ -64,6 +68,13 @@ ${bold("Licence")}
   This scaffold and everything it emits are MIT. The protocol contracts are
   GPL-2.0-or-later and stay that way; the front end reaches them through ABIs,
   which is not linking. See the generated README for the exact boundary.
+
+${bold("Links")}
+  site     ${LINKS.site}
+  docs     ${LINKS.docs}
+  status   ${LINKS.status}
+  support  ${LINKS.support}
+  update   npm create @gullycore/app@latest  (package ${NPM_PACKAGE})
 `;
 
 /**
@@ -165,11 +176,15 @@ export async function runCreate(argv: readonly string[]): Promise<number> {
   const args = parseArgs(argv);
 
   if (boolFlag(args, "help") || boolFlag(args, "h")) {
+    const b = banner();
+    if (b !== "") info(b);
     info(HELP);
     return 0;
   }
   if (boolFlag(args, "version") || boolFlag(args, "v")) {
-    info(CLI_VERSION);
+    const b = banner();
+    if (b !== "") info(b);
+    info(VERSION_LINE);
     return 0;
   }
 
