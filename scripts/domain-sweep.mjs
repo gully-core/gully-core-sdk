@@ -14,11 +14,14 @@
 //   old-name     "Gully ID", "Gully Pay", ... outside ONE "formerly <old name>" line per file
 //   repo         package.json repository / bugs not in the product's own GitHub org (or its listed repos while a move is pending)
 //   homepage     package.json homepage not on one of the product's canonical hosts
+//   retired-mark a retired brand file (sites/_shared/retired-marks.json, the Gully Chain kit v4) shipped as a file, inlined
+//                as base64 or raw SVG, or named by file name (gc-icon.svg)
 //   stale-allow  an allow entry that matched nothing (keeps the list honest)
 // Allow entries: package.json "domainSweep": { "allow": [ { "file", "text", "use", "reason" } ] } (or --allow file).
 //   `file` may use `*` within one path segment (dist/chunk-*.js); the entry must still match at least one line (stale-allow).
 //   `text` is the exact trimmed line; for a minified line over 300 characters, an exact substring (>= 20 chars) holding the hit.
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -116,7 +119,7 @@ export function readTgz(file) {
     const type = String.fromCharCode(h[156] || 48);
     const body = buf.subarray(o + 512, o + 512 + size);
     if (type === 'L') longName = body.toString('utf8').replace(/\0[\s\S]*$/, '');
-    else { if (type === '0') files.push({ name: (longName || name).replace(/^[^/]+\//, ''), text: body.toString('utf8') }); longName = null; }
+    else { if (type === '0') files.push({ name: (longName || name).replace(/^[^/]+\//, ''), text: body.toString('utf8'), buf: Buffer.from(body) }); longName = null; }
     o += 512 + Math.ceil(size / 512) * 512;
   }
   return files;
@@ -125,14 +128,31 @@ export function readTgz(file) {
 /** Files `npm pack` would ship from a package dir. */
 export function readPkgDir(dir) {
   const raw = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], shell: process.platform === 'win32' });
-  return JSON.parse(raw.slice(raw.indexOf('[')))[0].files.map((f) => ({ name: f.path, text: fs.readFileSync(path.join(dir, f.path), 'utf8') }));
+  return JSON.parse(raw.slice(raw.indexOf('[')))[0].files.map((f) => { const buf = fs.readFileSync(path.join(dir, f.path)); return { name: f.path, text: buf.toString('utf8'), buf }; });
 }
 
 function walk(dir, rel = '') {
   const out = [];
   for (const d of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
     const r = rel ? `${rel}/${d.name}` : d.name;
-    if (d.isDirectory()) { if (!/^(node_modules|\.git)$/.test(d.name)) out.push(...walk(dir, r)); } else out.push({ name: r, text: fs.readFileSync(path.join(dir, r), 'utf8') });
+    if (d.isDirectory()) { if (!/^(node_modules|\.git)$/.test(d.name)) out.push(...walk(dir, r)); } else { const buf = fs.readFileSync(path.join(dir, r)); out.push({ name: r, text: buf.toString('utf8'), buf }); }
+  }
+  return out;
+}
+
+/** Retired brand marks in one file: the file itself, base64 or raw-SVG inlined copies, or a retired mark's file name. */
+export function scanMarks(rules, f) {
+  const rm = rules.retiredMarks;
+  if (!rm) return [];
+  const out = [];
+  const buf = f.buf || Buffer.from(f.text ?? '', 'utf8');
+  const sha = crypto.createHash('sha256').update(buf).digest('hex');
+  const hit = rm.marks.find((m) => m.sha256 === sha);
+  if (hit) out.push({ rule: 'retired-mark', file: f.name, line: 0, hit: hit.name, say: `retired mark (${hit.group}): ship the product's own kit file` });
+  if (TEXT.test(f.name) || /\.svg$/i.test(f.name)) {
+    const text = f.text ?? buf.toString('utf8');
+    for (const p of rm.prints) if (text.includes(p.print)) out.push({ rule: 'retired-mark', file: f.name, line: 0, hit: `${p.name} (${p.how})`, say: 'retired mark inlined: use the product\'s own kit file' });
+    for (const n of rm.names) for (const m of text.matchAll(new RegExp(`(?<![\\w-])${esc(n)}(?:-[a-z0-9]+)*\\.(?:svg|png)`, 'g'))) out.push({ rule: 'retired-mark', file: f.name, line: text.slice(0, m.index).split('\n').length, hit: m[0], say: 'names a retired mark file' });
   }
   return out;
 }
@@ -145,6 +165,7 @@ export function scanFiles(rules, files, { allow = null, name = null } = {}) {
   if (pkg) findings.push(...scanManifest(rules, pkg));
   const list = (allow || pkg?.domainSweep?.allow || []).map((a) => ({ ...a }));
   for (const f of files) {
+    findings.push(...scanMarks(rules, f));
     if (!TEXT.test(f.name)) continue;
     let text = f.text;
     if (f.name === 'package.json' && pkg?.domainSweep) { const { domainSweep, ...rest } = pkg; text = JSON.stringify(rest, null, 2); }

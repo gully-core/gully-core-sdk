@@ -10,11 +10,11 @@
   "scripts": {
     "build": "pnpm -r --workspace-concurrency=1 run build",
     "typecheck": "pnpm -r run typecheck",
-    "test": "pnpm -r --workspace-concurrency=1 run test && node --test scripts/domain-sweep.test.mjs",
+    "test": "pnpm -r --workspace-concurrency=1 run test && node --test scripts/domain-sweep.test.mjs scripts/core-mark.test.mjs",
     "sync-check": "pnpm --filter @gullycore/sdk run sync-check",
     "smoke": "node scripts/smoke-pack.mjs",
     "publish:dry": "bash scripts/publish.sh --dry-run",
-    "domain-sweep": "node --test scripts/domain-sweep.test.mjs"
+    "domain-sweep": "node --test scripts/domain-sweep.test.mjs scripts/core-mark.test.mjs"
   },
   "devDependencies": {
     "ox": "0.14.65"

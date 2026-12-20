@@ -274,7 +274,7 @@ For a project site with no bundler and no React, `dist/gullycore-embed.js` (IIFE
 | `chain` | chain id; must be in the SDK's address book, else the badge says Gully Core is not deployed there |
 | `pool` / `token` | a pool id (add `pool-type="bin"` for a Bin pool) or a token address |
 | `rpc` | read through this RPC instead of the chain's public endpoints |
-| `site` | the Gully Core site origin; with it the badge links to the public lock page and shows the `gc-icon.svg` mark the site serves (`<site>/identity/gc-icon.svg`, `gc-icon-ink.svg` on a light ground), without it neither |
+| `site` | the Gully Core site origin; with it the badge links to the public lock page and shows the Gully Core kit icon the site serves (`<site>/brand/02-icon/gully-core-icon-orange.svg`, byte-identical to the kit, sha256 `a70e6271…34e6a8`; its own orange ground reads on dark and light), without it neither |
 | `theme` | `dark` (default), `light` or `system` |
 | `refresh` | seconds between re-reads (default 60, minimum 15, `0` = never) |
 
