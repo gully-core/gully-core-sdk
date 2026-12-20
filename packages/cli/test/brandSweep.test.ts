@@ -1,6 +1,6 @@
 /* PR #14's guard (apps/web/test/brandSweep.test.ts) leaves packages/cli out, so this package holds itself to
    the same lists: the old blue identity's values, its typefaces, and the kit's table as the notifier has it. */
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,27 +32,11 @@ describe("the old brand stays out of packages/cli", () => {
 });
 
 describe("the kit's colours", () => {
-  it("are the notifier's table, value for value", () => {
-    expect(BRAND_COLORS).toEqual({
-      gullycoreBlue: "#00C878",
-      deepBlue: "#005B39",
-      signalBlue: "#2CF29A",
-      void: "#0A0F0E",
-      panel: "#1A1F1E",
-      hairline: "#353F3D",
-      ink: "#D0D5DA",
-      muted: "#8FA09C",
-      success: "#10B981",
-    });
+  it("are Gully Core's orange kit (Console Night, dark values), not the retired Gully Chain kit v4", () => {
+    expect(BRAND_COLORS).toEqual({ accent: "#FD7716", ink: "#FEF4E3", muted: "#BDB29C", line: "#2B2820", void: "#0F0E0B", up: "#22AF7E" });
+    expect(KIT).toEqual({ accent: "#FD7716", success: "#22AF7E", muted: "#BDB29C" });
   });
-  it("match the notifier's file once #14 is in this tree", () => {
-    const notifier = join(CLI, "..", "notifier", "src", "brand.ts");
-    if (!existsSync(notifier)) return;
-    const text = readFileSync(notifier, "utf8");
-    if (!text.includes("#00C878")) return;
-    for (const value of Object.values(BRAND_COLORS)) expect(text).toContain(value);
-  });
-  it("are what the terminal uses", () => {
-    expect(KIT).toEqual({ gullycoreBlue: "#00C878", success: "#10B981", muted: "#8FA09C" });
+  it("no file in packages/cli carries the retired emerald", () => {
+    expect(files.filter((f) => /#00C878|#2CF29A|#005B39/i.test(readFileSync(f, "utf8")))).toEqual([]);
   });
 });

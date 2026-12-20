@@ -1,13 +1,9 @@
 // SPDX-License-Identifier: MIT
 /**
- * Terminal styling in the Gully Core kit's colours, and nothing else.
+ * Terminal styling in the Gully Core kit's colours (orange kit, Console Night), and nothing else.
  *
- * The palette is Gully Chain kit v4's table, the same `BRAND_COLORS` as `packages/notifier/src/brand.ts`. The
- * key names are the notifier's, kept so the two stay comparable: `gullycoreBlue` holds the kit's emerald. There
- * is no red in it, so an error is carried by its wording and weight, not by a colour the kit does not own.
- *
- * THE LOGO lives in ./logo.ts: the kit's gc-icon.svg rendered for a terminal image protocol, or as coloured
- * half-blocks, both generated from that file.
+ * There is no red in what the terminal uses, so an error is carried by its wording and weight.
+ * THE MARK lives in ./logo.ts: the kit's hex-C icon rendered to six lines of ASCII.
  *
  * Colour is off when `NO_COLOR` is set, when `TERM=dumb`, or when the stream is not a TTY — which is
  * picocolors' own detection (it also honours `FORCE_COLOR`). Kit colours are 24-bit escapes, so they
@@ -34,28 +30,39 @@ export function colourEnabled(): boolean {
   return enabled;
 }
 
-/** The kit's colour table, verbatim (kit v4, tokens/design-tokens.css). */
+/**
+ * Gully Core's own kit, "Console Night" (dark is the default): the --gu-* tokens of gully-ops
+ * sites/_gullycore/pixel/design-a/assets/gc-gu-tokens.css, dark values. The orange is the kit's one accent.
+ */
 export const BRAND_COLORS = {
-  gullycoreBlue: "#00C878",
-  deepBlue: "#005B39",
-  signalBlue: "#2CF29A",
-  void: "#0A0F0E",
-  panel: "#1A1F1E",
-  hairline: "#353F3D",
-  ink: "#D0D5DA",
-  muted: "#8FA09C",
-  success: "#10B981",
+  accent: "#FD7716",
+  ink: "#FEF4E3",
+  muted: "#BDB29C",
+  line: "#2B2820",
+  void: "#0F0E0B",
+  up: "#22AF7E",
 } as const;
 
 /** The three the terminal uses. */
 export const KIT = {
-  gullycoreBlue: BRAND_COLORS.gullycoreBlue,
-  success: BRAND_COLORS.success,
+  accent: BRAND_COLORS.accent,
+  success: BRAND_COLORS.up,
   muted: BRAND_COLORS.muted,
 } as const;
 
+/** The links every help screen and --version carry (gully-ops stack/registry/products.json, id gully-core). */
+export const LINKS = {
+  site: "https://gullycore.xyz",
+  docs: "https://docs.gullycore.xyz",
+  status: "https://status.gullylabs.xyz",
+  support: "team@gullylabs.xyz",
+} as const;
+
+/** The npm package to update to: the scope moved from @gullylabs to @gullycore. */
+export const NPM_PACKAGE = "@gullycore/cli";
+
 /** The one line every command opens with (never in --json). */
-export const BRAND_LINE = "Gully Core by Gully Labs · built on PancakeSwap Infinity's audited core";
+export const BRAND_LINE = "Gully Core by Gully Labs · a fork of PancakeSwap Infinity";
 
 function rgb(hex: string): (text: string) => string {
   const n = Number.parseInt(hex.slice(1), 16);
@@ -63,7 +70,7 @@ function rgb(hex: string): (text: string) => string {
   return (text) => (enabled ? `${open}${text}\u001B[39m` : text);
 }
 
-const accent = rgb(KIT.gullycoreBlue);
+const accent = rgb(KIT.accent);
 const green = rgb(KIT.success);
 const grey = rgb(KIT.muted);
 

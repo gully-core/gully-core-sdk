@@ -36,7 +36,7 @@ import { runStocks } from "./commands/stocks.js";
 import { runSwap } from "./commands/swap.js";
 import { runLock, runMultisend, runSplit } from "./commands/utilities.js";
 import { runVault } from "./commands/vault.js";
-import { BRAND_LINE, ui } from "./lib/brand.js";
+import { BRAND_LINE, LINKS, NPM_PACKAGE, ui } from "./lib/brand.js";
 import { printLogo } from "./lib/logo.js";
 import { currentCommand, normalizeError, resetCurrentCommand } from "./lib/command.js";
 import { JSON_SCHEMA, failureEnvelope, setJsonStdout, successEnvelope } from "./lib/output.js";
@@ -109,7 +109,17 @@ ${ui.bold("EXAMPLES")}
 Run \`gullycore <command> --help\` for a command's options. Every prompt has a flag; --yes and --json
 make any command scriptable. Every command takes --json and then prints exactly one document on stdout
 (schema ${JSON_SCHEMA}); a failure is { ok: false, error: { message, hint, exitCode } }.
+
+${ui.bold("LINKS")}
+  site     ${LINKS.site}
+  docs     ${LINKS.docs}
+  status   ${LINKS.status}
+  support  ${LINKS.support}
+  update   npm install -g ${NPM_PACKAGE}@latest
 `;
+
+/** `gullycore --version`: the version and where its docs are, on one line. */
+export const VERSION_LINE = `gullycore ${CLI_VERSION} · ${LINKS.docs}`;
 
 /** `new`, `init` and `bitmap` parse their own flags and do not know --json: `runCli` wraps what they print. */
 const withoutJson = (argv: readonly string[]): string[] => argv.filter((a) => a !== "--json");
@@ -123,7 +133,8 @@ export async function dispatch(argv: readonly string[]): Promise<number> {
     return command === undefined ? EXIT.USAGE : 0;
   }
   if (command === "--version" || command === "-v") {
-    info(CLI_VERSION);
+    printLogo();
+    info(VERSION_LINE);
     return 0;
   }
   installKitPalette();
@@ -294,7 +305,7 @@ export async function runCli(input: readonly string[]): Promise<number> {
     /* `devnet --json` prints its addresses as one object: kept at the top level as before, and under `result`. */
     Object.assign(body, object, { result: object });
   } else if (argv[0] === "--version" || argv[0] === "-v") {
-    body["result"] = { version: CLI_VERSION };
+    body["result"] = { version: CLI_VERSION, docs: LINKS.docs };
   } else if (first === "completion" && code === 0 && !askedHelp) {
     body["result"] = { shell: words[1] ?? null, script: captured };
   } else {
