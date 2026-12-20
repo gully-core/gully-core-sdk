@@ -3,6 +3,10 @@
 MIT. Source: <https://github.com/gully-core/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
+## 0.6.2 (2026-12-20)
+
+- The npm page shows the generated README top (Gully Core banner, install line, short quickstart, links from the registry): 0.6.1 was packed before that README landed. No code change.
+
 ## 0.6.1 (2026-12-20)
 
 - Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
