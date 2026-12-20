@@ -51,7 +51,7 @@ describe("coding-agent prompts", () => {
     });
   }
 
-  /* The contracts live in https://github.com/gully-labs/gully-core (packages/). Name that folder in GULLYCORE_CONTRACTS_DIR to
+  /* The contracts live in https://github.com/gully-core/gully-core (packages/). Name that folder in GULLYCORE_CONTRACTS_DIR to
      check the prompt against the Solidity; without it only the prompt's own wording is checked. */
   const CONTRACTS = process.env["GULLYCORE_CONTRACTS_DIR"];
   it.skipIf(!CONTRACTS)("the launchpad prompt's limits are the guards' constants", () => {
