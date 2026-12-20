@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://gullychain.xyz/core">
-    <img src="https://raw.githubusercontent.com/gully-labs/gullychain-sdk/main/.github/assets/og-image-1200x630.png"
+  <a href="https://gullycore.xyz">
+    <img src="https://gullycore.xyz/og/og-landing-dark.png"
          alt="Gully Core — Launch on one core." width="640">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://gullychain.xyz/core">Website</a> ·
+  <a href="https://gullycore.xyz">Website</a> ·
   <a href="https://www.npmjs.com/package/@gullylabs/core-widgets">npm</a> ·
   <a href="https://github.com/gully-labs">GitHub</a>
 </p>
