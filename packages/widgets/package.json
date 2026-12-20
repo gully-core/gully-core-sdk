@@ -1,6 +1,6 @@
 {
   "name": "@gullycore/widgets",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Embeddable swap, liquidity, launch and buy-alert widgets for Gully Core. Headless controllers plus drop-in styled UI, with first-class integrator fee attribution.",
   "license": "MIT",
   "type": "module",
@@ -49,7 +49,9 @@
     "test:watch": "vitest",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "build:embed": "vite build --config vite.embed.config.ts",
-    "build:buys": "vite build --config vite.buys.config.ts"
+    "build:buys": "vite build --config vite.buys.config.ts",
+    "prepack": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
+    "domain-sweep": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
   },
   "keywords": [
     "gullycore",
@@ -93,7 +95,7 @@
   "homepage": "https://docs.gullycore.xyz",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gully-labs/gully-core-sdk.git",
+    "url": "git+https://github.com/gully-core/gully-core-sdk.git",
     "directory": "packages/widgets"
   },
   "bugs": {

@@ -1,19 +1,23 @@
 # Changelog — `@gullycore/widgets` (was `@gullylabs/core-widgets`)
 
+## 0.4.1 (2026-12-20)
+
+- Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
+
 ## Unreleased
 
 - **Renamed:** the package is now `@gullycore/widgets` (was `@gullylabs/core-widgets`), same version line; earlier versions stay on npm under the old name. The error tag is `[@gullycore/widgets]`.
-- `<gully-buys>`: Gully Chain Testnet (485590) is retired and no longer a served chain; every chain reads app.gullycore.xyz.
+- `<gully-buys>`: testnet 485590 is retired and no longer a served chain; every chain reads app.gullycore.xyz.
 
 ## 0.4.0 (2026-11-28, on npm with core-sdk 0.4.0; prepared 2026-11-12)
 
 Buy alerts for any website, no Telegram group needed.
 
 - `<gully-buys chain="8453" token="0x…">`: real-time buys of a token in every Gully Core pool
-  it has on a chain, read from the pool managers' `Swap` logs through Gully RPC's keyless
+  it has on a chain, read from the pool managers' `Swap` logs through Railhaus's keyless
   project (15 s poll while the tab is visible) after a history from the Gully Core API, so
   the widget is never empty. No API key. Chains: Base, BNB Chain, Robinhood Chain, Kinetiq
-  Elysium, Anubis, Gully Chain Testnet.
+  Elysium, Anubis, the retired testnet (485590).
 - Three layouts by attribute: `feed` (card list), `strip` (one bar across the page),
   `toast` (corner pop-ups). `sells` shows sells too (red). `theme` dark (default), light, auto.
 - Dollars first ("$42.10") with the quote amount in small print, from the API's price

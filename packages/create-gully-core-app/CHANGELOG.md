@@ -2,6 +2,7 @@
 
 ## 0.6.1 (2026-12-20)
 
+- Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
 - `--help` and `--version` open with Gully Core's mark on a colour terminal: the orange kit's hex-C icon as six
   lines of ASCII, with the site and docs links. It is off with `NO_COLOR`, `TERM=dumb`, under CI and on a pipe.
 - `--version` prints `@gullycore/create-app <version> · https://docs.gullycore.xyz`.
@@ -9,8 +10,8 @@
 
 ## Unreleased
 
-- **Renamed:** the package is now `@gullycore/create-app` (was `@gullylabs/create-core-app`), same version line; earlier versions stay on npm under the old name. `npm create @gullycore/app` runs it. The template installs `@gullycore/sdk`, `@gullycore/connect` and `@gullycore/widgets`; `gullycore:verify` asks `https://app.gullycore.xyz` (was the retired gullychain.xyz/core).
-- Gully Chain Testnet (485590, `gully-testnet`) is retired and no longer accepted by `--chain`.
+- **Renamed:** the package is now `@gullycore/create-app` (was `@gullylabs/create-core-app`), same version line; earlier versions stay on npm under the old name. `npm create @gullycore/app` runs it. The template installs `@gullycore/sdk`, `@gullycore/connect` and `@gullycore/widgets`; `gullycore:verify` asks `https://app.gullycore.xyz` (was a retired host).
+- Testnet 485590 (`gully-testnet`) is retired and no longer accepted by `--chain`.
 
 ## 0.6.0 (2026-12-14)
 
@@ -34,7 +35,7 @@
 - The scaffolded app installs from npm: `@gullylabs/core-connect` 0.2.0 and `@gullylabs/core-widgets` 0.3.0, which
   the template depends on, are published in the same batch (0.3.0's `npm install` failed with 404 on both).
 - `--chain` accepts every display name `--help` prints ("gully chain testnet", "BNB Chain", any case).
-- API keys link to <https://app.gullycore.xyz/app/developers> (was the retired gullychain.xyz/core/developers).
+- API keys link to <https://app.gullycore.xyz/app/developers> (was a retired page).
 - The app's `npm run build` runs Vite with a 4 GB heap (`node --max-old-space-size=4096`, works on Windows): the
   wallet stack bundles ~5,700 modules and Vite ran out of memory at Node's default heap on a 3 GB machine.
 - `--help` drops the "from a checkout" and "once the package is on npm" lines.

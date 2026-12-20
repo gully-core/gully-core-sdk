@@ -549,7 +549,7 @@ export const CHAIN_RPCS = {
   },
   /**
    * Kinetiq Elysium (99901), an Orbit L3 on HyperEVM with HYPE as gas, MAINNET. Approved as a Gully
-   * Core + Gully Multisig target 2026-11-08; release 3 deployed by Gully Labs 2026-11-09.
+   * Core + Morion Safe target 2026-11-08; release 3 deployed by Gully Labs 2026-11-09.
    * ONE endpoint, Kinetiq's own (2026-11-09; the community relays answered 429 / 502 that day). Measured from a Gully server 2026-11-09 17:20 UTC:
    * eth_chainId 0x1863d, batches, CORS *, sends reach the node; eth_getLogs with an address or topic filter answers any
    * block span, the whole chain included, and is capped by result count ("logs count limit exceeded (10000)", -32005);

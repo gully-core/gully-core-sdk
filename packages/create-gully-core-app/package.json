@@ -37,7 +37,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
-    "test:template": "node scripts/test-template.mjs"
+    "test:template": "node scripts/test-template.mjs",
+    "prepack": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
+    "domain-sweep": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
   },
   "keywords": [
     "gullycore",
@@ -62,7 +64,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gully-labs/gully-core-sdk.git",
+    "url": "git+https://github.com/gully-core/gully-core-sdk.git",
     "directory": "packages/create-gully-core-app"
   },
   "bugs": {

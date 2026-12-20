@@ -164,10 +164,10 @@ export const GULLYCORE_UNLISTED_CHAINS = [
  * Mainnet first: this order is what the switcher shows.
  */
 /* Driven by the SDK address book, never listed by hand: a chain appears in every switcher the day its record lands
-   (Gully Chain mainnet and the rest follow their own deploys). */
+   (other chains follow their own deploys). */
 export const GULLYCORE_DEPLOYED_CHAIN_IDS: readonly number[] = GULLYCORE_CHAIN_IDS
 
-/** Default chain for a fresh session: Base (the Gully Chain testnet 485590 is retired). */
+/** Default chain for a fresh session: Base (the testnet 485590 is retired). */
 export const GULLYCORE_DEFAULT_CHAIN: Chain = base
 
 /** Lookup by id across the whole Gully Core list. */

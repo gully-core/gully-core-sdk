@@ -1,6 +1,6 @@
 {
   "name": "@gullycore/connect",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "MIT-licensed wallet layer for Gully Core: a thin, Gully Core-themed wrapper over RainbowKit + wagmi, plus the Gully Core chain list with probed, redundant public RPC endpoints.",
   "license": "MIT",
   "type": "module",
@@ -41,7 +41,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/emit-css.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
+    "domain-sweep": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
   },
   "keywords": [
     "gullycore",
@@ -79,7 +81,7 @@
   "homepage": "https://docs.gullycore.xyz",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gully-labs/gully-core-sdk.git",
+    "url": "git+https://github.com/gully-core/gully-core-sdk.git",
     "directory": "packages/connect"
   },
   "bugs": {
