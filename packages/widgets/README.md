@@ -258,7 +258,7 @@ The locker is not in this bundle: it signs transactions, and a framework-free sc
 Real-time buys of a token on any website, with no Telegram group tracking it and no key. One script tag, one element: every Gully Core pool of the token on the chain (launch pools, DEX pools, hook pools) is followed; the history comes from the Gully Core API's index and the live tail from the pool managers' `Swap` logs, read through Railhaus's keyless project every 15 s while the tab is visible (the same reader the app's token page polls).
 
 ```html
-<script src="https://gullycore.xyz/buys.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@gullycore/widgets/dist/buys.js" defer></script>
 
 <gully-buys chain="8453" token="0x…token…" layout="feed"></gully-buys>
 <gully-buys chain="99901" token="0x…token…" layout="strip" theme="light"></gully-buys>
