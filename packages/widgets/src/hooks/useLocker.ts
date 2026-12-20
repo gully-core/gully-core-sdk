@@ -22,7 +22,7 @@ import {
   type PositionLockRecord,
   type TokenLockView,
   type UtilityCall,
-} from "@gullylabs/core-sdk/lock";
+} from "@gullycore/sdk/lock";
 
 import type { WidgetWallet } from "../adapters/viem.js";
 import { useOptionalWidgetContext } from "../context/WidgetProvider.js";

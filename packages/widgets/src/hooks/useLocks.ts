@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 /**
  * Headless readers for the lock widgets: one pool's position locks or one
- * token's locks, read through the MIT SDK (`@gullylabs/core-sdk/lock`), plus
+ * token's locks, read through the MIT SDK (`@gullycore/sdk/lock`), plus
  * the chain clock their countdowns run on.
  *
  * No provider is required: a lock badge is read-only and takes a viem

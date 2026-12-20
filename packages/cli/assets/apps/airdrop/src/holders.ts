@@ -26,7 +26,7 @@ import {
   readHolderSnapshot,
   type HolderAirdropMode,
   type HolderExclusionRule,
-} from "@gullylabs/core-sdk/drop";
+} from "@gullycore/sdk/drop";
 
 import { address, args, currency, need, str, utc } from "./lib/args.js";
 import { connect } from "./lib/chain.js";

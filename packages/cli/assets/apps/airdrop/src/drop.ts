@@ -20,8 +20,8 @@ import {
   parseRecipientsCsv,
   readFeeGate,
   validateDropDraft,
-} from "@gullylabs/core-sdk/drop";
-import { readChainNow } from "@gullylabs/core-sdk/lock";
+} from "@gullycore/sdk/drop";
+import { readChainNow } from "@gullycore/sdk/lock";
 import { erc20Abi, parseEventLogs } from "viem";
 
 import { args, currency, days, need, str, utc } from "./lib/args.js";

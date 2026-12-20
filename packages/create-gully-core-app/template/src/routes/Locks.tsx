@@ -16,7 +16,7 @@
  * native fee to the contract, read live and shown before signing.
  */
 
-import { CL_POSITION_MANAGER_ABI, poolKeyToId, type PoolKey } from "@gullylabs/core-sdk";
+import { CL_POSITION_MANAGER_ABI, poolKeyToId, type PoolKey } from "@gullycore/sdk";
 import {
   GULLYCORE_POSITION_LOCK_ABI,
   GULLYCORE_TOKEN_LOCK_ABI,
@@ -41,8 +41,8 @@ import {
   readTokenLockDirectory,
   validatePositionLock,
   validateTokenLock,
-} from "@gullylabs/core-sdk/lock";
-import { LocksPanel, formatLockBps } from "@gullylabs/core-widgets";
+} from "@gullycore/sdk/lock";
+import { LocksPanel, formatLockBps } from "@gullycore/widgets";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { erc20Abi, parseUnits, type Abi, type Address, type Hex } from "viem";

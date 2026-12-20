@@ -64,7 +64,7 @@ import {
   type Address,
   type Hex,
 } from "viem";
-import { poolKeyToTuple, type PoolKey } from "@gullylabs/core-sdk";
+import { poolKeyToTuple, type PoolKey } from "@gullycore/sdk";
 import {
   ACTIONS,
   ADDRESS_THIS,
@@ -226,7 +226,7 @@ function isZeroForOne(hop: SwapHop): boolean {
 
 function assertHopsConnected(hops: readonly SwapHop[]): void {
   if (hops.length === 0) {
-    throw new Error("[@gullylabs/core-widgets] cannot encode a swap with no hops");
+    throw new Error("[@gullycore/widgets] cannot encode a swap with no hops");
   }
   for (let i = 1; i < hops.length; i += 1) {
     const previous = hops[i - 1];
@@ -234,7 +234,7 @@ function assertHopsConnected(hops: readonly SwapHop[]): void {
     if (previous === undefined || current === undefined) continue;
     if (!isAddressEqual(previous.currencyOut, current.currencyIn)) {
       throw new Error(
-        `[@gullylabs/core-widgets] route is not contiguous: hop ${i - 1} outputs ` +
+        `[@gullycore/widgets] route is not contiguous: hop ${i - 1} outputs ` +
           `${previous.currencyOut} but hop ${i} takes ${current.currencyIn}`,
       );
     }
@@ -244,12 +244,12 @@ function assertHopsConnected(hops: readonly SwapHop[]): void {
 function assertUniformPoolType(hops: readonly SwapHop[]): "CL" | "BIN" {
   const first = hops[0];
   if (first === undefined) {
-    throw new Error("[@gullylabs/core-widgets] cannot encode a swap with no hops");
+    throw new Error("[@gullycore/widgets] cannot encode a swap with no hops");
   }
   for (const hop of hops) {
     if (hop.poolType !== first.poolType) {
       throw new Error(
-        "[@gullylabs/core-widgets] a single swap action cannot mix CL and BIN hops. " +
+        "[@gullycore/widgets] a single swap action cannot mix CL and BIN hops. " +
           "Split the route into one action per pool type, or route through a single type.",
       );
     }
@@ -281,7 +281,7 @@ function encodeSingleHop(hop: SwapHop, amountIn: bigint, minOut: bigint): Hex {
 /** Encodes the multi-hop swap action's parameters. */
 function encodeMultiHop(hops: readonly SwapHop[], amountIn: bigint, minOut: bigint): Hex {
   const first = hops[0];
-  if (first === undefined) throw new Error("[@gullylabs/core-widgets] empty route");
+  if (first === undefined) throw new Error("[@gullycore/widgets] empty route");
   return encodeAbiParameters(SWAP_EXACT_IN_PARAMS, [
     {
       currencyIn: first.currencyIn,
@@ -315,7 +315,7 @@ export function buildSwapPlan(args: BuildSwapCallArgs): {
   const first = args.hops[0];
   const last = args.hops[args.hops.length - 1];
   if (first === undefined || last === undefined) {
-    throw new Error("[@gullylabs/core-widgets] empty route");
+    throw new Error("[@gullycore/widgets] empty route");
   }
   const currencyIn = first.currencyIn;
   const currencyOut = last.currencyOut;
@@ -421,13 +421,13 @@ function assertWrapArgs(args: BuildSwapCallArgs, currencyIn: Address, currencyOu
   if (args.wrapInput !== true && args.unwrapOutput !== true) return;
   const wrapped = args.wrappedNative;
   if (wrapped === undefined || isNative(wrapped)) {
-    throw new Error("[@gullylabs/core-widgets] wrapInput / unwrapOutput need the chain's wrappedNative");
+    throw new Error("[@gullycore/widgets] wrapInput / unwrapOutput need the chain's wrappedNative");
   }
   if (args.wrapInput === true && !isAddressEqual(currencyIn, wrapped)) {
-    throw new Error(`[@gullylabs/core-widgets] wrapInput needs a route that takes ${wrapped}, not ${currencyIn}`);
+    throw new Error(`[@gullycore/widgets] wrapInput needs a route that takes ${wrapped}, not ${currencyIn}`);
   }
   if (args.unwrapOutput === true && !isAddressEqual(currencyOut, wrapped)) {
-    throw new Error(`[@gullylabs/core-widgets] unwrapOutput needs a route that pays ${wrapped}, not ${currencyOut}`);
+    throw new Error(`[@gullycore/widgets] unwrapOutput needs a route that pays ${wrapped}, not ${currencyOut}`);
   }
 }
 
@@ -436,25 +436,25 @@ function assertFeeArgs(args: BuildSwapCallArgs): void {
   if (integrator.active) {
     if (integrator.feeBps <= 0 || integrator.feeBps > MAX_INTEGRATOR_FEE_BPS) {
       throw new RangeError(
-        `[@gullylabs/core-widgets] refusing to encode integrator feeBps ${integrator.feeBps}; ` +
+        `[@gullycore/widgets] refusing to encode integrator feeBps ${integrator.feeBps}; ` +
           `expected 1..${MAX_INTEGRATOR_FEE_BPS}. This config should have been rejected by ` +
           "validateIntegratorConfig - do not construct ResolvedIntegratorConfig by hand.",
       );
     }
     if (isNative(integrator.referrer)) {
       throw new Error(
-        "[@gullylabs/core-widgets] refusing to encode an integrator fee to the zero address",
+        "[@gullycore/widgets] refusing to encode an integrator fee to the zero address",
       );
     }
   }
   if (args.minAmountOutNet > args.minAmountOutGross) {
     throw new RangeError(
-      `[@gullylabs/core-widgets] minAmountOutNet (${args.minAmountOutNet}) exceeds ` +
+      `[@gullycore/widgets] minAmountOutNet (${args.minAmountOutNet}) exceeds ` +
         `minAmountOutGross (${args.minAmountOutGross}); the fee step can only reduce the output`,
     );
   }
   if (args.amountIn <= 0n) {
-    throw new RangeError(`[@gullylabs/core-widgets] amountIn must be positive: ${args.amountIn}`);
+    throw new RangeError(`[@gullycore/widgets] amountIn must be positive: ${args.amountIn}`);
   }
 }
 
@@ -465,9 +465,9 @@ export function buildSwapCall(args: BuildSwapCallArgs): EncodedSwapCall {
   const commandBytes: number[] = [];
   const inputs: Hex[] = [];
   if (args.permit !== undefined) {
-    if (isNative(currencyIn) || args.wrapInput === true) throw new RangeError("[@gullylabs/core-widgets] a Permit2 permit on a swap that pays native");
+    if (isNative(currencyIn) || args.wrapInput === true) throw new RangeError("[@gullycore/widgets] a Permit2 permit on a swap that pays native");
     if (!isAddressEqual(args.permit.permit.spender, args.router) || !isAddressEqual(args.permit.permit.details.token, currencyIn)) {
-      throw new RangeError("[@gullylabs/core-widgets] the permit is not for this router and input token");
+      throw new RangeError("[@gullycore/widgets] the permit is not for this router and input token");
     }
     commandBytes.push(COMMANDS.PERMIT2_PERMIT);
     inputs.push(encodePermitInput(args.permit));

@@ -2,7 +2,7 @@
 /* ============================================================================
    Guards on the PACKAGE ROOT's export surface.
 
-   A published name can never be taken back: if `@gullylabs/core-sdk` 0.1.0 binds
+   A published name can never be taken back: if `@gullycore/sdk` 0.1.0 binds
    `NATIVE_CURRENCY` to the wrong value, the fix is 0.2.0 and a migration note in
    every integrator's codebase. So the root barrel gets its own test, separate
    from the tests of the modules it re-exports.

@@ -7,7 +7,7 @@
  * controller. Where the chain does not charge the rule yet, the output says so.
  */
 
-import { BUILDER_POOL_RULES, GULLYCORE_CHAIN_IDS, MAX_PROTOCOL_FEE, chainById, feeTermsTable, getDeployment, pipsPercentText, readChainFeeTerms, chainTermsSentence, type ChainFeeTerms } from "@gullylabs/core-sdk";
+import { BUILDER_POOL_RULES, GULLYCORE_CHAIN_IDS, MAX_PROTOCOL_FEE, chainById, feeTermsTable, getDeployment, pipsPercentText, readChainFeeTerms, chainTermsSentence, type ChainFeeTerms } from "@gullycore/sdk";
 import { erc20Abi, getAddress, isAddress, isAddressEqual, type Address } from "viem";
 
 import { API_FLAGS, DEFAULT_API, apiBase, apiGet } from "../lib/api.js";

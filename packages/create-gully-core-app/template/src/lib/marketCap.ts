@@ -6,7 +6,7 @@
    addition: every entry point takes the TENANT'S default cap
    (`launch.defaultOpeningMarketCapUsd`) where the dapp uses the SDK's.
 
-   WHY THIS FILE EXISTS. The SDK (`@gullylabs/core-sdk` `./price`) owns the
+   WHY THIS FILE EXISTS. The SDK (`@gullycore/sdk` `./price`) owns the
    arithmetic and owns it in exact integers: `openingPriceFromMarketCap` and
    its three siblings. What it does NOT own is the shape the wizards keep their
    numbers in — a decimal STRING, because that is what an `<input>` holds and
@@ -46,7 +46,7 @@ import {
   openingPriceFromNativeMarketCap,
   type NativeUsdRate,
   type UsdAmount,
-} from '@gullylabs/core-sdk'
+} from '@gullycore/sdk'
 
 /* ------------------------------------------------------------ string <-> raw */
 

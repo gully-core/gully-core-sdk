@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 /** A token from what the user typed: `native`, a symbol the address book lists, or an address. */
 
-import { getDeployment, type GullyCoreDeployment, type TokenInfo } from "@gullylabs/core-sdk";
-import { readTokenMeta } from "@gullylabs/core-sdk/launchpad";
+import { getDeployment, type GullyCoreDeployment, type TokenInfo } from "@gullycore/sdk";
+import { readTokenMeta } from "@gullycore/sdk/launchpad";
 import { erc20Abi, getAddress, isAddress, zeroAddress, type Address } from "viem";
 
 import { assertNativeValue, type ChainContext } from "./chain.js";

@@ -10,7 +10,7 @@ import {
   decodeCLPoolParameters,
   getHooksRegistrationBitmap,
   validateHookRegistrationBitmap,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import { getBoolean, getString, parseArgs, renderFlags, type FlagSpecs } from "../util/args.js";
 import { info, style, table, UserError } from "../util/log.js";
 import {

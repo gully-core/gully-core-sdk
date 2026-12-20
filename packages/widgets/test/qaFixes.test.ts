@@ -60,7 +60,7 @@ describe("describeError", () => {
   it("never prints the package tag or viem's report for a failed quote", () => {
     const e = new UnsupportedOperationError("quoteSwap", "every direct pool for this pair failed to quote: The contract function \"quoteExactInputSingle\" reverted.\n\nDocs: https://viem.sh");
     const text = describeError(e, "quote");
-    expect(text).not.toMatch(/@gullylabs|viem|Docs:/);
+    expect(text).not.toMatch(/@gullycore|@gullylabs|viem|Docs:/);
     expect(text).toMatch(/No pool could quote this trade/);
   });
   it("names a wallet rejection", () => {

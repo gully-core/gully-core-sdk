@@ -111,7 +111,7 @@ export function NotDeployed({
       <p className="state-detail">
         Nothing on this page can be read on {chainName} (chain {chainId}) yet.
         {/* For the operator: the SDK address book records no `contract` here. When Gully Core deploys it, updating the
-            @gullylabs/core-sdk dependency turns this page on; there is nothing to set in gullycore.config.ts. */}
+            @gullycore/sdk dependency turns this page on; there is nothing to set in gullycore.config.ts. */}
       </p>
       {detail === undefined ? null : <p className="state-hint">{detail}</p>}
     </div>

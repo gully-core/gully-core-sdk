@@ -29,7 +29,7 @@ import {
   poolKeyToId,
   DYNAMIC_FEE_FLAG,
   type PoolId,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import type { ChainConfig } from "../../src/config/chain.js";
 import { requireContract } from "../../src/config/chain.js";
 import { buildUniformBinDistribution } from "../../src/adapters/binDistribution.js";

@@ -1,5 +1,5 @@
 /**
- * The permission tables in this CLI (and in `@gullylabs/core-sdk`) are a copy of
+ * The permission tables in this CLI (and in `@gullycore/sdk`) are a copy of
  * numbers that really live in Solidity. This suite reads the Solidity and fails
  * if they ever disagree.
  *
@@ -22,7 +22,7 @@ import {
   OFFSET_HOOKS_BITMAP,
   OFFSET_TICK_SPACING,
   CL_MOST_SIGNIFICANT_UNUSED_BIT,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import { ALL_PERMISSIONS, SOLIDITY_CONSTANTS, poolParametersFor } from "../src/permissions.js";
 import { resolveWorkspace } from "../src/util/workspace.js";
 

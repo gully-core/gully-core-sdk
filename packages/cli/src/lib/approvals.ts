@@ -6,7 +6,7 @@
  * response never decides what a wallet approves.
  */
 
-import { buildErc20Approve, readErc20Allowance } from "@gullylabs/core-sdk/lock";
+import { buildErc20Approve, readErc20Allowance } from "@gullycore/sdk/lock";
 import { encodeFunctionData, parseAbi, type Address, type Hex } from "viem";
 
 import type { ChainContext } from "./chain.js";

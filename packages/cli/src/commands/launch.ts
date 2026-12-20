@@ -30,7 +30,7 @@ import {
   type KitV2Limits,
   type LaunchDraftV2,
   type PresetName,
-} from "@gullylabs/core-sdk/launchpad";
+} from "@gullycore/sdk/launchpad";
 import {
   DEFAULT_OPENING_MARKET_CAP_USD,
   formatUsdAmount,
@@ -40,9 +40,9 @@ import {
   openingPriceFromNativeMarketCap,
   resolveNativeUsd,
   type NativeUsdResult,
-} from "@gullylabs/core-sdk/price";
-import { GULLY_LAUNCH_RULES } from "@gullylabs/core-sdk";
-import { QUICK_LAUNCH, QuickLaunchError, planQuickLaunch } from "@gullylabs/core-sdk/launchpad";
+} from "@gullycore/sdk/price";
+import { GULLY_LAUNCH_RULES } from "@gullycore/sdk";
+import { QUICK_LAUNCH, QuickLaunchError, planQuickLaunch } from "@gullycore/sdk/launchpad";
 import { erc20Abi, formatUnits, getAddress, isAddress, parseEventLogs, toHex, type Abi, type Address, type Hex } from "viem";
 import { randomBytes } from "node:crypto";
 

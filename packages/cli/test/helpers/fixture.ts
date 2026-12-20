@@ -6,8 +6,8 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { encodeCLPoolParameters, getDeployment, poolKeyToId, type PoolKey } from "@gullylabs/core-sdk";
-import { CL_QUOTER_ABI } from "@gullylabs/core-sdk/trading";
+import { encodeCLPoolParameters, getDeployment, poolKeyToId, type PoolKey } from "@gullycore/sdk";
+import { CL_QUOTER_ABI } from "@gullycore/sdk/trading";
 import { bytesToHex, erc20Abi, keccak256, type Address, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 

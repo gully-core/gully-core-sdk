@@ -145,7 +145,7 @@ export interface TokenSaleAdapter {
 export class NoSaleAdapterError extends Error {
   constructor() {
     super(
-      "[@gullylabs/core-widgets] no sale adapter is configured. Gully Core has no sale contract - " +
+      "[@gullycore/widgets] no sale adapter is configured. Gully Core has no sale contract - " +
         "a launch is a pool with LaunchGuardHook attached, and buying into one is a swap. " +
         "Set ProtocolAdapter.sale only if you run your own sale contract.",
     );

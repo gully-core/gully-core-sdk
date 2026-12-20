@@ -37,7 +37,7 @@ export default defineConfig({
         "viem",
         "wagmi",
         /^viem\//,
-        /^@gullylabs\/core-sdk/,
+        /^@gullycore\/sdk/,
         /^@radix-ui\//,
       ],
       output: {

@@ -21,7 +21,7 @@
  * - **Token, balance and allowance reads** are ordinary ERC-20 and Permit2
  *   calls and will work against any chain that has them.
  * - **Pool discovery** is not on-chain: the singleton has no pool enumeration.
- *   Pass the pools you support, or wire an indexer (`@gullylabs/core-sdk/indexer`
+ *   Pass the pools you support, or wire an indexer (`@gullycore/sdk/indexer`
  *   describes the schema).
  * - **Quoting** requires either a deployed quoter or a host-supplied function.
  *   Without one, `quoteSwap` throws {@link UnsupportedOperationError} rather
@@ -62,8 +62,8 @@ import {
   type GuardFeeParts,
   type PoolId,
   type PoolKey,
-} from "@gullylabs/core-sdk";
-import { verifySwapCalldata } from "@gullylabs/core-sdk/router";
+} from "@gullycore/sdk";
+import { verifySwapCalldata } from "@gullycore/sdk/router";
 
 /* getSlot0 on both pool managers: the pool's own price, for the no-impact output. */
 const CL_SLOT0_ABI = [
@@ -1090,7 +1090,7 @@ class ViemProtocolAdapter implements ProtocolAdapter {
       const spacing = tickSpacingOf(pool);
       if (range.tickLower % spacing !== 0 || range.tickUpper % spacing !== 0) {
         throw new RangeError(
-          `[@gullylabs/core-widgets] ticks must be multiples of the pool's spacing ${spacing}: [${range.tickLower}, ${range.tickUpper}]`,
+          `[@gullycore/widgets] ticks must be multiples of the pool's spacing ${spacing}: [${range.tickLower}, ${range.tickUpper}]`,
         );
       }
       const state = await this.getPoolState(pool);
@@ -1418,7 +1418,7 @@ class ViemProtocolAdapter implements ProtocolAdapter {
     const override = this.#overrides.quoteRemoveLiquidity;
     if (override !== undefined) return override(position, percentBps);
     if (!Number.isInteger(percentBps) || percentBps <= 0 || percentBps > 10_000) {
-      throw new RangeError(`[@gullylabs/core-widgets] percentBps must be an integer in (0, 10000]: ${percentBps}`);
+      throw new RangeError(`[@gullycore/widgets] percentBps must be an integer in (0, 10000]: ${percentBps}`);
     }
     const { pool } = position;
     if (position.range.type === "CL") {

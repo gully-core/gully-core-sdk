@@ -36,7 +36,7 @@ export const ROUTED_FEE_CAP_BPS = 50;
 export interface RouterEndpointConfig {
   /**
    * Base URL of the chain-scoped router routes, WITHOUT the chain id, e.g.
-   * `https://gullychain.xyz/core/v1/chains`. The widget calls `<base>/<chainId>/quote` and friends.
+   * `https://app.gullycore.xyz/v1/chains`. The widget calls `<base>/<chainId>/quote` and friends.
    */
   readonly baseUrl: string;
   /** `GullyCoreFillRouter` on this chain, from the SDK address book. A built transaction must be addressed to it. */

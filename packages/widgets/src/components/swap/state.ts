@@ -121,7 +121,7 @@ export function normalizePortions(portions: readonly number[] | undefined): read
   if (portions === undefined) return DEFAULT_PORTIONS;
   for (const fraction of portions) {
     if (typeof fraction !== "number" || !Number.isFinite(fraction) || fraction <= 0 || fraction > 1) {
-      throw new RangeError(`[@gullylabs/core-widgets] portions must be fractions in (0, 1]: ${String(fraction)}`);
+      throw new RangeError(`[@gullycore/widgets] portions must be fractions in (0, 1]: ${String(fraction)}`);
     }
   }
   return portions;
@@ -373,10 +373,10 @@ export const DEFAULT_SLIPPAGE_OPTIONS: readonly number[] = [10, 50, 100];
  */
 export function normalizeSlippageOptions(options: readonly number[] | undefined, maxBps: number): readonly number[] {
   if (options === undefined) return DEFAULT_SLIPPAGE_OPTIONS;
-  if (options.length === 0) throw new RangeError("[@gullylabs/core-widgets] slippageOptions must name at least one value");
+  if (options.length === 0) throw new RangeError("[@gullycore/widgets] slippageOptions must name at least one value");
   for (const bps of options) {
     if (typeof bps !== "number" || !Number.isInteger(bps) || bps < 0 || bps > maxBps) {
-      throw new RangeError(`[@gullylabs/core-widgets] slippageOptions must be integer bps in [0, ${maxBps}]: ${String(bps)}`);
+      throw new RangeError(`[@gullycore/widgets] slippageOptions must be integer bps in [0, ${maxBps}]: ${String(bps)}`);
     }
   }
   return options;

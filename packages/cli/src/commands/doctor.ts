@@ -22,9 +22,9 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import { CONTRACT_CLOCK_PROBE_CALLDATA, decodeContractClockProbe, getContractClock } from "@gullylabs/core-sdk";
-import { GULLYCORE_PAD_FACTORY_ABI, padTermsOf, readKitV2Env, readPad, type PadTerms } from "@gullylabs/core-sdk/launchpad";
-import { resolveNativeUsd } from "@gullylabs/core-sdk/price";
+import { CONTRACT_CLOCK_PROBE_CALLDATA, decodeContractClockProbe, getContractClock } from "@gullycore/sdk";
+import { GULLYCORE_PAD_FACTORY_ABI, padTermsOf, readKitV2Env, readPad, type PadTerms } from "@gullycore/sdk/launchpad";
+import { resolveNativeUsd } from "@gullycore/sdk/price";
 import { createPublicClient, formatUnits, getAddress, http, isAddress, type Address } from "viem";
 
 import { ui } from "../lib/brand.js";

@@ -6,7 +6,7 @@
  * No React, no chain, so it is tested in node (`usd.test.ts`).
  */
 
-import type { NativeUsdQuote } from "@gullylabs/core-sdk";
+import type { NativeUsdQuote } from "@gullycore/sdk";
 import { formatUnits, type Address } from "viem";
 
 const ZERO = "0x0000000000000000000000000000000000000000";

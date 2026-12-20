@@ -4,7 +4,9 @@
   <a href="https://github.com/gully-labs/gully-core-sdk">GitHub</a>
 </p>
 
-# @gullylabs/core-sdk
+# @gullycore/sdk
+
+Renamed from `@gullylabs/core-sdk`; earlier versions stay on npm under that name.
 
 TypeScript SDK for **Gully Core**: a hooks platform on its own Infinity-architecture core (Vault, CL and Bin pool managers) that Launchpads and DEXes ship on without deploying an AMM.
 
@@ -15,7 +17,7 @@ in this package's address book, generated from the public deployment records in
 <https://gullycore.xyz/manifest.json>. MIT.
 
 ```bash
-npm install @gullylabs/core-sdk viem
+npm install @gullycore/sdk viem
 ```
 
 | Network | Chain id | Status | Quote token | Gas |
@@ -49,8 +51,8 @@ import { createPublicClient, createWalletClient, custom, parseUnits, toHex, type
 import {
   LAUNCH_TOKEN_DECIMALS, NATIVE_ADDRESS, PRESET, applySlippage, assertNativeValue, buildLaunchV2, defaultQuote, gullycoreTransport,
   prepareCreatePad, quoteExactInputSingle, readKitV2Limits, requireDeployment, requireLaunchpadV2, type PadTerms, type PoolKey,
-} from "@gullylabs/core-sdk";
-import { buildErc20Approve, buildTokenLock, readChainNow, readErc20Allowance, readFeeGate, timeLockSchedule, validateTokenLock } from "@gullylabs/core-sdk/lock";
+} from "@gullycore/sdk";
+import { buildErc20Approve, buildTokenLock, readChainNow, readErc20Allowance, readFeeGate, timeLockSchedule, validateTokenLock } from "@gullycore/sdk/lock";
 
 // Set up. Every address comes from the book. Never paste one.
 const chainId = 6714; // Anubis. Use 8453 for Base.
@@ -120,11 +122,11 @@ if ((await readErc20Allowance(client, launch.token, me, lock)) < amount) {
 await send(buildTokenLock({ lock, currency: launch.token, amount, beneficiary: me, schedule, terms: await readFeeGate(client, lock) }));
 ```
 
-Swap through the `UniversalRouter`, with the builder in `@gullylabs/core-widgets/headless`:
+Swap through the `UniversalRouter`, with the builder in `@gullycore/widgets/headless`:
 
 ```tsx
-import { applySlippage, quoteExactInputSingle, requireDeployment, type PoolKey } from '@gullylabs/core-sdk'
-import { NO_INTEGRATOR_FEE, buildSwapCall } from '@gullylabs/core-widgets/headless'
+import { applySlippage, quoteExactInputSingle, requireDeployment, type PoolKey } from '@gullycore/sdk'
+import { NO_INTEGRATOR_FEE, buildSwapCall } from '@gullycore/widgets/headless'
 
 const chainId = 6714;
 const book = requireDeployment(chainId)
@@ -272,7 +274,7 @@ price is quote per whole base token, every volume is in the quote currency.
 import {
   readPoolTrades, withTimestamps, buildCandles, marketStats, readSpotPrice, readHolders, readPoolDirectory,
   type MarketPool,
-} from "@gullylabs/core-sdk"
+} from "@gullycore/sdk"
 
 // Orientation is explicit. `baseIsCurrency0` says which currency is the launch token; both
 // decimals are required. A wrong decimals value is a 10^12 mispricing, not a display bug.
@@ -322,7 +324,7 @@ import {
   encodeCreatePad, encodeSetPadMetadata, encodeConfigurePad,
   readPad, readPads, padKindOf, padDexScopeOf, padHostnameOf, validatePadBrand,
   type PadBrand, type PadTerms,
-} from "@gullylabs/core-sdk"
+} from "@gullycore/sdk"
 
 const brand: PadBrand = {
   v: 1,
@@ -381,8 +383,8 @@ check in code, because a sentence in a README goes stale the day something ships
 ## Install
 
 ```bash
-npm install @gullylabs/core-sdk viem
-# or: pnpm add @gullylabs/core-sdk viem / yarn add @gullylabs/core-sdk viem
+npm install @gullycore/sdk viem
+# or: pnpm add @gullycore/sdk viem / yarn add @gullycore/sdk viem
 ```
 
 `viem` is the only runtime dependency (used for `Address`/`Hex` types, ABI encoding and `keccak256`).
@@ -397,9 +399,9 @@ definitions (TypeScript 5.x, `"strict": true`).
 Every deployed Gully Core contract ships with the package. You should never have to hand-type one.
 
 ```ts
-import { GULLYCORE_DEPLOYMENTS, GULLYCORE_CHAIN_IDS, explorerAddressUrl, getDeployment, tokenBySymbol } from "@gullylabs/core-sdk";
+import { GULLYCORE_DEPLOYMENTS, GULLYCORE_CHAIN_IDS, explorerAddressUrl, getDeployment, tokenBySymbol } from "@gullycore/sdk";
 // or, tree-shaking only this:
-// import { ... } from "@gullylabs/core-sdk/deployments";
+// import { ... } from "@gullycore/sdk/deployments";
 
 const gullycore = getDeployment(chainId);       // undefined where Gully Core is not deployed
 if (gullycore) {
@@ -456,7 +458,7 @@ The Router API serves Kinetiq Elysium 99901 with **Gully Core pools only** (no o
 a pair has a Gully Core pool there, a quote has no route; `tryQuote` says so instead of throwing:
 
 ```ts
-import { GullyCoreRouterClient, routerChainMode } from "@gullylabs/core-sdk/router";
+import { GullyCoreRouterClient, routerChainMode } from "@gullycore/sdk/router";
 
 routerChainMode(99901);                 // "gully-core-pools-only"
 const c = new GullyCoreRouterClient({ baseUrl: "https://app.gullycore.xyz" });
@@ -468,7 +470,7 @@ if (!r.ok) r.diagnostics;               // [{ sourceId: "GULLYCORE_INFINITY_CL",
 
 ## Cairn price feeds (Kinetiq Elysium)
 
-`@gullylabs/core-sdk/cairn` (from 0.5.0) has the address book and fail-closed reads for **Cairn** (Gully Oracle) on
+`@gullycore/sdk/cairn` (from 0.5.0) has the address book and fail-closed reads for **Cairn** (Gully Oracle) on
 Kinetiq Elysium 99901: 4 crypto feeds (ETH, BTC, USDC, HYPE / USD) and 12 stock feeds. Mainnet only; reading is free.
 
 > **Beta, signers run by Gully Labs.** Every signer is run by Gully Labs today. Stock feeds are **perp-implied**: the price at which the stock's perpetual trades on
@@ -477,7 +479,7 @@ Kinetiq Elysium 99901: 4 crypto feeds (ETH, BTC, USDC, HYPE / USD) and 12 stock 
 
 ```ts
 import { createPublicClient, http } from "viem";
-import { listFeeds, readFeed, readFeedFlagged, readUpdateFee } from "@gullylabs/core-sdk/cairn";
+import { listFeeds, readFeed, readFeedFlagged, readUpdateFee } from "@gullycore/sdk/cairn";
 
 const client = createPublicClient({ transport: http("https://rpc.gullyrpc.xyz/gullychain/evm/99901") });
 
@@ -502,12 +504,12 @@ The book is a copy of the deployment records and is checked against https://cair
 
 ## Solana (devnet)
 
-Gully Core also runs on Solana, **devnet only** (devnet SOL has no value). `@gullylabs/core-sdk/solana` (from 0.4.0)
+Gully Core also runs on Solana, **devnet only** (devnet SOL has no value). `@gullycore/sdk/solana` (from 0.4.0)
 has the address book and a read client with the same names as the EVM side. It reads; it never signs or sends.
 From 0.4.1 it also covers the launch types, hosted launchpads, locks, airdrops and splits.
 
 ```ts
-import { requireDeployment, createSolanaRpc, listPools, listLaunches, readChainFeeTerms, GullyCoreSolanaRouterClient } from "@gullylabs/core-sdk/solana";
+import { requireDeployment, createSolanaRpc, listPools, listLaunches, readChainFeeTerms, GullyCoreSolanaRouterClient } from "@gullycore/sdk/solana";
 
 const d = requireDeployment("devnet");                 // there is no Solana mainnet entry
 const rpc = createSolanaRpc({ url: d.rpc });            // one request in flight; waits out 429s
@@ -517,7 +519,7 @@ const terms = await readChainFeeTerms(rpc, d);          // builderFeePips 3000 =
 const quote = await new GullyCoreSolanaRouterClient({ url: d.router.url }).quote({ tokenIn: d.wsol, tokenOut: mint, amountIn: 1_000_000n });
 
 // 0.4.1: launch types, hosted launchpads, locks, airdrops, splits
-import { SOLANA_LAUNCH_TYPES, solanaLaunchTypeName, listLaunchpads, readKitSettings, listLocks, listDistributors, listSplits } from "@gullylabs/core-sdk/solana";
+import { SOLANA_LAUNCH_TYPES, solanaLaunchTypeName, listLaunchpads, readKitSettings, listLocks, listDistributors, listSplits } from "@gullycore/sdk/solana";
 launches.map((l) => solanaLaunchTypeName(l.launchType)); // "FairLaunch", "Stealth", ...
 const caps = await readKitSettings(rpc, d);              // what a hosted launchpad may take, set by the Squads
 const pads = await listLaunchpads(rpc, d);               // Gully takes 0.30% there and nothing else
@@ -587,7 +589,7 @@ import {
   decodeCLHookPermissions,
   validateHookRegistrationBitmap,
   formatHookPermissions,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 
 const bitmap = encodeCLHookPermissions({
   beforeSwap: true,
@@ -620,7 +622,7 @@ function getHooksRegistrationBitmap() external pure returns (uint16) {
 ### Build a pool key and derive its id
 
 ```ts
-import { createCLPoolKey, poolKeyToId, DYNAMIC_FEE_FLAG } from "@gullylabs/core-sdk";
+import { createCLPoolKey, poolKeyToId, DYNAMIC_FEE_FLAG } from "@gullycore/sdk";
 
 const key = createCLPoolKey({
   currency0: "0x0000000000000000000000000000000000000000", // native
@@ -641,7 +643,7 @@ poolKeyToId(key);  // 0x1667...e350
 ### Check a hook configuration against the chain
 
 ```ts
-import { validateHookConfig } from "@gullylabs/core-sdk";
+import { validateHookConfig } from "@gullycore/sdk";
 import { createPublicClient, http } from "viem";
 
 const client = createPublicClient({ transport: http(RPC_URL) });
@@ -680,7 +682,7 @@ import {
   descriptorsForTopic,
   decodeProtocolLog,
   type CLPoolManagerSwapArgs,
-} from "@gullylabs/core-sdk/events";
+} from "@gullycore/sdk/events";
 
 EVENT_TOPICS.CL_POOL_MANAGER_SWAP;        // topic0 for CLPoolManager.Swap
 descriptorsForTopic(log.topics[0]);        // which contracts declare this event
@@ -700,7 +702,7 @@ Integers wider than 48 bits map to `bigint`; narrower ones (`int24`, `uint24`, `
 ### Balance deltas and fees
 
 ```ts
-import { unpackBalanceDelta, decodeProtocolFee, feeToPercent } from "@gullylabs/core-sdk";
+import { unpackBalanceDelta, decodeProtocolFee, feeToPercent } from "@gullycore/sdk";
 
 unpackBalanceDelta(-1n);                 // { amount0: -1n, amount1: -1n }
 decodeProtocolFee(0x7d03e8);             // { zeroForOne: 1000, oneForZero: 2000 }
@@ -709,7 +711,7 @@ feeToPercent(3000);                      // 0.3
 
 ### Indexer model
 
-`schema.graphql` is a subgraph-flavoured GraphQL schema covering pools, swaps, liquidity changes, positions, hooks, fee governance and vault claim tokens. `@gullylabs/core-sdk/indexer` exports the equivalent TypeScript entity types plus deterministic id builders.
+`schema.graphql` is a subgraph-flavoured GraphQL schema covering pools, swaps, liquidity changes, positions, hooks, fee governance and vault claim tokens. `@gullycore/sdk/indexer` exports the equivalent TypeScript entity types plus deterministic id builders.
 
 ```ts
 import {
@@ -718,7 +720,7 @@ import {
   poolEntityId,
   type Pool,
   type Swap,
-} from "@gullylabs/core-sdk/indexer";
+} from "@gullycore/sdk/indexer";
 
 const permissions = buildHookPermissionsEntity("CL", 0x04c0);
 permissions.id;         // "CL-0x04c0"

@@ -122,14 +122,14 @@ async function main() {
   heading(`Verifying ${config.brand.name} against chain ${chainId}`);
 
   if (known === undefined) {
-    const { chainById } = await import("@gullylabs/core-sdk");
+    const { chainById } = await import("@gullycore/sdk");
     const listed = chainById(chainId);
     if (listed !== undefined) {
       fail(
         "chain.id",
         `Gully Core is not deployed on ${listed.name} (${chainId}) yet: the SDK lists the chain but its address book ` +
           "records no contract there. The app renders one \"not deployed\" page; there is nothing to verify until " +
-          "@gullylabs/core-sdk records the chain.",
+          "@gullycore/sdk records the chain.",
       );
     } else {
       fail("chain.id", `no Gully Core core is recorded for chain ${chainId}`);
@@ -137,7 +137,7 @@ async function main() {
     return finish();
   }
 
-  const { CHAIN_RPCS } = await import("@gullylabs/core-sdk");
+  const { CHAIN_RPCS } = await import("@gullycore/sdk");
   const publicRpcs =
     Object.values(CHAIN_RPCS).find((c) => c.chainId === chainId)?.endpoints.map((e) => e.url) ?? [];
   const urls = [...(config.chain.rpcUrls ?? []), ...publicRpcs];
@@ -335,7 +335,7 @@ async function main() {
         fail(
           "launchpad clock",
           `the SDK address book records this kit as ${recorded}, but it answers as ${kitClock}. ` +
-            "Update @gullylabs/core-sdk before trusting any schedule this app renders.",
+            "Update @gullycore/sdk before trusting any schedule this app renders.",
         );
       } else if (kitClock === "timestamp") {
         pass("launchpad clock", "block.timestamp (CLOCK_MODE mode=timestamp) — decay windows are real seconds");
@@ -600,7 +600,7 @@ async function main() {
 
   /* ---- token lists ---- */
   heading("Token lists");
-  const { fetchTokenList, gullycoreTokenListUrl } = await import("@gullylabs/core-sdk");
+  const { fetchTokenList, gullycoreTokenListUrl } = await import("@gullycore/sdk");
   const lists = config.tokenLists ?? ["gullycore"];
   if (lists.length === 0) {
     warn("tokenLists", "empty — the picker offers only `tokens` and the pools' own tokens");
@@ -695,7 +695,7 @@ async function verifyRouter(client, config, contracts, known) {
   if (routerVault === null) {
     warn(
       "router vault",
-      "does not answer vault(). @gullylabs/core-widgets encodes Gully Core's UniversalRouter ABI " +
+      "does not answer vault(). @gullycore/widgets encodes Gully Core's UniversalRouter ABI " +
         "(`execute(bytes,bytes[],uint256)`, the Infinity command set) and grants Permit2 allowance to " +
         "this address — a contract that is not that router will encode fine and mean something else.",
     );
@@ -732,7 +732,7 @@ const FILL_ROUTER_ABI = parseAbi([
 ]);
 
 /** Gully Core's hosted routing API; mirrors `GULLYCORE_ROUTING_API` in `src/config/resolve.ts`. */
-const GULLYCORE_ROUTING_API = "https://gullychain.xyz/core";
+const GULLYCORE_ROUTING_API = "https://app.gullycore.xyz";
 
 /**
  * Routed fills: the router API the swap box asks and the fill router it would

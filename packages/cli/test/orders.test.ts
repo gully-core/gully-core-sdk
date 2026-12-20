@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { DCA_ABI, RANGE_ORDERS_ABI } from "@gullylabs/core-sdk/orders";
+import { DCA_ABI, RANGE_ORDERS_ABI } from "@gullycore/sdk/orders";
 import { decodeFunctionData, erc20Abi, getAddress, type Address } from "viem";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 

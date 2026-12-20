@@ -8,7 +8,7 @@
  *   history   `GET <api>/chains/<id>/pools/<poolId>/swaps?limit=N` per pool: the
  *             last indexed swaps, already timed, so the widget is never empty
  *   live      the pool managers' `Swap` logs after the index's block, read from
- *             the chain through Gully RPC's keyless project with the SDK's
+ *             the chain through Railhaus's keyless project with the SDK's
  *             `readPoolTrades` (the same reader the app's token page polls),
  *             every `pollSeconds` while the tab is visible; `withTimestamps`
  *             times the new blocks
@@ -23,7 +23,7 @@
 
 import { createClient, http, type Address, type Hex, type PublicClient } from "viem";
 import { getBlock, getBlockNumber, getLogs } from "viem/actions";
-import { readPoolTrades, withTimestamps, type Trade } from "@gullylabs/core-sdk";
+import { readPoolTrades, withTimestamps, type Trade } from "@gullycore/sdk";
 
 import {
   followedPoolFromApi,

@@ -14,49 +14,53 @@
   <a href="https://docs.gullycore.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/docs-dark.svg"><img alt="Docs" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/docs-light.svg" height="40"></picture></a>
   <a href="https://x.com/gullycore"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/x-dark.svg"><img alt="Gully Core on X" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/x-light.svg" height="40"></picture></a>
   <a href="https://github.com/gully-labs/gully-core-sdk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/github-dark.svg"><img alt="Gully Core SDK on GitHub" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/github-light.svg" height="40"></picture></a>
-  <a href="https://www.npmjs.com/package/@gullylabs/core-sdk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/npm-dark.svg"><img alt="@gullylabs/core-sdk on npm" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/npm-light.svg" height="40"></picture></a>
+  <a href="https://www.npmjs.com/package/@gullycore/sdk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/npm-dark.svg"><img alt="@gullycore/sdk on npm" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/npm-light.svg" height="40"></picture></a>
 </p>
 <p align="center">
-  <a href="https://www.npmjs.com/package/@gullylabs/core-sdk"><img alt="npm @gullylabs/core-sdk" src="https://img.shields.io/npm/v/%40gullylabs%2Fcore-sdk?color=FD7716&label=npm%20%40gullylabs%2Fcore-sdk"></a>
+  <a href="https://www.npmjs.com/package/@gullycore/sdk"><img alt="npm @gullycore/sdk" src="https://img.shields.io/npm/v/%40gullycore%2Fsdk?color=FD7716&label=npm%20%40gullycore%2Fsdk"></a>
   <a href="https://github.com/gully-labs/gully-core-sdk/blob/HEAD/LICENSE"><img alt="Licence" src="https://img.shields.io/github/license/gully-labs/gully-core-sdk?color=FD7716"></a>
   <a href="https://github.com/gully-labs/gully-core-sdk/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/gully-labs/gully-core-sdk/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
 **What it is:** TypeScript tools for [Gully Core](https://gullycore.xyz): the SDK, the `gullycore` CLI and an app template for a DEX or a launchpad. MIT.  
-**Install:** `npm i @gullylabs/core-sdk viem`  
-**First call:** `npm create @gullylabs/core-app@latest my-app`: scaffold a DEX or a launchpad app
+**Install:** `npm i @gullycore/sdk viem`  
+**First call:** `npm create @gullycore/app@latest my-app`: scaffold a DEX or a launchpad app
 
 ---
 <!-- gully-header:end -->
 
 # Gully Core SDK
 
+The packages moved to the `@gullycore` npm scope: `@gullylabs/core-sdk` is now `@gullycore/sdk`, `core-cli` is
+`@gullycore/cli`, `core-connect` is `@gullycore/connect`, `create-core-app` is `@gullycore/create-app` and
+`core-widgets` is `@gullycore/widgets`. The older versions stay on npm under the old names.
+
 TypeScript tools for [Gully Core](https://gullycore.xyz), the shared liquidity core by Gully Labs, built on
 the PancakeSwap Infinity core (forked). MIT licensed.
 
 | Package | What it is | npm |
 |---|---|---|
-| [`@gullylabs/core-sdk`](packages/sdk) | The address book for every Gully Core chain, pool keys and ids, hook permission bitmaps, typed events, quotes, launches, locks, vaults, orders and the Router API client. ESM and CommonJS, with types. Only dependency: `viem`. | `npm i @gullylabs/core-sdk viem` |
-| [`@gullylabs/core-cli`](packages/cli) | The `gullycore` command: swap, pools, liquidity, launches, locks, fees and chains from a terminal. Every send is simulated first; it signs only with an encrypted keystore or a hardware wallet. | `npm i -g @gullylabs/core-cli` |
-| [`@gullylabs/create-core-app`](packages/create-gully-core-app) | The app template: scaffold a DEX, a Launchpad or both on Gully Core. | `npm create @gullylabs/core-app@latest my-app` |
-| [`@gullylabs/core-connect`](packages/connect) | The template's wallet layer over RainbowKit and wagmi: the Gully Core chain list, a connect button and a chain switcher. | `npm i @gullylabs/core-connect @rainbow-me/rainbowkit wagmi viem @tanstack/react-query` |
-| [`@gullylabs/core-widgets`](packages/widgets) | The template's React widgets: swap, launch, liquidity and locks, every send simulated first. | `npm i @gullylabs/core-widgets viem react react-dom` |
+| [`@gullycore/sdk`](packages/sdk) | The address book for every Gully Core chain, pool keys and ids, hook permission bitmaps, typed events, quotes, launches, locks, vaults, orders and the Router API client. ESM and CommonJS, with types. Only dependency: `viem`. | `npm i @gullycore/sdk viem` |
+| [`@gullycore/cli`](packages/cli) | The `gullycore` command: swap, pools, liquidity, launches, locks, fees and chains from a terminal. Every send is simulated first; it signs only with an encrypted keystore or a hardware wallet. | `npm i -g @gullycore/cli` |
+| [`@gullycore/create-app`](packages/create-gully-core-app) | The app template: scaffold a DEX, a Launchpad or both on Gully Core. | `npm create @gullycore/app@latest my-app` |
+| [`@gullycore/connect`](packages/connect) | The template's wallet layer over RainbowKit and wagmi: the Gully Core chain list, a connect button and a chain switcher. | `npm i @gullycore/connect @rainbow-me/rainbowkit wagmi viem @tanstack/react-query` |
+| [`@gullycore/widgets`](packages/widgets) | The template's React widgets: swap, launch, liquidity and locks, every send simulated first. | `npm i @gullycore/widgets viem react react-dom` |
 
 ## Quick start
 
 ```sh
-npm i @gullylabs/core-sdk viem                  # 0.3.1 on npm today
-npm create @gullylabs/core-app@latest my-app    # scaffold a DEX or launchpad app
+npm i @gullycore/sdk viem                  # not on npm yet under @gullycore (0.3.1 is on npm as @gullylabs/core-sdk)
+npm create @gullycore/app@latest my-app    # scaffold a DEX or launchpad app
 ```
 
 ```ts
-import { GULLYCORE_CHAIN_IDS, getDeployment } from "@gullylabs/core-sdk";
+import { GULLYCORE_CHAIN_IDS, getDeployment } from "@gullycore/sdk";
 for (const id of GULLYCORE_CHAIN_IDS) console.log(id, getDeployment(id)?.vault);
 ```
 
 Try Gully Core: [gullycore.xyz](https://gullycore.xyz/?utm_source=github&utm_medium=readme&utm_campaign=gully-core-sdk) · docs: [docs.gullycore.xyz](https://docs.gullycore.xyz/?utm_source=github&utm_medium=readme&utm_campaign=gully-core-sdk). If the SDK helps you, star this repo and follow [@gullycore on X](https://x.com/gullycore).
 
-CommonJS note: `require("@gullylabs/core-sdk")` works at runtime. viem publishes ESM-only type definitions, so a
+CommonJS note: `require("@gullycore/sdk")` works at runtime. viem publishes ESM-only type definitions, so a
 TypeScript project compiled as CommonJS with `moduleResolution: node16` needs `skipLibCheck` (the default in most
 setups); ESM and bundler projects need nothing.
 
@@ -69,7 +73,7 @@ Every address in the SDK is generated from the public deployment records in
 [gully-labs/gully-core `deployments/`](https://github.com/gully-labs/gully-core/tree/main/deployments). A sync check
 (`pnpm sync-check`) fails when the SDK, those records and <https://gullycore.xyz/manifest.json> disagree.
 
-| Chain | Chain id | Native coin | Keyless RPC (Gully RPC) |
+| Chain | Chain id | Native coin | Keyless RPC (Railhaus) |
 |---|---|---|---|
 | Anubis | 6714 | gasDAI (gas only: send no native value) | `https://rpc.gullyrpc.xyz/gullychain/evm/6714` |
 | Robinhood Chain | 4663 | ETH | `https://rpc.gullyrpc.xyz/gullychain/evm/4663` |
@@ -77,20 +81,20 @@ Every address in the SDK is generated from the public deployment records in
 | BNB Chain | 56 | BNB | `https://rpc.gullyrpc.xyz/gullychain/evm/56` |
 | Kinetiq Elysium | 99901 | HYPE | `https://rpc.gullyrpc.xyz/gullychain/evm/99901` |
 
-The keyless endpoints are rate limited. For production traffic use your own Gully RPC key
-(<https://gullyrpc.xyz>) or any RPC for the chain.
+The keyless endpoints are rate limited. For production traffic use your own Railhaus key
+(<https://railhaus.xyz>) or any RPC for the chain.
 
 ## A swap quote in five minutes
 
 ```bash
-mkdir quote && cd quote && npm init -y && npm i @gullylabs/core-sdk viem
+mkdir quote && cd quote && npm init -y && npm i @gullycore/sdk viem
 ```
 
 `quote.mjs`:
 
 ```js
 import { createPublicClient, http, parseEther, formatUnits } from "viem";
-import { applySlippage, quoteExactInputSingle, requireDeployment } from "@gullylabs/core-sdk";
+import { applySlippage, quoteExactInputSingle, requireDeployment } from "@gullycore/sdk";
 
 const chainId = Number(process.argv[2] ?? 8453);   // any chain id from the table above
 const book = requireDeployment(chainId);           // every address comes from the book: never paste one
@@ -159,7 +163,7 @@ next sync, so the two never drift.
 ## Releasing
 
 `scripts/publish.sh` publishes from a clean checkout of a tagged commit. It runs the build, the tests, the sync check
-and the tarball smoke test, then `npm publish` for each package in order (sdk, core-connect, core-widgets, create-core-app, cli). It reads an npm
+and the tarball smoke test, then `npm publish` for each package in order (sdk, connect, widgets, create-app, cli). It reads an npm
 automation token from `NPM_TOKEN` when one is set, or uses the npm login of the machine it runs on. When GitHub Actions
 runs, `.github/workflows/release.yml` does the same on a `v*` tag with npm provenance.
 

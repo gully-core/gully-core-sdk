@@ -9,7 +9,7 @@
  *                 SDK's address book, where `null` means "not deployed here".
  */
 
-import { getDeployment, type GullyCoreDeployment } from "@gullylabs/core-sdk";
+import { getDeployment, type GullyCoreDeployment } from "@gullycore/sdk";
 import {
   createPublicClient,
   createWalletClient,

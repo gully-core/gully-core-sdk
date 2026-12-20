@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { mergeTokenLists, type TokenList } from "@gullylabs/core-sdk";
+import { mergeTokenLists, type TokenList } from "@gullycore/sdk";
 import { describe, expect, it } from "vitest";
 
 import type { TokenInfo } from "../src/adapters/protocol.js";

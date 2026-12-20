@@ -11,7 +11,7 @@
  * never a USD number: native units with the chain's symbol.
  */
 
-import type { FeeGateTerms } from "@gullylabs/core-sdk/lock";
+import type { FeeGateTerms } from "@gullycore/sdk/lock";
 import type { ReactElement, ReactNode } from "react";
 import { formatEther, type Address } from "viem";
 

@@ -1,4 +1,4 @@
-import { quickLaunch } from "@gullylabs/core-sdk/launchpad";
+import { quickLaunch } from "@gullycore/sdk/launchpad";
 import type { PublicClient, WalletClient } from "viem";
 
 /**

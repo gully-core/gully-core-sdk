@@ -32,7 +32,7 @@
  * Pure. No reads. Tested in `launchWords.test.ts`.
  */
 
-import type { EarningsCreditV2, EarningsPotV2, GuardGenerationRead, LaunchLegV2 } from "@gullylabs/core-sdk";
+import type { EarningsCreditV2, EarningsPotV2, GuardGenerationRead, LaunchLegV2 } from "@gullycore/sdk";
 
 /** Whether the launch contract takes the trading fee (and the tax) itself, in the quote currency. */
 export function feeIsInQuote(generation: GuardGenerationRead): boolean {

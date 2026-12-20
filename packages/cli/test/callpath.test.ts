@@ -1,8 +1,8 @@
-import { positionAmounts } from "@gullylabs/core-sdk/lock";
-import { sqrtRatioAtTick } from "@gullylabs/core-sdk";
-import { verifySwapCalldata } from "@gullylabs/core-sdk/router";
+import { positionAmounts } from "@gullycore/sdk/lock";
+import { sqrtRatioAtTick } from "@gullycore/sdk";
+import { verifySwapCalldata } from "@gullycore/sdk/router";
 import { decodeFunctionData, keccak256, encodeAbiParameters, zeroAddress } from "viem";
-import { CL_POSITION_MANAGER_ABI, UNIVERSAL_ROUTER_ABI } from "@gullylabs/core-sdk/trading";
+import { CL_POSITION_MANAGER_ABI, UNIVERSAL_ROUTER_ABI } from "@gullycore/sdk/trading";
 import { describe, expect, it } from "vitest";
 
 import { binPositionId, buildBinAdd, buildClDecrease, buildClMint, buildPoolSwap, liquidityForAmounts, uniformBins } from "../src/lib/callpath.js";

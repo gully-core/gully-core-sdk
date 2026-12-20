@@ -17,9 +17,9 @@
  * simulation and the review. Approvals are built locally for the exact amount, as in `gullycore swap`.
  */
 
-import { stockFeedsForTicker } from "@gullylabs/core-sdk";
-import { GullyCoreRouterError, UnverifiedSwapCalldata, approvalsOf, swapKindFromCalldata, verifySwapCalldata } from "@gullylabs/core-sdk/router";
-import { UNIVERSAL_ROUTER_ABI } from "@gullylabs/core-sdk/trading";
+import { stockFeedsForTicker } from "@gullycore/sdk";
+import { GullyCoreRouterError, UnverifiedSwapCalldata, approvalsOf, swapKindFromCalldata, verifySwapCalldata } from "@gullycore/sdk/router";
+import { UNIVERSAL_ROUTER_ABI } from "@gullycore/sdk/trading";
 import { erc20Abi, getAddress, isAddress, isAddressEqual, zeroAddress, type Abi, type Address, type Hex } from "viem";
 
 import { API_FLAGS, apiBase, routerFailure } from "../lib/api.js";

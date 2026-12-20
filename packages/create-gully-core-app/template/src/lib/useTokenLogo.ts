@@ -8,7 +8,7 @@
  * for the rules; this is only the hook around them.
  */
 
-import type { TokenInfo } from "@gullylabs/core-widgets";
+import type { TokenInfo } from "@gullycore/widgets";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Address } from "viem";
 

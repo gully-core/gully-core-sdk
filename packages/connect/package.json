@@ -1,5 +1,5 @@
 {
-  "name": "@gullylabs/core-connect",
+  "name": "@gullycore/connect",
   "version": "0.2.1",
   "description": "MIT-licensed wallet layer for Gully Core: a thin, Gully Core-themed wrapper over RainbowKit + wagmi, plus the Gully Core chain list with probed, redundant public RPC endpoints.",
   "license": "MIT",
@@ -54,7 +54,7 @@
     "defi"
   ],
   "dependencies": {
-    "@gullylabs/core-sdk": "workspace:*"
+    "@gullycore/sdk": "workspace:*"
   },
   "peerDependencies": {
     "@rainbow-me/rainbowkit": "^2.2.0",

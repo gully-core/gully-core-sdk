@@ -84,7 +84,7 @@ export class IntegratorConfigError extends Error {
   readonly code: IntegratorConfigErrorCode;
 
   constructor(code: IntegratorConfigErrorCode, message: string) {
-    super(`[@gullylabs/core-widgets] integrator config rejected (${code}): ${message}`);
+    super(`[@gullycore/widgets] integrator config rejected (${code}): ${message}`);
     this.name = "IntegratorConfigError";
     this.code = code;
   }

@@ -8,9 +8,9 @@
  * at `--slippage` under what the position holds now. Approvals are exact, through Permit2.
  */
 
-import { positionAmounts } from "@gullylabs/core-sdk/lock";
-import { poolKeyToId, sqrtRatioAtTick, type PoolKey } from "@gullylabs/core-sdk";
-import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI, applySlippage, applySlippageToInput } from "@gullylabs/core-sdk/trading";
+import { positionAmounts } from "@gullycore/sdk/lock";
+import { poolKeyToId, sqrtRatioAtTick, type PoolKey } from "@gullycore/sdk";
+import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI, applySlippage, applySlippageToInput } from "@gullycore/sdk/trading";
 import { erc20Abi, getAddress, isAddress, isAddressEqual, parseAbi, type Abi, type Address, type Hex } from "viem";
 
 import { API_FLAGS, apiBase } from "../lib/api.js";

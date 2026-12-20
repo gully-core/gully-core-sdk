@@ -13,7 +13,7 @@ import {
   keccak256,
   type Hex,
 } from "viem";
-import { readBinPoolKeyParameters, readCLPoolKeyParameters, type PoolId } from "@gullylabs/core-sdk";
+import { readBinPoolKeyParameters, readCLPoolKeyParameters, type PoolId } from "@gullycore/sdk";
 import type { PoolInfo } from "../adapters/protocol.js";
 
 /** The tick spacing of a concentrated-liquidity pool, from the info or its key. */

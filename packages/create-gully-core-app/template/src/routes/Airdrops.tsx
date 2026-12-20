@@ -42,8 +42,8 @@ import {
   verifyDropClaimsFile,
   type DropClaimsFile,
   type ParsedRecipients,
-} from "@gullylabs/core-sdk/drop";
-import { readChainNow } from "@gullylabs/core-sdk/lock";
+} from "@gullycore/sdk/drop";
+import { readChainNow } from "@gullycore/sdk/lock";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { erc20Abi, parseEventLogs, type Abi, type Address } from "viem";

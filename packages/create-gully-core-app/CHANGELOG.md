@@ -1,7 +1,8 @@
-# Changelog — `@gullylabs/create-core-app`
+# Changelog — `@gullycore/create-app` (was `@gullylabs/create-core-app`)
 
 ## Unreleased
 
+- **Renamed:** the package is now `@gullycore/create-app` (was `@gullylabs/create-core-app`), same version line; earlier versions stay on npm under the old name. `npm create @gullycore/app` runs it. The template installs `@gullycore/sdk`, `@gullycore/connect` and `@gullycore/widgets`; `gullycore:verify` asks `https://app.gullycore.xyz` (was the retired gullychain.xyz/core).
 - Gully Chain Testnet (485590, `gully-testnet`) is retired and no longer accepted by `--chain`.
 
 ## 0.6.0 (2026-12-14)

@@ -4,7 +4,7 @@
  *
  * Embeddable swap, liquidity and launch UI for Gully Core, in two layers:
  *
- * - **Headless** (`@gullylabs/core-widgets/headless`) - hooks and pure functions
+ * - **Headless** (`@gullycore/widgets/headless`) - hooks and pure functions
  *   with no markup and no styles. Build your own UI on them.
  * - **Styled** (this entry) - drop-in components on top of the headless layer,
  *   themed entirely through `--gullycore-*` CSS custom properties.

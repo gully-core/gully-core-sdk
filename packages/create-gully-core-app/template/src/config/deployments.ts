@@ -16,7 +16,7 @@
  * controller, the quoters or the position descriptor, and there was no way to
  * tell from either file which one was behind.
  *
- * The table now lives in `@gullylabs/core-sdk` (MIT, the same package this app
+ * The table now lives in `@gullycore/sdk` (MIT, the same package this app
  * already depends on for ABIs, event decoding and probed RPC endpoints), and
  * both consumers import it. When Gully Core redeploys a contract you get the new
  * address by bumping the SDK — not by editing this file, and not by discovering
@@ -59,7 +59,7 @@ import {
   chainById,
   isGullyCoreChainId,
   type GullyCoreDeployment,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 
 import type { SupportedChainId, UndeployedChainId } from "./types.js";
 

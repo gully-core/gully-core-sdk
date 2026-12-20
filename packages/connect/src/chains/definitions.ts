@@ -49,7 +49,7 @@
    of `packages/sdk/src/chains/endpoints.ts`.
    ============================================================================ */
 
-import { multicall3For } from '@gullylabs/core-sdk'
+import { multicall3For } from '@gullycore/sdk'
 import { defineChain, type Chain } from 'viem'
 import {
   arcTestnet as wagmiArcTestnet,

@@ -26,12 +26,12 @@ const SUBPATHS = ["split", "lock", "drop", "launchpad", "deployments", "events",
 
 function compile(files: readonly string[]): readonly string[] {
   const paths: Record<string, string[]> = {
-    "@gullylabs/core-sdk": [join(sdkRoot, "src", "index.ts")],
+    "@gullycore/sdk": [join(sdkRoot, "src", "index.ts")],
     // One viem: the SDK's. A second copy would make every PublicClient nominally different.
     viem: [join(sdkRoot, "node_modules", "viem")],
     "viem/*": [join(sdkRoot, "node_modules", "viem", "*")],
   };
-  for (const sub of SUBPATHS) paths[`@gullylabs/core-sdk/${sub}`] = [join(sdkRoot, "src", sub, "index.ts")];
+  for (const sub of SUBPATHS) paths[`@gullycore/sdk/${sub}`] = [join(sdkRoot, "src", sub, "index.ts")];
 
   const options: ts.CompilerOptions = {
     target: ts.ScriptTarget.ES2022,
@@ -84,7 +84,7 @@ describe("docs samples", () => {
       const text = readFileSync(f, "utf8");
       for (const m of text.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
         const spec = m[1] ?? "";
-        expect(spec === "viem" || spec.startsWith("viem/") || spec === "@gullylabs/core-sdk" || spec.startsWith("@gullylabs/core-sdk/"), `${f} imports ${spec}`).toBe(true);
+        expect(spec === "viem" || spec.startsWith("viem/") || spec === "@gullycore/sdk" || spec.startsWith("@gullycore/sdk/"), `${f} imports ${spec}`).toBe(true);
       }
     }
   });

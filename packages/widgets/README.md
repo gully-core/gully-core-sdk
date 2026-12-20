@@ -7,11 +7,13 @@
 
 <p align="center">
   <a href="https://gullycore.xyz">Website</a> ·
-  <a href="https://www.npmjs.com/package/@gullylabs/core-widgets">npm</a> ·
+  <a href="https://www.npmjs.com/package/@gullycore/widgets">npm</a> ·
   <a href="https://github.com/gully-labs">GitHub</a>
 </p>
 
-# @gullylabs/core-widgets
+# @gullycore/widgets
+
+Renamed from `@gullylabs/core-widgets`; earlier versions stay on npm under that name.
 
 Embeddable swap, liquidity and launch widgets for **Gully Core** — a hooks platform on its own Infinity-architecture core (a singleton Vault with CL and Bin pool managers), deployed and verified per chain.
 
@@ -100,7 +102,7 @@ Every one of these **throws at provider mount**, not at swap time. A misconfigur
 ## Install
 
 ```bash
-npm install @gullylabs/core-widgets viem react react-dom
+npm install @gullycore/widgets viem react react-dom
 ```
 
 `react`, `react-dom` and `viem` are peer dependencies, so your app's copies are used. `wagmi` is an optional peer — the widgets never import it, and you can bridge any wallet stack through the adapter interface.
@@ -117,8 +119,8 @@ import {
   SwapWidget,
   createViemAdapter,
   type ChainConfig,
-} from "@gullylabs/core-widgets";
-import "@gullylabs/core-widgets/styles.css"; // or let the widget inject it
+} from "@gullycore/widgets";
+import "@gullycore/widgets/styles.css"; // or let the widget inject it
 import { createPublicClient, http } from "viem";
 
 const chain: ChainConfig = {
@@ -165,11 +167,11 @@ export function Swap() {
 
 Two layers, two entry points. Pick the one that matches how much of the UI you want to own.
 
-### Styled — `@gullylabs/core-widgets`
+### Styled — `@gullycore/widgets`
 
 Drop-in components: `<SwapWidget />`, `<LiquidityWidget />`, `<LaunchWidget />`. They render real form semantics, handle approvals and transaction states, and theme entirely through CSS custom properties.
 
-### Headless — `@gullylabs/core-widgets/headless`
+### Headless — `@gullycore/widgets/headless`
 
 Hooks and pure functions. No markup, no stylesheet, no `react-dom/client` — so none of it lands in your bundle.
 
@@ -178,7 +180,7 @@ import {
   WidgetProvider,
   useSwapQuote,
   useSwapExecute,
-} from "@gullylabs/core-widgets/headless";
+} from "@gullycore/widgets/headless";
 
 function MySwapForm({ tokenIn, tokenOut, amountIn }) {
   const { breakdown, status, rate } = useSwapQuote({ tokenIn, tokenOut, amountIn });
@@ -210,7 +212,7 @@ Available hooks: `useSwapQuote`, `useSwapExecute`, `useSlippageSetting`, `useAdd
 
 ```html
 <script type="module">
-  import { defineGullyCoreWidgets } from "@gullylabs/core-widgets/embed";
+  import { defineGullyCoreWidgets } from "@gullycore/widgets/embed";
   defineGullyCoreWidgets();
 </script>
 
@@ -243,17 +245,17 @@ For a project site with no bundler and no React, `dist/gullycore-embed.js` (IIFE
 | `chain` | chain id; must be in the SDK's address book, else the badge says Gully Core is not deployed there |
 | `pool` / `token` | a pool id (add `pool-type="bin"` for a Bin pool) or a token address |
 | `rpc` | read through this RPC instead of the chain's public endpoints |
-| `site` | the Gully Core site origin; with it the badge links to the public lock page and shows the Gully Chain icon (`<site>/identity/gc-icon.svg`, `gc-icon-ink.svg` on a light ground), without it neither |
+| `site` | the Gully Core site origin; with it the badge links to the public lock page and shows the `gc-icon.svg` mark the site serves (`<site>/identity/gc-icon.svg`, carried over from the retired Gully Chain kit v4, `gc-icon-ink.svg` on a light ground), without it neither |
 | `theme` | `dark` (default), `light` or `system` |
 | `refresh` | seconds between re-reads (default 60, minimum 15, `0` = never) |
 
-It reads the same way as `LocksBadge` and says only what it read: "X% of active liquidity locked", "Locked permanently (LP locker)", "Y% of supply locked" (the share of supply not yet vested), "No locked liquidity". It never says "safe". The Gully Core site serves the file at `/embed/gullycore-embed.js` and has an iframe form at `/embed/lock-badge?net=<network>&pool=…|token=…`; each public lock page's **Embed badge** button prints both, filled in, with a live preview. The ESM entry `@gullylabs/core-widgets/embed` exports `defineGullyCoreLockBadge()` for bundled hosts.
+It reads the same way as `LocksBadge` and says only what it read: "X% of active liquidity locked", "Locked permanently (LP locker)", "Y% of supply locked" (the share of supply not yet vested), "No locked liquidity". It never says "safe". The Gully Core site serves the file at `/embed/gullycore-embed.js` and has an iframe form at `/embed/lock-badge?net=<network>&pool=…|token=…`; each public lock page's **Embed badge** button prints both, filled in, with a live preview. The ESM entry `@gullycore/widgets/embed` exports `defineGullyCoreLockBadge()` for bundled hosts.
 
 The locker is not in this bundle: it signs transactions, and a framework-free script cannot bring a wallet. Use `LockerWidget` from React, or the Gully Core site's `/embed/locker?net=<network>` iframe, which carries its own wallet connect.
 
 ### Buy alerts (`buys.js`, `<gully-buys>`, `BuysFeed`)
 
-Real-time buys of a token on any website, with no Telegram group tracking it and no key. One script tag, one element: every Gully Core pool of the token on the chain (launch pools, DEX pools, hook pools) is followed; the history comes from the Gully Core API's index and the live tail from the pool managers' `Swap` logs, read through Gully RPC's keyless project every 15 s while the tab is visible (the same reader the app's token page polls).
+Real-time buys of a token on any website, with no Telegram group tracking it and no key. One script tag, one element: every Gully Core pool of the token on the chain (launch pools, DEX pools, hook pools) is followed; the history comes from the Gully Core API's index and the live tail from the pool managers' `Swap` logs, read through Railhaus's keyless project every 15 s while the tab is visible (the same reader the app's token page polls).
 
 ```html
 <script src="https://gullycore.xyz/buys.js" defer></script>
@@ -298,7 +300,7 @@ Every message carries `{ channel: "gullycore-widget", version: 1, type }`; anyth
 Host side:
 
 ```ts
-import { serveWidgetIframe } from "@gullylabs/core-widgets/embed";
+import { serveWidgetIframe } from "@gullycore/widgets/embed";
 
 const stop = serveWidgetIframe({
   iframe: document.querySelector("iframe#gullycore")!,
@@ -319,7 +321,7 @@ const stop = serveWidgetIframe({
 Widget side (inside the iframe):
 
 ```ts
-import { createIframeBridgeAdapter } from "@gullylabs/core-widgets/embed";
+import { createIframeBridgeAdapter } from "@gullycore/widgets/embed";
 
 const { adapter, init } = await createIframeBridgeAdapter({
   hostOrigin: "https://app.example",
@@ -349,7 +351,7 @@ The defaults are the Gully Core design's own: panel `#1A1F1E`, wells `#0C1613`, 
 
 The full token set: `--gullycore-bg` (the panel), `--gullycore-bg-elevated` (the wells), `--gullycore-bg-sunken`, `--gullycore-bg-selected` (a pressed chip), `--gullycore-border`, `--gullycore-border-strong`, `--gullycore-text`, `--gullycore-text-muted`, `--gullycore-text-inverted`, `--gullycore-accent` (the action fill), `--gullycore-accent-hover`, `--gullycore-accent-text` (text on it), `--gullycore-accent-ink` (the action colour as text; follows `--gullycore-accent` in dark), `--gullycore-done` / `--gullycore-done-text` (the button after a confirmed swap), `--gullycore-buy` / `--gullycore-buy-ink` / `--gullycore-sell` / `--gullycore-sell-ink` (the Buy / Sell tabs), `--gullycore-success`, `--gullycore-warning`, `--gullycore-warning-bg`, `--gullycore-danger`, `--gullycore-danger-bg`, `--gullycore-focus`, `--gullycore-radius` (wells; the button is 2px rounder), `--gullycore-radius-sm` (chips), `--gullycore-radius-lg` (the frame, `radius + 4px` by default), `--gullycore-font`, `--gullycore-font-display` (amounts and titles), `--gullycore-font-mono`, `--gullycore-font-size`, `--gullycore-font-size-sm`, `--gullycore-font-size-lg`, `--gullycore-gap`, `--gullycore-padding`, `--gullycore-control-height`, `--gullycore-max-width` (480px; `none` to fill the host's column), `--gullycore-shadow`.
 
-**Getting the stylesheet in:** either `import "@gullylabs/core-widgets/styles.css"`, or do nothing — the styled components inject it once on mount. The web component always injects it into its own shadow root. All three come from one source (`src/styles/css.ts`), so they cannot drift.
+**Getting the stylesheet in:** either `import "@gullycore/widgets/styles.css"`, or do nothing — the styled components inject it once on mount. The web component always injects it into its own shadow root. All three come from one source (`src/styles/css.ts`), so they cannot drift.
 
 **Narrow layouts.** The widgets are single-column and fluid from 280px up, with a tighter padding and type scale below 380px. They are meant to live in a 360px sidebar and are tested at that width.
 
@@ -399,7 +401,7 @@ Produces real calldata and submits real transactions.
 
 - **Encoding** is complete and unit-tested against the router and periphery sources. See [Executed against a real deployment](#executed-against-a-real-deployment).
 - **Token, balance and allowance reads** are ordinary ERC-20 and Permit2 calls.
-- **Pool discovery** is not on-chain — the singleton has no pool enumeration. Pass the pools you support, or wire an indexer (`@gullylabs/core-sdk/indexer` describes the schema).
+- **Pool discovery** is not on-chain — the singleton has no pool enumeration. Pass the pools you support, or wire an indexer (`@gullycore/sdk/indexer` describes the schema).
 - **Quoting** needs a deployed quoter or a host-supplied `overrides.quoteSwap`. Without one it throws `UnsupportedOperationError` rather than inventing a number. **A fabricated quote is worse than no quote.**
 
 The same applies to `getPoolState`, `listPositions`, `quoteAddLiquidity` and `quoteRemoveLiquidity`: supply an override or get a named error, never silent zeros. "There is no liquidity" and "I could not find out" must not render identically.
@@ -592,7 +594,7 @@ One place with what the Gully Core contracts hold about a token, each row with t
 - **Per pool** (found through the launch legs, the LP lockers, `GullyCorePositionLock` and any `pools` you pass; the panel says the list is not every pool of the token): liquidity locks (locked share of active liquidity, permanent and time-locked), LP fee now (the guard's `currentFee` on a launch pool, the key's fee when static, "Dynamic (hook-set)" otherwise), protocol fee per direction, and what `GullyCoreRegistry` records about the hook — listed or not, listing status, verification, risk class and its source. A listing is not an audit, and nothing here says "safe".
 
 ```tsx
-import { TokenTrustPanel } from "@gullylabs/core-widgets";
+import { TokenTrustPanel } from "@gullycore/widgets";
 
 <TokenTrustPanel
   client={client}
@@ -611,14 +613,14 @@ import { TokenTrustPanel } from "@gullylabs/core-widgets";
 />
 ```
 
-`contracts={null}` renders "Gully Core is not deployed on this chain". Headless: `useTokenTrust` / `fetchTokenTrust` here, `readTokenTrust` and the formatters (`describeLiquidity`, `describeCreatorTax`, `describeRegistry`, …) in `@gullylabs/core-sdk/trust`; `tokenTrustView` turns a read into rows.
+`contracts={null}` renders "Gully Core is not deployed on this chain". Headless: `useTokenTrust` / `fetchTokenTrust` here, `readTokenTrust` and the formatters (`describeLiquidity`, `describeCreatorTax`, `describeRegistry`, …) in `@gullycore/sdk/trust`; `tokenTrustView` turns a read into rows.
 
 ### Locker — `LockerWidget`
 
 A connected wallet locks a CL position NFT in `GullyCorePositionLock`, locks or vests tokens in `GullyCoreTokenLock` (a time lock, or cliff + linear), and manages its own locks: collect fees, extend, withdraw after the date, claim what has vested, accept an offered lock.
 
 ```tsx
-import { LockerWidget } from "@gullylabs/core-widgets";
+import { LockerWidget } from "@gullycore/widgets";
 
 <LockerWidget
   client={client}                                   // reads, simulations and receipts
@@ -660,19 +662,19 @@ Tests cover fee attribution (validation, rounding parity with `BipsLibrary.calcu
 
 ### Executed against a real deployment
 
-The `SwapWidget` is the swap box on <https://gullychain.xyz/core>, which trades against the deployed contracts on HyperEVM, BNB Chain, Robinhood Chain and Base through the Gully Core router. This package's own unit suites assert every encoding by decoding it back, which proves the encoder agrees with itself and nothing more: they do not execute against a chain.
+The `SwapWidget` is the swap box on <https://app.gullycore.xyz>, which trades against the deployed contracts on HyperEVM, BNB Chain, Robinhood Chain and Base through the Gully Core router. This package's own unit suites assert every encoding by decoding it back, which proves the encoder agrees with itself and nothing more: they do not execute against a chain.
 
 ---
 
 ## Other Gully Core packages
 
-- [`@gullylabs/core-sdk`](../sdk/README.md) — TypeScript SDK: pool keys and ids, the hook permission bitmap, typed events, the address book, market reads and the Launchpad builders
-- [`@gullylabs/core-connect`](../connect/README.md) — the wallet layer: a Gully Core-themed wrapper over RainbowKit and wagmi, with the Gully Core chain list
-- [`@gullylabs/core-cli`](../cli/README.md) — the `gullycore` command: launches, hosted Launchpad and DEX sites, airdrops, splits, locks and `gullycore doctor`
-- [`@gullylabs/create-core-app`](../create-gully-core-app/README.md) — the Gully Core app template: a DEX, a Launchpad or both, on the shared core
-- [`@gullylabs/create-core-hook`](../create-gully-core-hook/README.md) — the hook starter: from a checkout, `node packages/create-gully-core-hook/bin/create-hook.js my-gullycore --template dynamic-fee` (`npx @gullylabs/create-core-hook` once it is on npm)
+- [`@gullycore/sdk`](../sdk/README.md) — TypeScript SDK: pool keys and ids, the hook permission bitmap, typed events, the address book, market reads and the Launchpad builders
+- [`@gullycore/connect`](../connect/README.md) — the wallet layer: a Gully Core-themed wrapper over RainbowKit and wagmi, with the Gully Core chain list
+- [`@gullycore/cli`](../cli/README.md) — the `gullycore` command: launches, hosted Launchpad and DEX sites, airdrops, splits, locks and `gullycore doctor`
+- [`@gullycore/create-app`](../create-gully-core-app/README.md) — the Gully Core app template: a DEX, a Launchpad or both, on the shared core
+- [`@gullycore/create-hook`](../create-gully-core-hook/README.md) — the hook starter: from a checkout, `node packages/create-gully-core-hook/bin/create-hook.js my-gullycore --template dynamic-fee` (`npx @gullycore/create-hook` once it is on npm)
 
-`@gullylabs/core-sdk`, `core-connect`, `core-widgets`, `core-cli` and `create-core-app` are on npm (`npm view @gullylabs/<name> version`). `@gullylabs/create-core-hook` is not published yet and runs from a checkout.
+`@gullycore/sdk`, `@gullycore/connect`, `@gullycore/widgets`, `@gullycore/cli` and `@gullycore/create-app` are not on npm yet under these names; earlier versions are on npm as `@gullylabs/core-sdk`, `core-connect`, `core-widgets`, `core-cli` and `create-core-app` (`npm view @gullylabs/<name> version`). `@gullycore/create-hook` is not published yet and runs from a checkout.
 
 Website: [gullycore.xyz](https://gullycore.xyz) · Docs: [docs.gullycore.xyz](https://docs.gullycore.xyz)
 

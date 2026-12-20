@@ -2,7 +2,7 @@
 /**
  * The one read client this app uses.
  *
- * Endpoints come from `@gullylabs/core-sdk`, where every URL was probed rather
+ * Endpoints come from `@gullycore/sdk`, where every URL was probed rather
  * than collected from a list, plus anything the tenant put in
  * `chain.rpcUrls`. Tenant endpoints go first: a keyed provider is always
  * preferable to a shared public one.
@@ -13,7 +13,7 @@
  * mainnet.
  */
 
-import { gullycoreTransport } from "@gullylabs/core-sdk";
+import { gullycoreTransport } from "@gullycore/sdk";
 import { createPublicClient, type Chain, type PublicClient } from "viem";
 
 import { resolveConfig } from "../config/resolve";

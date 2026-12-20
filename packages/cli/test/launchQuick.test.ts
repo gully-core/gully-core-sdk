@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { QUICK_LAUNCH } from "@gullylabs/core-sdk/launchpad";
+import { QUICK_LAUNCH } from "@gullycore/sdk/launchpad";
 import { describe, expect, it } from "vitest";
 
 import { LAUNCH_SPEC } from "../src/commands/launch.js";

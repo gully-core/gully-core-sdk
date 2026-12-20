@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { encodeInlineTokenMetadataURI, rawCid, tokenMetadataDocument } from "@gullylabs/core-sdk";
+import { encodeInlineTokenMetadataURI, rawCid, tokenMetadataDocument } from "@gullycore/sdk";
 import { describe, expect, it } from "vitest";
 
 import { chainMarkFor, resolveTokenMetadataURI } from "./tokenLogo";

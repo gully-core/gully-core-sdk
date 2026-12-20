@@ -49,11 +49,11 @@ function compileGenerated(template: AppTemplate): readonly string[] {
     writeFileSync(path, contents, "utf8");
   }
   const paths: Record<string, string[]> = {
-    "@gullylabs/core-sdk": [join(sdkRoot, "src", "index.ts")],
+    "@gullycore/sdk": [join(sdkRoot, "src", "index.ts")],
     viem: [viemDir],
     "viem/*": [join(viemDir, "*")],
   };
-  for (const sub of ["split", "lock", "drop", "launchpad", "deployments"]) paths[`@gullylabs/core-sdk/${sub}`] = [join(sdkRoot, "src", sub, "index.ts")];
+  for (const sub of ["split", "lock", "drop", "launchpad", "deployments"]) paths[`@gullycore/sdk/${sub}`] = [join(sdkRoot, "src", sub, "index.ts")];
   const roots = template.scripts.map((s) => join(dir, "src", s.file));
   const program = ts.createProgram({
     rootNames: roots,
@@ -116,7 +116,7 @@ describe("app templates", () => {
           for (const m of text.matchAll(/from\s+"([^"]+)"/g)) {
             const spec = m[1] ?? "";
             const allowed =
-              spec === "viem" || spec === "viem/accounts" || spec === "@gullylabs/core-sdk" || spec.startsWith("@gullylabs/core-sdk/") || spec.startsWith("node:") || spec.startsWith("./");
+              spec === "viem" || spec === "viem/accounts" || spec === "@gullycore/sdk" || spec.startsWith("@gullycore/sdk/") || spec.startsWith("node:") || spec.startsWith("./");
             expect(allowed, `${rel} imports ${spec}`).toBe(true);
           }
         }

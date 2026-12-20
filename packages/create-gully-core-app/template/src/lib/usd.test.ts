@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { NativeUsdQuote } from "@gullylabs/core-sdk";
+import type { NativeUsdQuote } from "@gullycore/sdk";
 import { describe, expect, it } from "vitest";
 
 import { isNativeOrWrapped, usdCompact, usdNote, usdPerUnit, usdText, usdValueOf } from "./usdFormat";

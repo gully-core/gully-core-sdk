@@ -33,7 +33,7 @@ import {
   readSplitFactoryTerms,
   splitSafeValue,
   validateSplitDraft,
-} from "@gullylabs/core-sdk/split";
+} from "@gullycore/sdk/split";
 import { useMemo, useState, type ReactElement } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { parseEventLogs, type Abi, type Address } from "viem";

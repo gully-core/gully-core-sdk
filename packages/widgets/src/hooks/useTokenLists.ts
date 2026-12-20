@@ -8,7 +8,7 @@
  * host app's job (the SDK is localStorage-free by design).
  */
 
-import { fetchTokenList, mergeTokenLists, type TokenList } from "@gullylabs/core-sdk";
+import { fetchTokenList, mergeTokenLists, type TokenList } from "@gullycore/sdk";
 import { useEffect, useMemo, useState } from "react";
 import type { TokenInfo } from "../adapters/protocol.js";
 import { useWidgetContext } from "../context/WidgetProvider.js";

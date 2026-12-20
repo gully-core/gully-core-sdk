@@ -11,7 +11,7 @@ async function main(): Promise<number> {
     info(CLI_VERSION);
     return 0;
   }
-  // `@gullylabs/create-core-hook` runs this entry and sets GULLYCORE_INVOKED_AS so the help it prints
+  // `@gullycore/create-hook` runs this entry and sets GULLYCORE_INVOKED_AS so the help it prints
   // names the command the user actually typed. Unset, the name is this bin's own.
   const invokedAs = process.env["GULLYCORE_INVOKED_AS"]?.trim() || "create-gully-core-hook";
   return runNew(argv, invokedAs, CLI_VERSION);

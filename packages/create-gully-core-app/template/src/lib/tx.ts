@@ -11,7 +11,7 @@
  *
  * Error decoding: a revert carries the contract's custom error as raw bytes.
  * `describeError` decodes them against the ABIs the caller names (the utility
- * contracts' own, from `@gullylabs/core-sdk`), so the screen says
+ * contracts' own, from `@gullycore/sdk`), so the screen says
  * `InsufficientFee()` rather than "execution reverted", and adds a sentence on
  * what to do where one is known.
  */

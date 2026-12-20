@@ -4,8 +4,8 @@
    it (and its router mode and stock-swap role) is registered here, for the test run only, so they keep their coverage on a mock chain. Never shipped. */
 import { readFileSync } from "node:fs";
 
-import { GULLYCORE_DEPLOYMENTS } from "@gullylabs/core-sdk";
-import { GULLYCORE_ROUTER_CHAINS } from "@gullylabs/core-sdk/router";
+import { GULLYCORE_DEPLOYMENTS } from "@gullycore/sdk";
+import { GULLYCORE_ROUTER_CHAINS } from "@gullycore/sdk/router";
 
 import { STOCK_QUOTE_CHAINS, STOCK_TRADE_CHAINS } from "../../src/commands/stocks.js";
 

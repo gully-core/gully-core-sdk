@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from "vitest";
 import type { Address, Hex } from "viem";
-import type { CurrencyLockSummary, LockedPosition, PoolLockSummary, TokenLockView } from "@gullylabs/core-sdk/lock";
+import type { CurrencyLockSummary, LockedPosition, PoolLockSummary, TokenLockView } from "@gullycore/sdk/lock";
 
 import {
   advanceChainNow,

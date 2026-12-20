@@ -39,7 +39,7 @@
  *
  * ## What this file reads
  *
- * `LAUNCH_GUARD_HOOK_ABI` comes from `@gullylabs/core-sdk`, which generates it
+ * `LAUNCH_GUARD_HOOK_ABI` comes from `@gullycore/sdk`, which generates it
  * from compiled artifacts rather than from the GPL Solidity sources, so nothing
  * here puts an MIT consumer inside the core contracts' licence.
  *
@@ -67,7 +67,7 @@
  */
 
 import { isAddressEqual, type Address } from "viem";
-import { LAUNCH_GUARD_HOOK_ABI, LAUNCH_GUARD_HOOK_BLOCK_ABI, type DurationClock } from "@gullylabs/core-sdk";
+import { LAUNCH_GUARD_HOOK_ABI, LAUNCH_GUARD_HOOK_BLOCK_ABI, type DurationClock } from "@gullycore/sdk";
 import {
   buildSwapCall,
   type BuildSwapCallArgs,
@@ -162,7 +162,7 @@ export function decodeLaunchGuard(raw: RawLaunchGuard, clock: DurationClock): La
   const window = clock === "timestamp" ? raw.decaySeconds : raw.decayBlocks;
   if (start === undefined || window === undefined) {
     throw new Error(
-      `[@gullylabs/core-widgets] getLaunch result has no ${clock === "timestamp" ? "startTime/decaySeconds" : "startBlock/decayBlocks"}: ` +
+      `[@gullycore/widgets] getLaunch result has no ${clock === "timestamp" ? "startTime/decaySeconds" : "startBlock/decayBlocks"}: ` +
         "it was decoded with the other hook generation's ABI.",
     );
   }
@@ -484,12 +484,12 @@ export function buildLaunchBuyCall(args: BuildLaunchBuyArgs): EncodedSwapCall {
     // A pool key naming no hook has no guard to consult, so the whole schedule
     // this function just validated would apply to nothing.
     throw new Error(
-      "[@gullylabs/core-widgets] the pool key names no hook, so it is not a launch pool",
+      "[@gullycore/widgets] the pool key names no hook, so it is not a launch pool",
     );
   }
   if (!hopIsLaunchBuy(args.hop, args.guard)) {
     throw new Error(
-      "[@gullylabs/core-widgets] this hop sells the launch token rather than buying it. " +
+      "[@gullycore/widgets] this hop sells the launch token rather than buying it. " +
         "Sells are ordinary swaps: use buildSwapCall directly.",
     );
   }
@@ -501,7 +501,7 @@ export function buildLaunchBuyCall(args: BuildLaunchBuyArgs): EncodedSwapCall {
   });
   if (gate.reason !== null) {
     throw new Error(
-      `[@gullylabs/core-widgets] refusing to encode a launch buy: ${gate.message} ` +
+      `[@gullycore/widgets] refusing to encode a launch buy: ${gate.message} ` +
         `(the hook would revert ${gate.revert})`,
     );
   }

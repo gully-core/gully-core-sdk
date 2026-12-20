@@ -1,6 +1,6 @@
 import type { Address, Hex } from "viem";
 import { describe, expect, it } from "vitest";
-import type { MarketPool, Trade } from "@gullylabs/core-sdk";
+import type { MarketPool, Trade } from "@gullycore/sdk";
 
 import {
   alertView,

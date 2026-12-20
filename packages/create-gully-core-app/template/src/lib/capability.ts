@@ -2,7 +2,7 @@
 /**
  * What a Gully Core (a hook contract) is ABLE to do, in plain language.
  *
- * Derived from the permission bitmap by `@gullylabs/core-sdk`, which mirrors
+ * Derived from the permission bitmap by `@gullycore/sdk`, which mirrors
  * `GullyCoreRegistry.classify` — the same `pure` function the contract exposes, so
  * two surfaces cannot end up describing one bitmap two ways.
  *
@@ -13,7 +13,7 @@
  * an audit and a bitmap is not a review.
  */
 
-import { describeCapabilities, type HookCapabilities, type RiskClass } from "@gullylabs/core-sdk";
+import { describeCapabilities, type HookCapabilities, type RiskClass } from "@gullycore/sdk";
 
 export interface CapabilityReport {
   readonly bitmap: number;

@@ -1,7 +1,7 @@
 import { rmSync, writeFileSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { GullyCoreRouterError } from "@gullylabs/core-sdk/router";
+import { GullyCoreRouterError } from "@gullycore/sdk/router";
 import { HttpRequestError } from "viem";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
@@ -257,7 +257,7 @@ describe("the write path, end to end against a mock node", () => {
   });
 
   it("nothing is sent when the simulation reverts, exit code 4", async () => {
-    const { UNIVERSAL_ROUTER_ABI } = await import("@gullylabs/core-sdk/trading");
+    const { UNIVERSAL_ROUTER_ABI } = await import("@gullycore/sdk/trading");
     const { BOOK } = await import("./helpers/fixture.js");
     const execute = UNIVERSAL_ROUTER_ABI.filter((f) => f.type === "function" && f.name === "execute" && f.inputs.length === 3);
     rpc.revert(BOOK.universalRouter, execute, "execute");

@@ -1,5 +1,5 @@
 {
-  "name": "@gullylabs/core-widgets",
+  "name": "@gullycore/widgets",
   "version": "0.4.0",
   "description": "Embeddable swap, liquidity, launch and buy-alert widgets for Gully Core. Headless controllers plus drop-in styled UI, with first-class integrator fee attribution.",
   "license": "MIT",
@@ -62,7 +62,7 @@
     "react"
   ],
   "dependencies": {
-    "@gullylabs/core-sdk": "workspace:*",
+    "@gullycore/sdk": "workspace:*",
     "@radix-ui/react-dialog": "^1.1.23",
     "@radix-ui/react-popover": "^1.1.23",
     "@radix-ui/react-tooltip": "^1.2.16"

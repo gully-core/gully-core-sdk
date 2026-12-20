@@ -17,7 +17,7 @@ import {
   MAX_SLIPPAGE_BPS,
   type QuoteBreakdown,
 } from "../core/math.js";
-import type { PoolId } from "@gullylabs/core-sdk";
+import type { PoolId } from "@gullycore/sdk";
 import { useAsyncResource, type AsyncStatus } from "./useAsyncResource.js";
 
 /** Parameters for {@link useSwapQuote}. */
@@ -60,7 +60,7 @@ export function useSwapQuote(params: UseSwapQuoteParams): UseSwapQuoteResult {
   const slippageBps = params.slippageBps ?? defaultSlippageBps;
   if (!Number.isInteger(slippageBps) || slippageBps < 0 || slippageBps > MAX_SLIPPAGE_BPS) {
     throw new RangeError(
-      `[@gullylabs/core-widgets] slippageBps must be an integer in [0, ${MAX_SLIPPAGE_BPS}]: ${slippageBps}`,
+      `[@gullycore/widgets] slippageBps must be an integer in [0, ${MAX_SLIPPAGE_BPS}]: ${slippageBps}`,
     );
   }
 

@@ -28,7 +28,7 @@
  * the credits a launch already defines. Every figure is a live read.
  */
 
-import { collectableLocks, planKitV2Earnings, type EarningsCall, type EarningsPlanV2, type TokenMeta } from "@gullylabs/core-sdk";
+import { collectableLocks, planKitV2Earnings, type EarningsCall, type EarningsPlanV2, type TokenMeta } from "@gullycore/sdk";
 import { useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { useAccount, useWalletClient } from "wagmi";

@@ -32,8 +32,8 @@ import {
   validateDropDraft,
   verifyDropClaimsFile,
   type DropClaimsFile,
-} from "@gullylabs/core-sdk/drop";
-import { readTokenMeta } from "@gullylabs/core-sdk/launchpad";
+} from "@gullycore/sdk/drop";
+import { readTokenMeta } from "@gullycore/sdk/launchpad";
 import { erc20Abi, formatUnits, getAddress, isAddress, zeroAddress, type Abi, type Address } from "viem";
 
 import { formatUnitsTrim, parseIntStrict } from "../lib/amounts.js";

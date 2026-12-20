@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { erc20Abi } from "viem";
-import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI } from "@gullylabs/core-sdk/trading";
-import { LAUNCHPAD_KIT_V2_RULES_ABI } from "@gullylabs/core-sdk";
-import { GULLYCORE_TOKEN_LOCK_ABI } from "@gullylabs/core-sdk/launchpad";
+import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI } from "@gullycore/sdk/trading";
+import { LAUNCHPAD_KIT_V2_RULES_ABI } from "@gullycore/sdk";
+import { GULLYCORE_TOKEN_LOCK_ABI } from "@gullycore/sdk/launchpad";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { bashScript, commandTree, fishScript, powershellScript, runCompletion, zshScript } from "../src/commands/completion.js";
@@ -196,7 +196,7 @@ describe("gullycore fees", () => {
     expect(d.sentence).toMatch(/starts with release 3/);
   });
   it("reports the controller's flat fee when it has one", async () => {
-    const { BUILDER_FEE_ABI } = await import("@gullylabs/core-sdk");
+    const { BUILDER_FEE_ABI } = await import("@gullycore/sdk");
     rpc.on(BOOK.feeController, BUILDER_FEE_ABI, "builderFee", 3000);
     const d = parse((await capture(() => runFees([...chain(), "--json"]))).stdout).result;
     expect(d.builderFeePips).toBe(3000);
@@ -411,7 +411,7 @@ describe("gullycore liquidity", () => {
   });
   it("remove from bins needs what the sender holds", async () => {
     const bin = { ...KEY, poolManager: BOOK.binPoolManager };
-    const { poolKeyToId, encodeBinPoolParameters } = await import("@gullylabs/core-sdk");
+    const { poolKeyToId, encodeBinPoolParameters } = await import("@gullycore/sdk");
     const key = { ...bin, parameters: encodeBinPoolParameters(0, 10) };
     const id = poolKeyToId(key);
     rpc.api(`/v1/chains/485590/pools/${id}`, { ...apiPool(key, id), poolType: "Bin" });

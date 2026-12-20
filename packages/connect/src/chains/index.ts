@@ -49,7 +49,7 @@
 
 import type { Chain } from 'viem'
 
-import { GULLYCORE_CHAIN_IDS } from '@gullylabs/core-sdk'
+import { GULLYCORE_CHAIN_IDS } from '@gullycore/sdk'
 
 import {
   anubis,
@@ -135,7 +135,7 @@ export const GULLYCORE_CHAINS = [
  * gap, and so an integrator who wants one can opt in by hand:
  *
  * ```ts
- * import { GULLYCORE_CHAINS, stableTestnet } from '@gullylabs/core-connect/chains'
+ * import { GULLYCORE_CHAINS, stableTestnet } from '@gullycore/connect/chains'
  * createGullyCoreConfig({ chains: [...GULLYCORE_CHAINS, stableTestnet] })
  * ```
  *
@@ -156,7 +156,7 @@ export const GULLYCORE_UNLISTED_CHAINS = [
  * transaction to a Gully Core address on a chain with no deployment burns gas on a
  * call to an empty account, which succeeds silently rather than reverting.
  *
- * The chains in `@gullylabs/core-sdk`'s address book (`GULLYCORE_CHAIN_IDS`), each
+ * The chains in `@gullycore/sdk`'s address book (`GULLYCORE_CHAIN_IDS`), each
  * added only after its deployment was read back. This list, not the presence of a
  * chain in GULLYCORE_CHAINS, decides whether a chain is usable; every other chain
  * is filed under "Coming soon" by the switcher.

@@ -9,8 +9,8 @@
  * `verifySwapCalldata`. Moving this into the SDK would let both share one copy.
  */
 
-import type { PoolKey } from "@gullylabs/core-sdk";
-import { CL_POSITION_MANAGER_ABI, UNIVERSAL_ROUTER_ABI } from "@gullylabs/core-sdk/trading";
+import type { PoolKey } from "@gullycore/sdk";
+import { CL_POSITION_MANAGER_ABI, UNIVERSAL_ROUTER_ABI } from "@gullycore/sdk/trading";
 import { concatHex, encodeAbiParameters, encodeFunctionData, isAddressEqual, keccak256, type Address, type Hex } from "viem";
 
 const INFI_SWAP = "0x10";

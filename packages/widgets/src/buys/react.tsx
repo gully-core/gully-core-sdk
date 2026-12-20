@@ -31,7 +31,7 @@ export interface BuysFeedProps {
   /** Trades under this many dollars are hidden. */
   readonly minUsd?: number;
   readonly limit?: number;
-  /** An RPC URL to read through instead of Gully RPC's keyless project. */
+  /** An RPC URL to read through instead of Railhaus's keyless project. */
   readonly rpc?: string;
   /** The Gully Core API base (`…/v1`), e.g. `/v1` on the app's own origin. */
   readonly api?: string;

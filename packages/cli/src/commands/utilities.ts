@@ -16,9 +16,9 @@ import {
   readFeeGate,
   buildErc20Approve,
   readErc20Allowance,
-} from "@gullylabs/core-sdk/drop";
-import { GULLYCORE_POSITION_LOCK_ABI, GULLYCORE_SPLIT_FACTORY_ABI, GULLYCORE_TOKEN_LOCK_ABI, readTokenMeta } from "@gullylabs/core-sdk/launchpad";
-import { buildCreateSplit, readSplitFactoryTerms, validateSplitDraft, type SplitDraftPayee } from "@gullylabs/core-sdk/split";
+} from "@gullycore/sdk/drop";
+import { GULLYCORE_POSITION_LOCK_ABI, GULLYCORE_SPLIT_FACTORY_ABI, GULLYCORE_TOKEN_LOCK_ABI, readTokenMeta } from "@gullycore/sdk/launchpad";
+import { buildCreateSplit, readSplitFactoryTerms, validateSplitDraft, type SplitDraftPayee } from "@gullycore/sdk/split";
 import {
   buildApprovePositionForLock,
   buildClaimTokenLock,
@@ -31,8 +31,8 @@ import {
   validatePositionLock,
   validateTokenLock,
   viewTokenLock,
-} from "@gullylabs/core-sdk/lock";
-import { CL_POSITION_MANAGER_ABI } from "@gullylabs/core-sdk/trading";
+} from "@gullycore/sdk/lock";
+import { CL_POSITION_MANAGER_ABI } from "@gullycore/sdk/trading";
 import { erc20Abi, formatUnits, getAddress, isAddress, zeroAddress, type Abi, type Address } from "viem";
 
 import { bpsPercent, formatUnitsTrim, parseIntStrict, parseUnitsExact } from "../lib/amounts.js";

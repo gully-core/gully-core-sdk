@@ -3,7 +3,7 @@
  * Locks: the pure half of `LocksBadge` / `LocksPanel`.
  *
  * Everything here turns what the SDK read from chain (`readPoolLocks`,
- * `readCurrencyLocks` in `@gullylabs/core-sdk/lock`) into words, with no
+ * `readCurrencyLocks` in `@gullycore/sdk/lock`) into words, with no
  * estimate added. Two rules the copy never breaks:
  *
  * - A CL pool has no LP token. The pool figure is the locked share of the
@@ -24,7 +24,7 @@
  */
 
 import type { Address, Hex } from "viem";
-import { vestedAt, type BinPoolPermanentSummary, type CurrencyLockSummary, type PoolLockSummary, type PositionLockStatus, type TokenLockView, type TokenPermanentPool } from "@gullylabs/core-sdk/lock";
+import { vestedAt, type BinPoolPermanentSummary, type CurrencyLockSummary, type PoolLockSummary, type PositionLockStatus, type TokenLockView, type TokenPermanentPool } from "@gullycore/sdk/lock";
 
 /** Which locks a widget shows. `null` lock address = the chain has no address for it; surfaces say "coming soon". */
 export type LocksTarget =

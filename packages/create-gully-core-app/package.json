@@ -1,7 +1,7 @@
 {
-  "name": "@gullylabs/create-core-app",
+  "name": "@gullycore/create-app",
   "version": "0.6.0",
-  "description": "The Gully Core app template: scaffold a DEX, a Launchpad or both on Gully Core's shared core. npm create @gullylabs/core-app. MIT, one config file, no core deployment.",
+  "description": "The Gully Core app template: scaffold a DEX, a Launchpad or both on Gully Core's shared core. npm create @gullycore/app. MIT, one config file, no core deployment.",
   "license": "MIT",
   "homepage": "https://docs.gullycore.xyz",
   "publishConfig": {
@@ -54,7 +54,7 @@
     "vite"
   ],
   "devDependencies": {
-    "@gullylabs/core-sdk": "workspace:*",
+    "@gullycore/sdk": "workspace:*",
     "@types/node": "^22.7.0",
     "typescript": "^5.6.0",
     "viem": "^2.56.3",

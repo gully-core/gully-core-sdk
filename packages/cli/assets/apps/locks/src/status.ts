@@ -6,7 +6,7 @@
  *   --token <0x...>   every lock of a token, and the share of its supply held / not yet vested
  */
 
-import { readCurrencyLocks, readPoolLocks } from "@gullylabs/core-sdk/lock";
+import { readCurrencyLocks, readPoolLocks } from "@gullycore/sdk/lock";
 import { isHex } from "viem";
 
 import { args, currency, str, utc } from "./lib/args.js";

@@ -24,7 +24,7 @@
 import type { ReactElement } from "react";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { erc20Abi, getAddress, isAddress, zeroAddress, type Address, type Hex, type PublicClient } from "viem";
-import { CL_POSITION_MANAGER_ABI } from "@gullylabs/core-sdk";
+import { CL_POSITION_MANAGER_ABI } from "@gullycore/sdk";
 import {
   buildAcceptBeneficiary,
   buildAcceptLockOwner,
@@ -43,7 +43,7 @@ import {
   readPositionLockContext,
   validatePositionLock,
   validateTokenLock,
-} from "@gullylabs/core-sdk/lock";
+} from "@gullycore/sdk/lock";
 
 import type { WidgetWallet } from "../adapters/viem.js";
 import { useOptionalWidgetContext, type WidgetTheme } from "../context/WidgetProvider.js";

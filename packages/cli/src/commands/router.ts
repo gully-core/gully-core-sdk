@@ -12,7 +12,7 @@
  * one guard. This file only adds the venue list and a plain refusal on a chain the router does not serve.
  */
 
-import { GULLYCORE_ROUTER_CHAINS, GullyCoreRouterError, routerChainMode } from "@gullylabs/core-sdk/router";
+import { GULLYCORE_ROUTER_CHAINS, GullyCoreRouterError, routerChainMode } from "@gullycore/sdk/router";
 
 import { API_FLAGS, apiBase, routerClient, routerFailure } from "../lib/api.js";
 import { bpsPercent } from "../lib/amounts.js";

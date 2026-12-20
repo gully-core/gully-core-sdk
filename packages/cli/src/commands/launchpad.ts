@@ -24,7 +24,7 @@ import {
   type EarningsPlanV2,
   type KitV2LaunchCreatedLog,
   type KitV2LaunchLegCreatedLog,
-} from "@gullylabs/core-sdk/launchpad";
+} from "@gullycore/sdk/launchpad";
 import { getAddress, isAddress, zeroAddress, type Abi, type Address } from "viem";
 
 import { formatUnitsTrim } from "../lib/amounts.js";

@@ -4,7 +4,9 @@
   <a href="https://github.com/gully-labs/gully-core-sdk">GitHub</a>
 </p>
 
-# @gullylabs/core-cli — the `gullycore` command
+# @gullycore/cli — the `gullycore` command
+
+Renamed from `@gullylabs/core-cli`; earlier versions stay on npm under that name.
 
 Gully Core by Gully Labs, built on PancakeSwap Infinity's audited core.
 
@@ -13,7 +15,7 @@ remove liquidity, launch a token on a locked pool, lock tokens and positions, re
 a hosted Launchpad or DEX site, run airdrops, multisends and Team splits, and scaffold a front end or a hook. MIT.
 
 ```bash
-npm install -g @gullylabs/core-cli     # Node 20+; or run once with npx @gullylabs/core-cli <command>
+npm install -g @gullycore/cli     # Node 20+; or run once with npx @gullycore/cli <command>
 ```
 
 ```bash
@@ -46,7 +48,7 @@ gullycore site create --chain base           # a hosted Launchpad, DEX, or both
 | `gullycore solana info \| launch-types \| launches \| launchpads \| locks \| airdrops \| splits` | Gully Core on Solana devnet, read only: the five programs, the Squads, fees read from the chain, launch types, hosted launchpads, locks, airdrops, splits. |
 | `gullycore config get \| set \| unset \| list \| path` | default network, slippage, keystore path, API and RPC URLs; never a key |
 | `gullycore completion <shell>` | completions for bash, zsh, fish, PowerShell |
-| `gullycore init [dir]` | scaffold the Gully Core app template: DEX, Launchpad or both (wraps `@gullylabs/create-core-app`) |
+| `gullycore init [dir]` | scaffold the Gully Core app template: DEX, Launchpad or both (wraps `@gullycore/create-app`) |
 | `gullycore site create \| edit \| show` | a hosted Launchpad or DEX site: terms, earnings, brand |
 | `gullycore doctor` | per-endpoint RPC health and contract clock, address book, launch-kit wiring, a wallet, terms drift |
 | `gullycore airdrop build \| create \| verify \| claim` | CSV to a Merkle drop; `verify` asks the drop contract itself to judge the proofs |
@@ -130,7 +132,7 @@ Every amount is a decimal string of base units. Fields are only ever added withi
 
 ## Chains, RPCs and your own addresses
 
-Addresses come from `@gullylabs/core-sdk`'s address book, and `gullycore chain list` shows exactly what it
+Addresses come from `@gullycore/sdk`'s address book, and `gullycore chain list` shows exactly what it
 holds: Anubis (6714), Robinhood Chain (4663), Base (8453), BNB Chain (56) and
 Kinetiq Elysium (99901). HyperEVM (999) is planned and says "no deployment yet". Anubis's gasDAI pays for gas only, so native value is
 refused there and `launch` quotes in its ERC-20 DAI by default. No address is ever made up. `--network` is the same flag as
@@ -198,7 +200,7 @@ You need [Foundry](https://getfoundry.sh) (`forge`, `anvil`) and Node 20+.
 
 ```bash
 # 1. install the CLI
-npm install -g @gullylabs/core-cli   # puts `gullycore` and `create-gully-core-hook` on PATH
+npm install -g @gullycore/cli   # puts `gullycore` and `create-gully-core-hook` on PATH
 ```
 
 ```bash
@@ -261,7 +263,7 @@ Generated `foundry.toml` files get a **relative** path when the project sits nea
 the checkout, so the project can be committed and moved with it, and an absolute
 one only when no sensible relative path exists.
 
-## `@gullylabs/create-core-hook` / `gullycore new`
+## `@gullycore/create-hook` / `gullycore new`
 
 ```
 gullycore new <name> [options]                        # from a checkout: node packages/cli/dist/bin/gullycore.js new <name>
@@ -316,7 +318,7 @@ pool initialization.
 ### App templates: `airdrop` and `locks`
 
 Not every Gully Core integration is a hook. Two templates generate a **Node project**
-on the MIT [`@gullylabs/core-sdk`](../sdk) instead of a Foundry one:
+on the MIT [`@gullycore/sdk`](../sdk) instead of a Foundry one:
 
 ```bash
 gullycore new my-drop  --template airdrop
@@ -330,7 +332,7 @@ gullycore new my-locks --template locks
 
 Every generated app follows the same rules, and `test/app.test.ts` checks them:
 
-- **MIT dependencies only**: `@gullylabs/core-sdk`, `viem`, and `tsx` /
+- **MIT dependencies only**: `@gullycore/sdk`, `viem`, and `tsx` /
   `@types/node` for development. Nothing GPL, so the project is yours to license.
 - **Dry run by default.** Without `--execute` a script reads, validates, prints the
   plan and simulates every transaction it can (as `PRIVATE_KEY`'s address, or
@@ -353,7 +355,7 @@ are refused for an app template rather than silently ignored.
 
 Inside a Gully Core checkout the SDK is linked with `file:`: build it once with
 `npm install && npm run build` in `packages/sdk`, then `npm install` in the
-generated project. Elsewhere the project depends on `@gullylabs/core-sdk` from npm. The script sources live as real files
+generated project. Elsewhere the project depends on `@gullycore/sdk` from npm. The script sources live as real files
 under `assets/apps/` so the test suite compiles them against the SDK source.
 
 ### What gets generated
@@ -479,7 +481,7 @@ The permission tables here are a copy of numbers that really live in Solidity.
   `CLPoolParametersHelper.sol`
 
 Encoding, decoding and validation themselves are reused from
-[`@gullylabs/core-sdk`](../sdk) rather than re-derived.
+[`@gullycore/sdk`](../sdk) rather than re-derived.
 
 ```bash
 npm run typecheck    # tsc --noEmit, strict
@@ -506,8 +508,8 @@ npm run build        # tsc + copy the Foundry assets into dist/
 
 ## Other Gully Core packages
 
-- [`@gullylabs/core-sdk`](../sdk/README.md) — TypeScript SDK: pool keys and ids, the hook permission bitmap, typed events, the address book, market reads and the Launchpad builders (`npm i @gullylabs/core-sdk viem`)
-- [`@gullylabs/create-core-app`](../create-gully-core-app/README.md) — the Gully Core app template: a DEX, a Launchpad or both, on the shared core (`npm create @gullylabs/core-app@latest`)
+- [`@gullycore/sdk`](../sdk/README.md) — TypeScript SDK: pool keys and ids, the hook permission bitmap, typed events, the address book, market reads and the Launchpad builders (`npm i @gullycore/sdk viem`)
+- [`@gullycore/create-app`](../create-gully-core-app/README.md) — the Gully Core app template: a DEX, a Launchpad or both, on the shared core (`npm create @gullycore/app@latest`)
 
 Website: [gullycore.xyz](https://gullycore.xyz) · Docs: [docs.gullycore.xyz](https://docs.gullycore.xyz)
 

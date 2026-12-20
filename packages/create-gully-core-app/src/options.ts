@@ -20,7 +20,7 @@ import { ArgError } from "./util/args.js";
 /** Chains where Gully Core's shared core is deployed. Keep in step with the SDK's
     address book — `test/scaffold.test.ts` asserts that, so it cannot silently drift.
     A chain is added here in the same commit that records its addresses in
-    `@gullylabs/core-sdk`, and its name is the address book's. */
+    `@gullycore/sdk`, and its name is the address book's. */
 export const SUPPORTED_CHAINS: ReadonlyMap<number, string> = new Map<number, string>([
   [8453, "Base"],
   [56, "BNB Chain"],
@@ -30,7 +30,7 @@ export const SUPPORTED_CHAINS: ReadonlyMap<number, string> = new Map<number, str
 ]);
 
 /**
- * Chains on `@gullylabs/core-sdk`'s target list where Gully Core is announced but NOT
+ * Chains on `@gullycore/sdk`'s target list where Gully Core is announced but NOT
  * deployed yet. Accepted, because the generated app renders one honest "Coming
  * soon on <chain>" page there and starts working, unedited, the day the SDK
  * address book records the chain. Keep in step with the template's
@@ -99,7 +99,7 @@ export interface ScaffoldOptions {
 export const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 
 /**
- * The client-side ceiling `@gullylabs/core-widgets` enforces on an integrator fee.
+ * The client-side ceiling `@gullycore/widgets` enforces on an integrator fee.
  *
  * Mirrored here so the scaffolder rejects an impossible value at scaffold time
  * rather than at the moment a user presses Swap. If the two ever disagree the
@@ -216,7 +216,7 @@ const PACKAGE_MANAGERS = new Set(["npm", "pnpm", "yarn", "bun"]);
 export function resolveOptions(input: ResolveInput): ScaffoldOptions {
   const directory = input.directory.trim();
   if (directory.length === 0) {
-    throw new ArgError("A project directory is required: npm create @gullylabs/core-app <directory>");
+    throw new ArgError("A project directory is required: npm create @gullycore/app <directory>");
   }
 
   const chainId = normalizeChain(input.chain ?? "");
@@ -237,7 +237,7 @@ export function resolveOptions(input: ResolveInput): ScaffoldOptions {
   if (feeBps > MAX_FEE_BPS) {
     throw new ArgError(
       `--fee-bps ${feeBps} exceeds the ${MAX_FEE_BPS} bps (${MAX_FEE_BPS / 100}%) ceiling ` +
-        "@gullylabs/core-widgets enforces on an integrator fee.",
+        "@gullycore/widgets enforces on an integrator fee.",
     );
   }
 

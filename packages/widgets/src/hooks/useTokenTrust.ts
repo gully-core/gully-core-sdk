@@ -6,8 +6,8 @@
  */
 
 import { zeroAddress, type Address, type Hex, type PublicClient } from "viem";
-import { readTokenMeta } from "@gullylabs/core-sdk";
-import { readTokenTrust, type PoolKind, type TokenTrust, type TrustContracts } from "@gullylabs/core-sdk/trust";
+import { readTokenMeta } from "@gullycore/sdk";
+import { readTokenTrust, type PoolKind, type TokenTrust, type TrustContracts } from "@gullycore/sdk/trust";
 
 import { useAsyncResource, type AsyncResource } from "./useAsyncResource.js";
 import type { SymbolBook } from "../trust/model.js";

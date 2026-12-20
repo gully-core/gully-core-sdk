@@ -1,7 +1,7 @@
 /* The Bin hook template (src/codegen/binProject.ts): one permission set, one bitmap, one parameters word. */
 import { contractsAvailable, solidity } from "./helpers/contracts.js";
 import { describe, expect, it } from "vitest";
-import { BIN_HOOK_FLAGS, encodeBinPoolParameters } from "@gullylabs/core-sdk";
+import { BIN_HOOK_FLAGS, encodeBinPoolParameters } from "@gullycore/sdk";
 
 import {
   BIN_SOLIDITY_CONSTANTS,
