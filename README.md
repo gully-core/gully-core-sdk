@@ -13,13 +13,13 @@
   <a href="https://app.gullycore.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/app-dark.svg"><img alt="Open the Gully Core app" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/app-light.svg" height="40"></picture></a>
   <a href="https://docs.gullycore.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/docs-dark.svg"><img alt="Docs" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/docs-light.svg" height="40"></picture></a>
   <a href="https://x.com/gullycore"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/x-dark.svg"><img alt="Gully Core on X" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/x-light.svg" height="40"></picture></a>
-  <a href="https://github.com/gully-labs/gully-core-sdk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/github-dark.svg"><img alt="Gully Core SDK on GitHub" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/github-light.svg" height="40"></picture></a>
+  <a href="https://github.com/gully-core/gully-core-sdk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/github-dark.svg"><img alt="Gully Core SDK on GitHub" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/github-light.svg" height="40"></picture></a>
   <a href="https://www.npmjs.com/package/@gullycore/sdk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/npm-dark.svg"><img alt="@gullycore/sdk on npm" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/core/npm-light.svg" height="40"></picture></a>
 </p>
 <p align="center">
   <a href="https://www.npmjs.com/package/@gullycore/sdk"><img alt="npm @gullycore/sdk" src="https://img.shields.io/npm/v/%40gullycore%2Fsdk?color=FD7716&label=npm%20%40gullycore%2Fsdk"></a>
-  <a href="https://github.com/gully-labs/gully-core-sdk/blob/HEAD/LICENSE"><img alt="Licence" src="https://img.shields.io/github/license/gully-labs/gully-core-sdk?color=FD7716"></a>
-  <a href="https://github.com/gully-labs/gully-core-sdk/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/gully-labs/gully-core-sdk/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/gully-core/gully-core-sdk/blob/HEAD/LICENSE"><img alt="Licence" src="https://img.shields.io/github/license/gully-core/gully-core-sdk?color=FD7716"></a>
+  <a href="https://github.com/gully-core/gully-core-sdk/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/gully-core/gully-core-sdk/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
 **What it is:** TypeScript tools for [Gully Core](https://gullycore.xyz): the SDK, the `gullycore` CLI and an app template for a DEX or a launchpad. MIT.  
@@ -65,12 +65,12 @@ TypeScript project compiled as CommonJS with `moduleResolution: node16` needs `s
 setups); ESM and bundler projects need nothing.
 
 Docs: <https://docs.gullycore.xyz>. Contracts, deployment records and the integration guide:
-<https://github.com/gully-labs/gully-core>.
+<https://github.com/gully-core/gully-core>.
 
 ## Chains
 
 Every address in the SDK is generated from the public deployment records in
-[gully-labs/gully-core `deployments/`](https://github.com/gully-labs/gully-core/tree/main/deployments). A sync check
+[gully-core/gully-core `deployments/`](https://github.com/gully-core/gully-core/tree/main/deployments). A sync check
 (`pnpm sync-check`) fails when the SDK, those records and <https://gullycore.xyz/manifest.json> disagree.
 
 | Chain | Chain id | Native coin | Keyless RPC (Railhaus) |

@@ -1,5 +1,12 @@
 # Changelog — `@gullycore/create-app` (was `@gullylabs/create-core-app`)
 
+## 0.6.1 (2026-12-20)
+
+- `--help` and `--version` open with Gully Core's mark on a colour terminal: the orange kit's hex-C icon as six
+  lines of ASCII, with the site and docs links. It is off with `NO_COLOR`, `TERM=dumb`, under CI and on a pipe.
+- `--version` prints `@gullycore/create-app <version> · https://docs.gullycore.xyz`.
+- `--help` ends with Links: site, docs, status, support and the update command.
+
 ## Unreleased
 
 - **Renamed:** the package is now `@gullycore/create-app` (was `@gullylabs/create-core-app`), same version line; earlier versions stay on npm under the old name. `npm create @gullycore/app` runs it. The template installs `@gullycore/sdk`, `@gullycore/connect` and `@gullycore/widgets`; `gullycore:verify` asks `https://app.gullycore.xyz` (was the retired gullychain.xyz/core).

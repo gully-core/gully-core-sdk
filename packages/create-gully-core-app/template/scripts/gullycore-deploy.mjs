@@ -495,7 +495,7 @@ function printOwnKitInstructions(core, config) {
       "  1. Get the GPL launchpad sources and build them. They are published in\n" +
       "     Gully Core's contracts repository, under `packages/launchpad`:\n" +
       "\n" +
-      "       git clone --recurse-submodules https://github.com/gully-labs/gully-core\n" +
+      "       git clone --recurse-submodules https://github.com/gully-core/gully-core\n" +
       "       cd contracts/packages/launchpad\n" +
       "       forge build\n" +
       "\n" +

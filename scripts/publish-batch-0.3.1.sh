@@ -8,7 +8,7 @@
 #     cd /c/Users/Admin/Desktop/PROJECTS/gully-core-sdk && bash scripts/publish-batch-0.3.1.sh --skip-core
 #
 # What it publishes, in order (a version already on npm is skipped, so a re-run after a 2FA timeout is safe):
-#   1. gully-labs/gully-core-sdk  (this repo, scripts/publish.sh: build, tests, sync check, tarball smoke incl. a
+#   1. gully-core/gully-core-sdk  (this repo, scripts/publish.sh: build, tests, sync check, tarball smoke incl. a
 #      scaffolded app that installs and builds, then one npm publish per package)
 #        @gullylabs/core-sdk         0.3.1   metadata fix (no write-cjs-marker.mjs in the scripts)
 #        @gullylabs/core-connect     0.2.0   first publish (the app template depends on it)

@@ -3,7 +3,7 @@
  * has no Gully Core checkout on disk.
  *
  * WHAT IS FETCHED. The public contracts repository
- * (`github.com/gully-labs/gully-core`): the settlement layer
+ * (`github.com/gully-core/gully-core`): the settlement layer
  * (`packages/core`), the base contracts a Gully Core extends (`packages/hooks`),
  * the rest of Gully Core's contract packages, and their dependencies as git
  * submodules. It keeps the source repository's own layout, so every path the
@@ -39,7 +39,7 @@ import { UserError } from "./log.js";
 import { looksLikeCore, type GullyCoreWorkspace } from "./workspace.js";
 
 /** The public repository the scaffolder fetches. `null` would mean "no publication". */
-export const CONTRACTS_REPO: string | null = "https://github.com/gully-labs/gully-core";
+export const CONTRACTS_REPO: string | null = "https://github.com/gully-core/gully-core";
 
 /**
  * The commit of {@link CONTRACTS_REPO} this release of the CLI was built and

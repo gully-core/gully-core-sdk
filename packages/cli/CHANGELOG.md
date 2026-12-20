@@ -1,6 +1,16 @@
 # Changelog — `@gullycore/cli` (was `@gullylabs/core-cli`)
 
-## Unreleased
+## 0.8.1 (2026-12-20)
+
+- **Gully Core's own mark and colours in the terminal.** The help screen and `--version` open with the orange kit's
+  hex-C icon as six lines of ASCII, with the name and the site and docs links beside it. It replaces the retired
+  Gully Chain kit v4 icon and its emerald palette. The mark is off when `NO_COLOR` is set, when the output is not a
+  terminal, under CI and with `--json`. `GULLYCORE_LOGO=off|on` overrides this.
+- `--version` prints `gullycore <version> · https://docs.gullycore.xyz`. With `--json` the result is `{ version, docs }`.
+- `--help` ends with LINKS: site, docs, status, support, and the update command `npm install -g @gullycore/cli@latest`.
+- The brand line reads "Gully Core by Gully Labs · a fork of PancakeSwap Infinity". It makes no claim about an audit.
+
+## Unreleased (shipped in 0.8.0)
 
 - **Renamed:** the package is now `@gullycore/cli` (was `@gullylabs/core-cli`), same version line; earlier versions stay on npm under the old name. The bins are `gullycore`, `cli` (so `npx @gullycore/cli` runs) and the older `core-cli`; the hosted pad link is `https://app.gullycore.xyz/p/<pad>` (was the retired gullychain.xyz/core).
 - **Breaking:** Gully Chain Testnet (485590, `gully-testnet` / `testnet` / `gully`) is retired: no longer a chain target or alias. `STOCK_TRADE_CHAIN` becomes `STOCK_TRADE_CHAINS` (empty: no network takes stock swaps until the next testnet); examples use `--chain base`. `smoke:testnet` removed.
@@ -101,7 +111,7 @@
   token there.
 - `launch` follows launch kit release 2: the fixed 1,000,000,000 supply, the fixed 50% protocol share, and a
   tax that may last forever (`--tax-days forever`). Any tax used to be refused on such a kit.
-- `gullycore new` and `devnet` fetch the public contracts, https://github.com/gully-labs/gully-core at
+- `gullycore new` and `devnet` fetch the public contracts, https://github.com/gully-core/gully-core at
   e98ab87, with their submodules. `devnet` deploys plainly: the public contracts carry no CREATE3 factory,
   so its deployment JSON has no `create3Factory` field any more.
 - The bundled terminal logo was another project's. It now comes from Gully Chain kit v4's gc-icon.svg, carried
@@ -123,7 +133,7 @@
 Ported version; never published to npm by Gully Labs.
 
 - With no Gully Core checkout on disk, `create-gully-core-hook` / `gullycore new` fetches the public
-  contracts repository (<https://github.com/gully-labs/gully-core>) into the project as the
+  contracts repository (<https://github.com/gully-core/gully-core>) into the project as the
   submodule `lib/gullycore-contracts`, at one pinned commit, and checks the commit after the fetch.
 - Generated hooks, tests and deploy scripts carry GPL-2.0-or-later.
 - Generated app projects depend on `@gullylabs/core-sdk` ^0.2.0 from npm.

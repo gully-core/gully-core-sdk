@@ -1,6 +1,6 @@
 # Changelog — `@gullycore/sdk` (was `@gullylabs/core-sdk`)
 
-MIT. Source: <https://github.com/gully-labs/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
+MIT. Source: <https://github.com/gully-core/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
 ## Unreleased
@@ -93,7 +93,7 @@ A minor release: a new subpath and new helpers, nothing removed or renamed.
 
 - **Every live Gully Core chain in the address book:** Anubis (6714), Robinhood Chain (4663), Base (8453),
   BNB Chain (56), Kinetiq Elysium (99901) and Gully Chain Testnet (485590), generated from the public
-  deployment records of gully-labs/gully-core (`records/gully-core-<id>.json` are byte copies of its
+  deployment records of gully-core/gully-core (`records/gully-core-<id>.json` are byte copies of its
   `deployments/<id>.json`).
 - **CommonJS build** beside the ESM build (`require("@gullylabs/core-sdk")`), each with its own types.
 - **`scripts/sync-check.mjs`** (`npm run sync-check`): fails when the records, gully-core's deployments and

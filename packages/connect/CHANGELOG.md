@@ -13,7 +13,7 @@
 ## 0.2.0 on npm (2026-11, with core-sdk 0.3.1)
 
 The 0.2.0 entry below was prepared but never published; it first goes to npm in the 0.3.1 batch, from the public
-repo gully-labs/gully-core-sdk, because `@gullylabs/create-core-app`'s template depends on it.
+repo gully-core/gully-core-sdk, because `@gullylabs/create-core-app`'s template depends on it.
 
 ## 0.2.0 — 2026-10-14
 

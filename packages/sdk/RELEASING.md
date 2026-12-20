@@ -1,10 +1,10 @@
 # Releasing `@gullycore/sdk`, `@gullycore/cli` and `@gullycore/create-app`
 
 The three packages are released together from the public repository
-<https://github.com/gully-labs/gully-core-sdk>, never from a working tree with local changes.
+<https://github.com/gully-core/gully-core-sdk>, never from a working tree with local changes.
 
 1. **Addresses first.** When a chain or contract changes, copy the new `deployments/<id>.json` from
-   <https://github.com/gully-labs/gully-core> to `records/gully-core-<id>.json`, run
+   <https://github.com/gully-core/gully-core> to `records/gully-core-<id>.json`, run
    `npm run generate:deployments`, and check `npm run sync-check` is green (it also compares
    <https://gullycore.xyz/manifest.json>).
 2. **Version.** Bump the three `package.json` versions (and `src/version.ts` in create-core-app, the
