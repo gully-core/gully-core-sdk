@@ -251,7 +251,7 @@ defines Gully Core's CSS tokens restyles the controls for free, and one that doe
 not still gets the brand.
 
 - `--gullycore-connect-logo`: image shown before the connect-modal title. Defaults
-  to the `gc-icon.svg` mark carried over from the retired Gully Chain kit v4 (byte-identical), inlined as a data URI (no file to host); set to `none` to disable, or
+  to the `gc-icon.svg` mark carried over from the retired kit v4 (byte-identical), inlined as a data URI (no file to host); set to `none` to disable, or
   point it at your own asset.
 - `--gullycore-connect-plug-mask`: optional mask image for the plug glyph on the
   disconnected button.

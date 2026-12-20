@@ -1,5 +1,9 @@
 # Changelog — `@gullycore/connect` (was `@gullylabs/core-connect`)
 
+## 0.2.2 (2026-12-20)
+
+- Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
+
 ## Unreleased
 
 - **Renamed:** the package is now `@gullycore/connect` (was `@gullylabs/core-connect`), same version line; earlier versions stay on npm under the old name.

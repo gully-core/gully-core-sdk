@@ -2,9 +2,10 @@
 
 ## 0.8.1 (2026-12-20)
 
+- Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
 - **Gully Core's own mark and colours in the terminal.** The help screen and `--version` open with the orange kit's
   hex-C icon as six lines of ASCII, with the name and the site and docs links beside it. It replaces the retired
-  Gully Chain kit v4 icon and its emerald palette. The mark is off when `NO_COLOR` is set, when the output is not a
+  kit v4 icon and its emerald palette. The mark is off when `NO_COLOR` is set, when the output is not a
   terminal, under CI and with `--json`. `GULLYCORE_LOGO=off|on` overrides this.
 - `--version` prints `gullycore <version> · https://docs.gullycore.xyz`. With `--json` the result is `{ version, docs }`.
 - `--help` ends with LINKS: site, docs, status, support, and the update command `npm install -g @gullycore/cli@latest`.
@@ -12,8 +13,8 @@
 
 ## Unreleased (shipped in 0.8.0)
 
-- **Renamed:** the package is now `@gullycore/cli` (was `@gullylabs/core-cli`), same version line; earlier versions stay on npm under the old name. The bins are `gullycore`, `cli` (so `npx @gullycore/cli` runs) and the older `core-cli`; the hosted pad link is `https://app.gullycore.xyz/p/<pad>` (was the retired gullychain.xyz/core).
-- **Breaking:** Gully Chain Testnet (485590, `gully-testnet` / `testnet` / `gully`) is retired: no longer a chain target or alias. `STOCK_TRADE_CHAIN` becomes `STOCK_TRADE_CHAINS` (empty: no network takes stock swaps until the next testnet); examples use `--chain base`. `smoke:testnet` removed.
+- **Renamed:** the package is now `@gullycore/cli` (was `@gullylabs/core-cli`), same version line; earlier versions stay on npm under the old name. The bins are `gullycore`, `cli` (so `npx @gullycore/cli` runs) and the older `core-cli`; the hosted pad link is `https://app.gullycore.xyz/p/<pad>` (was a retired host).
+- **Breaking:** Testnet 485590 (`gully-testnet` / `testnet` / `gully`) is retired: no longer a chain target or alias. `STOCK_TRADE_CHAIN` becomes `STOCK_TRADE_CHAINS` (empty: no network takes stock swaps until the next testnet); examples use `--chain base`. `smoke:testnet` removed.
 
 ## 0.8.0 (2026-12-14)
 
@@ -35,7 +36,7 @@
 - **`gullycore router venues | quote | swap`**: the Router API's venues and the fee on each (0% on Gully Core
   pools, 0.15% at any other venue); `quote` and `swap` are `swap quote` / `swap exec` on the routed path.
 - **`gullycore stocks list | quote | venues | swap`**: tokenised stocks priced against a fair price. Quote only on
-  every mainnet; `swap` is refused anywhere but Gully Chain Testnet.
+  every mainnet; `swap` is refused anywhere but the retired testnet (485590).
 - **`gullycore oracle feeds | read | pool`**: Cairn feeds on Kinetiq Elysium (beta, signers run by Gully Labs) and a pool's
   average price from its oracle hook. A stale, paused or empty feed exits 1 and is never shown as a price.
 - **`gullycore orders place | list | cancel | withdraw`** and **`gullycore dca create | list | cancel`**: limit
@@ -106,7 +107,7 @@
   refused.
 - Exit codes are now a stated interface (see the README), and `--json` covers `new`, `init` and `bitmap`.
   A `--json` failure's hint no longer lands on stdout.
-- Chains: examples and messages follow the address book, which holds Gully Chain Testnet and Anubis. A chain
+- Chains: examples and messages follow the address book, which holds the retired testnet (485590) and Anubis. A chain
   with no deployment says so. Native value is refused on a gas-only chain, and `launch` defaults to its quote
   token there.
 - `launch` follows launch kit release 2: the fixed 1,000,000,000 supply, the fixed 50% protocol share, and a
@@ -114,7 +115,7 @@
 - `gullycore new` and `devnet` fetch the public contracts, https://github.com/gully-core/gully-core at
   e98ab87, with their submodules. `devnet` deploys plainly: the public contracts carry no CREATE3 factory,
   so its deployment JSON has no `create3Factory` field any more.
-- The bundled terminal logo was another project's. It now comes from Gully Chain kit v4's gc-icon.svg, carried
+- The bundled terminal logo was another project's. It now comes from the retired kit v4's gc-icon.svg, carried
   byte-identical and rendered for the terminal, and the colours are the kit's table.
 - A user's RPC URL is no longer printed in a `cast send` line.
 
