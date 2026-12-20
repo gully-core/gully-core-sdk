@@ -8,7 +8,7 @@
 
 Renamed from `@gullylabs/core-cli`; earlier versions stay on npm under that name.
 
-Gully Core by Gully Labs, built on PancakeSwap Infinity's audited core.
+Gully Core by Gully Labs, a fork of PancakeSwap Infinity.
 
 Do everything on [Gully Core](https://gullycore.xyz) from a terminal: swap, open and read pools, add and
 remove liquidity, launch a token on a locked pool, lock tokens and positions, read what the chain charges, open
