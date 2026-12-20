@@ -1,5 +1,9 @@
 # Changelog — `@gullycore/cli` (was `@gullylabs/core-cli`)
 
+## 0.8.2 (2026-12-20)
+
+- Default mark is the Gully Core kit icon (the terminal mark is the kit's hex-C icon, gully-core-icon-transparent-dark.svg sha256 c663baae…, rendered to ASCII); the retired kit v4 icon is gone, also from the changelog text.
+
 ## 0.8.1 (2026-12-20)
 
 - Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
@@ -115,8 +119,8 @@
 - `gullycore new` and `devnet` fetch the public contracts, https://github.com/gully-core/gully-core at
   e98ab87, with their submodules. `devnet` deploys plainly: the public contracts carry no CREATE3 factory,
   so its deployment JSON has no `create3Factory` field any more.
-- The bundled terminal logo was another project's. It now comes from the retired kit v4's gc-icon.svg, carried
-  byte-identical and rendered for the terminal, and the colours are the kit's table.
+- The bundled terminal logo was another project's. It now comes from a mark carried byte-identical and rendered
+  for the terminal (since 0.8.1 the Gully Core kit's hex-C icon), and the colours are the kit's table.
 - A user's RPC URL is no longer printed in a `cast send` line.
 
 - `gullycore devnet` runs without a Gully Core checkout: inside a generated project it uses the

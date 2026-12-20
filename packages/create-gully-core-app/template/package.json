@@ -15,9 +15,9 @@
     "gullycore:tenant": "node scripts/gullycore-tenant.mjs"
   },
   "dependencies": {
-    "@gullycore/connect": "^0.2.1",
+    "@gullycore/connect": "^0.2.3",
     "@gullycore/sdk": "^0.6.0",
-    "@gullycore/widgets": "^0.4.0",
+    "@gullycore/widgets": "^0.4.2",
     "@rainbow-me/rainbowkit": "^2.2.11",
     "@tanstack/react-query": "^5.102.8",
     "d3-scale": "^4.0.2",

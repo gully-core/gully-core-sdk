@@ -449,5 +449,1299 @@
    ],
    "npmPackages": []
   }
- ]
+ ],
+ "retiredMarks": {
+  "marks": [
+   {
+    "sha256": "72e70e288cd90203d7953882a84cc57891dee5f886c378ae0cb9989d9afa0294",
+    "name": "png/app/android/mipmap-hdpi-72.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "266d86c6e709f41b79796dc765552c13cc8fbd7ebdd9babbe3e002c0c6b2c2b2",
+    "name": "png/app/android/mipmap-mdpi-48.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "b6e381ccc37845c6f12ea69acfa46a8ab12f079badf26a951512039df0d9b7c9",
+    "name": "png/app/android/mipmap-xhdpi-96.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "fe1a83009de2a3685473f0ba645638088449f7a009013ac8fb2e09542464ce61",
+    "name": "png/app/android/mipmap-xxhdpi-144.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "86fa173e598836732bddb81e0931ccbf73aa216fff7e49b5d1ad75ca25d3e254",
+    "name": "png/app/android/mipmap-xxxhdpi-192.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "37fd74c875d59fb76c96c96df8eab1404338b2b4f308cdc5c715f62be58f9345",
+    "name": "png/app/app-icon-android-512.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "6129777a21072ee7e905007008d73ce5de679b70639be09efb3399143e02a2a8",
+    "name": "png/app/app-icon-android-adaptive-background-432.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "c904582687b7ebfd0af5e9ca91cafa446467bb270392c7b16e7197aa7e20efda",
+    "name": "png/app/app-icon-android-adaptive-foreground-432.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "8bf6f6c338430ddcaba66bb6fe85754b93917136b1b5dc083fe674a7f19c2c23",
+    "name": "png/app/app-icon-ios-1024.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "1c381ae572b2dba20c62526d011d9aab590a438be02659eab004df3a698e7159",
+    "name": "png/app/ios/app-icon-ios-120.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "0e2c4b7d652125ba36eaed5fda22615296e3cd27ecef847c5b2de8d7d3717366",
+    "name": "png/app/ios/app-icon-ios-152.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "58709933f47f83731edc6c0f08b7901475fdedafb14d7c5b212d33d947f6ad4e",
+    "name": "png/app/ios/app-icon-ios-167.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "6eec125d14a46f5e16ca799ecca0d1ce452cde5fc2bf4eff2cceff751e7daba2",
+    "name": "png/app/ios/app-icon-ios-180.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "91573ad4ef23ae1e0c6fa44e746b1edc8d0ac6ed7e8a1e2dc9fb18a9c109693b",
+    "name": "png/app/ios/app-icon-ios-40.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "c2ea7844ec8b14484ae267910ec302fcc7c596e477b2c135ccf5960ec19535d3",
+    "name": "png/app/ios/app-icon-ios-58.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "c2d86bdc44654c33a0318089691cdc3083fcc4a40f1c86def368a83b68a6ba29",
+    "name": "png/app/ios/app-icon-ios-60.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "8e86f2c78435218d06fa4e5b5e3fc1aa9d8ee7b5c85102f57cfc65f6119a6c27",
+    "name": "png/app/ios/app-icon-ios-80.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "3e3568fd2e046d41dd1e0b4a101a8c7ced774fb43ad54dc145fa3cea6ad6a5b3",
+    "name": "png/app/ios/app-icon-ios-87.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "99bbc0370d94874ff044b4f9079f24eca5c95f8072c8f4cd03c825e39e45f01d",
+    "name": "png/app/splash-android-1080x2400.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "c89f2019af43d61ce1d61719da6a8d8c8dc8b29b0e2e92de5cc482132b812730",
+    "name": "png/app/splash-ios-1290x2796.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "34b86454dd1213fa527290e62639ba00503ad64722496b4556d83dc7db7e77a1",
+    "name": "png/brand/kre8-icon-dark-1024.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "88daa191b5cf3e58796e4265ea31d26401d1fcba3758019c5f9d2c740c384d2b",
+    "name": "png/brand/kre8-lockup-dark-2400x1024.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "2072d66a2706229888d22c763527fa6dba7ac35ff8f6815cc6c3aab0dedb3830",
+    "name": "png/og/og-coin-template-1200x630.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "f14a9b243f3909757318a34113bb060a30750e2404361dfd0bf8d137bb3af400",
+    "name": "png/og/og-default-1200x630.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "dcb51da60eacc99fb16914c8ef6ab16d05d9df030162fca54ca9f0ccef947529",
+    "name": "png/og/og-launch-announce-1200x630.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "5a7690d87f6bb0702b913420c88fe2740bca8d122bf72fe00498a6737c68fa63",
+    "name": "png/og/og-track-template-1200x630.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "cdbb0784e66c1adc6e3ecbceee99a5cb1cf863ea3b16d52dda8945462e32e059",
+    "name": "png/og/og-x-twitter-1200x628.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "dd569b69f8152d3f7bc738a56bdb957a87b060bf048498865ad67f04d24b169d",
+    "name": "png/social/discord/discord-banner-960x540.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "cd249fe3db9d6fb694764c8d5be731829679d803914cd4c5600fc996a9d02cae",
+    "name": "png/social/discord/discord-server-icon-512.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "2f4ea4fb70863f543497a7f7bf9275a616c695924bd39147eb060064555ea4af",
+    "name": "png/social/facebook/facebook-cover-1640x624.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "aa1ef74063d3c10c4bb9aa97420be81fbca0269e17bcd42a025edc5533030a7a",
+    "name": "png/social/facebook/facebook-profile-720.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "25e45edec2e30ac0245a314c0475a320e2226a8cc50e07289aa099618a971b49",
+    "name": "png/social/facebook/facebook-share-1200x630.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "2e86c915014413e6e1ea3adb4df9f8c8742405615d6a3abb4b53caea98333b5f",
+    "name": "png/social/instagram/instagram-post-1080x1350.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "c1a53e8884dbf4984e69e29c13d422029d90fd9091572127ed6dd50181d3958b",
+    "name": "png/social/instagram/instagram-profile-320.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "e906221ab303052baf7dad3799d4bdccdccdd11643b411869148895e4ad0f2a8",
+    "name": "png/social/instagram/instagram-story-1080x1920.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "2b2de4fa2d14da409aec443e4f11cb4146d265c16be65361765466b59ee605eb",
+    "name": "png/social/telegram/telegram-bot-avatar-640.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "b8cad0e1531ce1f30a217a55fe08c688775fdb187f7c3230dccd92ab63ba93f8",
+    "name": "png/social/telegram/telegram-bot-description-640x360.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "88d17f8e442f030dadb05f5b5ffeba260185398dc967126d53aaefd20c639445",
+    "name": "png/social/telegram/telegram-icon-news-512.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "dc8f621226f932658868bfe5af56284ec6a9f3d9a58c5d58dd319aaa1d379cdd",
+    "name": "png/social/telegram/telegram-icon-trending-512.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "64b2c3a65f6978db2fe9e97c1a48f25ebb1edf50a006f962c581c96020ca2a63",
+    "name": "png/social/telegram/telegram-news-1280x720.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "f4d1d270284b97e15a11db7c1a9b5b4b00bae837a475ab33385d24ba24d60028",
+    "name": "png/social/telegram/telegram-trending-1280x720.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "11d5784ad8129ba0b8dddf3bac4fee58840ddeb0a2d74d421dbcf691dbf9aa08",
+    "name": "png/social/tiktok/tiktok-cover-1080x1920.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "d6c1c4ee650bdb288b136502774d8023c65e1beadb8b95bece97e1875688fe51",
+    "name": "png/social/tiktok/tiktok-profile-720.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "294f13af3e6eda93bef10714d8b6f5b28c051a0543206fe626abefa171afc753",
+    "name": "png/social/x/x-header-1500x500.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "b331816c0bd718d69a50291bc2a3148238f5366a5886fbd981bd8433f75ef3d2",
+    "name": "png/social/x/x-profile-400.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "0d10dfcfcaa3663b5c54d53d225b4e23e728def1d0b4ce3c3d565dbdfc803cba",
+    "name": "png/social/youtube/youtube-banner-2560x1440.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "29e10071e4fe3af9177922cdd705a6eb3c718a572a912d18bf4bf10eec79386b",
+    "name": "png/social/youtube/youtube-profile-800.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "b9777eb231f66ac9b0cbbbf11dddfab0743a532e8ea6546daa503bfb18e0e147",
+    "name": "png/social/youtube/youtube-thumbnail-1280x720.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "24183d9332e8c9bd61679d8611713a0a96b067a41df7dbcd74ec649073fd9eb4",
+    "name": "png/transparent/kre8-icon-1024.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "26f2b7ba93b0681ebfde3e8726c025ae34b6f72f1d44e02ad9c479c34b19185c",
+    "name": "png/transparent/kre8-icon-128.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "8fe535acb45aa32e9e4fc7800ba0211bfffc90810c20235e4b217362b390c23b",
+    "name": "png/transparent/kre8-icon-16.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "4ed3109e87c3cb1ef1d371a74bfe99cfac71b2f2a8f5999742f60ae4b5138598",
+    "name": "png/transparent/kre8-icon-180.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "ea19d53a81352ff4853bf741671918c3cc73e929e7b256f1ea3ef5536a383c24",
+    "name": "png/transparent/kre8-icon-192.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "14cd160ad6d1485e5918be8cf03922365550d7b474e629ced7f173e52c3e5c3d",
+    "name": "png/transparent/kre8-icon-256.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "987885fb4af049da4315e2c7ab452dc00f27cd9d7dd89caffa3e760592cfb07f",
+    "name": "png/transparent/kre8-icon-32.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "b323912961bf4d4f06c14ac313bb9231943225dd64468e0acfb79f26c459482f",
+    "name": "png/transparent/kre8-icon-48.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "3a76d4d7b1eb7d1055711cd2bdfab1773a5c682d727214b1126147507c5bba76",
+    "name": "png/transparent/kre8-icon-512.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "8ba97c9d13a29ccf475c7818860af86af741306dfac0046e30ee41dc9afbdc47",
+    "name": "png/transparent/kre8-icon-64.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "d6ac79539b3ba0347cdb4f9e202ec14b8952d20bd4ef2af479d2ca5eddf34f5a",
+    "name": "png/transparent/kre8-wordmark-128h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "e607c58709f006a833e97b9a53acb80ec8bda0b0b48dc413eee1652ff9ce4577",
+    "name": "png/transparent/kre8-wordmark-256h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "67c354474959c0deb23b4a3236847b4eb1de7d423a1898885640d7265e809f65",
+    "name": "png/transparent/kre8-wordmark-512h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "a666f6e63b77ab7c01637bf2dd7e11b3eca89279e0d34ea8c0cd382c128f1943",
+    "name": "png/transparent/kre8-wordmark-64h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "6b00d09d320fdb1925ccd6aa6ed16702b3fa69b2682140178a3cd274105a0078",
+    "name": "png/transparent/mascot-dj-1024h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "74e9f7fb66dfb1f83e29ffb71cec736687c05759c527d2e4237be7181f4f16fa",
+    "name": "png/transparent/mascot-dj-1400h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "0160df51f06c51248f9755db74c01ee1011b5736a395ef589e7f2fe4f32d525e",
+    "name": "png/transparent/mascot-dj-512h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "195a90cab01809ee99c4f2739633da231dca08392b7fe146a614adc08a953a28",
+    "name": "png/transparent/mascot-fist-1024h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "f384e1c439f625fc8d6ac960efa96cd8a0b17c81767ba49509f150b1dfe84f78",
+    "name": "png/transparent/mascot-fist-1400h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "a3f9ba1c6a211482da4dd62007f93218dabf3672c8f26fdd9138b0ce97de78d4",
+    "name": "png/transparent/mascot-fist-512h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "4a56bc26601bbd1af240c903919551ba3b5b9029c0372a7975f65baee84ad7bd",
+    "name": "png/transparent/mascot-gem-1024h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "c6f644380c02b95d8c545be64c6a814700b46e78064ecabeb7724deb329e94ad",
+    "name": "png/transparent/mascot-gem-1400h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "6d2e3d0483ab3f677ed4da6fb8031911acdb64b71c80f10df1def4a2fabd2c29",
+    "name": "png/transparent/mascot-gem-512h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "d139d26dbbc7a3cb008642518ae016f790f076edfaa472b8214014c4e2f83336",
+    "name": "png/transparent/mascot-mic-1024h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "58a763145ef630b4b0cd3653f0eb866ea7aef3d9607ac729858f88b6c36d8b7c",
+    "name": "png/transparent/mascot-mic-1400h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "c5bd82ca0d38c3bcf4adca9c2d6d108e1438c2dab27ea0038691124de8bfecf6",
+    "name": "png/transparent/mascot-mic-512h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "2cdee0b82128ba3454b844faabe82b16a5c402b02306e71ff3b348be094dd555",
+    "name": "png/transparent/mascot-wave-1024h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "4a4ea84a4fda21f1f52c056fda9c3ed47b5a3f73c9ccea22bc8afc71faab62a7",
+    "name": "png/transparent/mascot-wave-1400h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "2b8e5e1990ceab1470a91fc1c41815bf79a6d3a83d7914762a39af64ba1ba9f7",
+    "name": "png/transparent/mascot-wave-512h.png",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "b1e748c9226feaac61f50ee9718f5176d621bdf453d56a23ca227f48fc627845",
+    "name": "svg/app-icon-android-512.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "1049f34ea179aff1ad7e46e3afff9cb2960bf363501b57de3857aa3b8d9dc1f9",
+    "name": "svg/app-icon-android-adaptive-foreground-432.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "a102676190706c807aad46d2702828465e9a0cc497c26c623409a444e6642a45",
+    "name": "svg/app-icon-ios-1024.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "86e493fcf99529709f49ec4cff80721b0eeaab5b867ab47f1e327e52db816ef9",
+    "name": "svg/kre8-icon-dark-1024.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "d075bbfb21d43cd87d3e94ff3c125be508956c2b8bf8591c8eefb2c307d95b30",
+    "name": "svg/kre8-icon.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "44255c2121d6167f5395149b429b375bedebad32d93a57ea04aad523a357c3ef",
+    "name": "svg/kre8-lockup-dark-2400x1024.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "dbe9b0d1195ff7cebc393d4c786bb9aac715e13018c4e3928384b4c222c11ab9",
+    "name": "svg/kre8-wordmark.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "69f6f5909ffed33c13a1ad9bff5c6fc9e82b6ea9a0e47a866ec6a2b697f8156e",
+    "name": "svg/mascot-dj.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "1f9dd67b1cbe29dbd26eca984cd8a23c615fe964ff3235615d26b4bb880f0c2a",
+    "name": "svg/mascot-fist.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "f2772093a3f5587778859b37b0676737a423331b52e874f97296cbd0a063988c",
+    "name": "svg/mascot-gem.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "5c64dc7fe98df7e8ba7548537a1c0a8a7c80c85808fe1bfda95a55bb25b43aa3",
+    "name": "svg/mascot-mic.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "38ef1c862e1a4ce781f851983e03830d4e0cde756e84ae3703e1203418081ad3",
+    "name": "svg/mascot-wave.svg",
+    "group": "kre8-yellow-kit"
+   },
+   {
+    "sha256": "a62b6fd2e165903971b3a0c6b7a63e0f54cef81c0ce4d7af970709523b8f5e0c",
+    "name": "badges/gullyai-powered-by-dark-2x.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "7da7024637ad72a4d917683062f9de6ae554cd03bb09e277541671f5967dce31",
+    "name": "badges/gullyai-powered-by-dark-4x.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "bbdf29422a70bce25d620917ed66dc8b76ddcb468b39ccb846173a3c11ae01e2",
+    "name": "badges/gullyai-powered-by-dark.svg",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "d21c4c662ee595e470b013ff87ba89791e78834f7d1cf1b787fb410db3d9993e",
+    "name": "badges/gullyai-powered-by-light-2x.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "51def44daf3285d7a767af56599a951946118cf80d08cfb49b464262905a6469",
+    "name": "badges/gullyai-powered-by-light-4x.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "53d104cb2bf0d602f5062a55e8fa7da195ec3c59da7fa1e976edff2578d25da1",
+    "name": "badges/gullyai-powered-by-light.svg",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "4e413c5a29898f34398f28802090bee329463397064f3a5a8aad87e33a2bf200",
+    "name": "badges/gullyai-secured-by-dark-2x.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "947af2dde581f8afb1bb174b779c3caba4c34786d31fbccdfadcb40e9452b416",
+    "name": "badges/gullyai-secured-by-dark-4x.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "bcd7e90b2b7806cb56c2a9cc9c4f903dfee4868bd11844c33c758a6ea4af9b3e",
+    "name": "badges/gullyai-secured-by-dark.svg",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "d1b310c972c2dda2183195a454bd098d06cd8f53ae7621fd34de138e4e498ccb",
+    "name": "badges/gullyai-secured-by-light-2x.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "280bf05f833028c49c5d4a577b9dfe5597352ff6838fcdd9220d6f5d64680b40",
+    "name": "badges/gullyai-secured-by-light-4x.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "2b0c7769ff4988d01fb686fb1a99cb80cc0153c66505c22af8a5cc7067f13b30",
+    "name": "badges/gullyai-secured-by-light.svg",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "f0fa62d127b3a6aa245c73537aaedcb8b9f45af8391301d54360c6c052c1dbd0",
+    "name": "favicon/android-chrome-192.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "ab489cae8ea410da3e963f78f3d034f89ff9f1f8f2495fda1c328a0f0c63d7ae",
+    "name": "favicon/app-icon-512.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "517176900a9180f62828e75cd589e8c9a48aff8cda2d2d523df5d77c9aacf98c",
+    "name": "favicon/apple-touch-icon-180.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "7a752a135c8ed139458cba2227d3f410b6fa8d4ed6630043d0589c44df999ab7",
+    "name": "favicon/favicon-16.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "6dc05d76900b23f9c598c69ba34737adf038bdb9dc13f016203d3739ac40c356",
+    "name": "favicon/favicon-32.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "edf4443b61eaaa90b2123d7804fd6b03dba51c182f8c71a4add866f6afa65b89",
+    "name": "favicon/favicon-48.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "757bfac22c20ae84e11567863cf818be73eb4c73766a04be4a0911755715cd66",
+    "name": "logo/gullyai-icon-transparent-1024.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "ecb0ebe431c523647b57c855edf0491223751eec60a82375efee0526f8ab00a3",
+    "name": "logo/gullyai-icon-transparent-512.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "5ceb4a7b0adf31d87eb9435734cf809c4f29f13f18bd84af834e94b974d12cc8",
+    "name": "logo/gullyai-logo-on-dark-2172x724.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "a4dda267f8b98e744f5b395abe3666af4180675167ec9bb7726823895b066be2",
+    "name": "logo/gullyai-logo-transparent.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "4524d77a2a5fc7968e33301fc0485cde491ad0ceaeb48a35d7496942ae4187ab",
+    "name": "logo/gullyai-mark-1024.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "8597e5f1c6984bdda6e32039bc865448fe26ab04e45cfbc9acf998d00160c2e6",
+    "name": "logo/gullyai-mark-512.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "19f5b07b83c89852242450f75c24d8867ed6368005d737516da0ec9127814293",
+    "name": "logo/gullyai-mark-on-light-1024.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "f3f73d8176a713e42fdeb00b2f82d7f6c0f26e3b329f9930a033ca7638f1fdf9",
+    "name": "logo/gullyai-mark-on-light-512.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "5253ddd06e0f30d9add2eff144d1cbc04588367779cf59e482cbb83ffb84ced2",
+    "name": "logo/gullyai-mark-on-light.svg",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "1788aa0998aa9d2ff976878c0e950bb6e96ec19602a1e24adf14e85fb5e19f00",
+    "name": "logo/gullyai-mark.svg",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "47bd7976dfe99b91e695a1815ba40ecbb433403cb48e49faf14afb5ae4fd26c6",
+    "name": "social/og-image-1200x630.png",
+    "group": "gully-ai-mark"
+   },
+   {
+    "sha256": "be8f049e9e4bbeb0ce7b63612671c447e9c2df84fc7e8d1a3d63c5779ffdef68",
+    "name": "design/terminal/brand/logos/gullystudio-logo.svg",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "1612654edeec1482e33bd5458d352dd078ca17d486009438d9e1c5c0f46d9476",
+    "name": "gully/gullystudio-admin/public/brand/badges/powered-by-gullystudio-dark.svg",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "c5434f27b1819585c153e9dc72e7c5bf57d66df4031813bbf6587284b343056d",
+    "name": "gully/gullystudio-admin/public/brand/icon/android-chrome-192.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "f79b2b6a0a725508cc99464f826a8b56723655ae6a333b7f43a903ceb41d3062",
+    "name": "gully/gullystudio-admin/public/brand/icon/android-chrome-512.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "9b1bb69b1561aec637fd9f31f3a49a3a30d08ed1b924878c7ac993d4cefe62e8",
+    "name": "gully/gullystudio-admin/public/brand/icon/apple-touch-icon-180.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "cd769effce8cacbc3514ffb4ed356c25b1d01abd7d3ecf3ef9ca48e863ed2202",
+    "name": "gully/gullystudio-admin/public/brand/icon/favicon-16.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "a3602c1b36b4a83488d8bc23f965a09bc945e36b569e4340300f0a7c461115b9",
+    "name": "gully/gullystudio-admin/public/brand/icon/favicon-32.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "5b1861333fcfb44b2fdb239a6ee72b49c8edeaf72c99f57161f7cedf75e8ffaf",
+    "name": "gully/gullystudio-admin/public/brand/icon/favicon-48.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "99b76311fec96cd73102a9758eb59ec05ade20b33ee1bca1148d44e89d007db2",
+    "name": "gully/gullystudio-admin/public/brand/icon/gullystudio-icon-128.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "d0038651eb9590a26289ef38b0fd4fe0e5333d4ff2501a02db145bf1a1f84b2e",
+    "name": "gully/gullystudio-admin/public/brand/icon/gullystudio-icon-512.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "c7b120a74b4027463e95148c37aeca9a0ac7cb3bb17d1cccf4abdeb8e23f33f5",
+    "name": "gully/gullystudio-admin/public/brand/icon/gullystudio-icon-64.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "9ce0e64869cb4f7294917a7ca56a585329b2e1b51e671e0fba1d0d2fe5c0141a",
+    "name": "gully/gullystudio-admin/public/brand/logo/gullystudio-logo-transparent.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "426df75f384a9a7d7972f79a35645bd9f3f48c1334072c295b0ea7b2654e941b",
+    "name": "gully/gullystudio-admin/public/og-image.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "83467a3a26c2bc69a76d103c537da8cc6d8ab03ba0be3a5a6638707d7d167f85",
+    "name": "sites/_shared/studio-brand/badges/powered-by-gullystudio-dark-2x.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "0e0b9bdc52ad452f253353f4686ee383d585146bba1c8d66d6c148d9341ab2ce",
+    "name": "sites/_shared/studio-brand/badges/powered-by-gullystudio-dark-3x.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "38dabcb791043c6e754a522e2a5022ffd0342b7d0c8142fc271e0d724273d21b",
+    "name": "sites/_shared/studio-brand/badges/powered-by-gullystudio-dark.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "24450a0e0bece705d052587d29818d1dbc77d7a0ea572318fd73dedc51c8da22",
+    "name": "sites/_shared/studio-brand/badges/powered-by-gullystudio-light-2x.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "ff09329fc9ff3ac0d2cdcc68d94583d736e42d54a419d476640b8828d1ef4a53",
+    "name": "sites/_shared/studio-brand/badges/powered-by-gullystudio-light-3x.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "f099905567fd04d94bce1438dd9a52fca7ceefda54d4bffd4d9a1cf5baa7a6c3",
+    "name": "sites/_shared/studio-brand/badges/powered-by-gullystudio-light.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "429d812726fdf2bb2db6fb9ce0a3a4ed3aa1853e26d500c4941d99f89e5398cb",
+    "name": "sites/_shared/studio-brand/badges/powered-by-gullystudio-light.svg",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "d938b578b8786d48561983d263839235b12340cf55ced3d3a3c585065f0b45b4",
+    "name": "sites/_shared/studio-brand/badges/secured-by-gullystudio-dark-2x.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "91bbbc1539ce3eeb3ab0db0db6a81251af23ca78b7f8fc98a250364b81bc0d52",
+    "name": "sites/_shared/studio-brand/badges/secured-by-gullystudio-dark-3x.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "7a83d04dc62b3296742e40e3b17d6d8b514a5015774427c1fed321d62cb08434",
+    "name": "sites/_shared/studio-brand/badges/secured-by-gullystudio-dark.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "a9f31122a828c7e93aa4146065708252214b9e8bb2ae10dbbf5e2925df74fe4e",
+    "name": "sites/_shared/studio-brand/badges/secured-by-gullystudio-dark.svg",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "2d1aadb7bda2e42668c16fddf91f42e24ca267be5b137404f7d81dd99b844e2f",
+    "name": "sites/_shared/studio-brand/badges/secured-by-gullystudio-light-2x.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "19ca0cb608fe962c58bec987f26dd852c12356d93d397eb834992a3248b4f01e",
+    "name": "sites/_shared/studio-brand/badges/secured-by-gullystudio-light-3x.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "a45b8201ed2411e2b632145e2e38273e7c4f6a3503510c66f69b0b009cfd55df",
+    "name": "sites/_shared/studio-brand/badges/secured-by-gullystudio-light.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "f56ac56fe3225622f1d522b359217cec30b82303eaa144d6af9d809dfcdd636c",
+    "name": "sites/_shared/studio-brand/badges/secured-by-gullystudio-light.svg",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "1fb830de4f1ee94232ac5783872c981fd35bbbec8f1ad4ccb23f6f5905d5133c",
+    "name": "sites/_shared/studio-brand/icon/gullystudio-icon-256.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "2c68e06cc1d12a3b8abd7e4a685c62c16f8484ba81292f305ecaa0a8c0c16c17",
+    "name": "sites/_shared/studio-brand/icon/gullystudio-icon-transparent.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "d8e6f16c2093eb9ff35324d21a181a8aaeebc4a7d4c55e35ee454c1990bd7d0c",
+    "name": "sites/_shared/studio-brand/icon/gullystudio-icon.svg",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "fc1b00194b9bae9006cecbc90df514479647ac3c736ca18dd3893a502c381542",
+    "name": "sites/_shared/studio-brand/logo/gullystudio-logo-on-dark-2400x1000.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "1068f16e38b0c0062cd5a3d94999cbca57d80e2f151b1ea10a6b595ecd0e46b6",
+    "name": "sites/_shared/studio-brand/social/facebook-cover-1640x624.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "7e980f0751a16de6f653d85c67b6f6a7725d930f8bb840e7a8951996d531a95c",
+    "name": "sites/_shared/studio-brand/social/facebook-pfp-720x720.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "44e60af56727a92dea7cd4dfc4877e35e5551aaf3f384a814babd3b749c41eda",
+    "name": "sites/_shared/studio-brand/social/telegram-buybot-640x640.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "255a5276b177ba4d17ed08851a06fc44f2b9859882066684c4154b064268caf8",
+    "name": "sites/_shared/studio-brand/social/telegram-news-640x640.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "fbcc15642c89b25c126cbd2ec3d1fead980d470141debe9826f2be7abe9fdda9",
+    "name": "sites/_shared/studio-brand/social/x-banner-1500x500.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "26b79f474f704c9318f706968966acd13d2dd25af3293b4abadb546f7af15f92",
+    "name": "sites/_shared/studio-brand/social/x-pfp-400x400.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "9ff6b61b83c1203c5c6991a26ffe23c3e1500f4d584f8fc5564b659f50e9e0fe",
+    "name": "sites/_shared/studio-brand/social/youtube-banner-2560x1440.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "cc8b5d29668efbe6655d562929e8279685ff4f93829e6cd2714a486f7244361e",
+    "name": "sites/_shared/studio-brand/social/youtube-pfp-800x800.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "adc4cef91f154c143b3efccdfb329466148f18c2d8a117a226258bfb39e190a6",
+    "name": "sites/_studio/mascots/GullyStudio_Mascot_Builder.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "1166aafafef28a004b7bfe73b303ee32603cf916a267401dee32adc12dd724e7",
+    "name": "sites/_studio/mascots/GullyStudio_Mascot_Gamer.png",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "5f89d3cf062599d1d61abfd63a968c64673c6ec47ebbef2ce2eaa0bec2dfd540",
+    "name": "sites/_studio/og-1200x630.jpg",
+    "group": "gully-studio"
+   },
+   {
+    "sha256": "8ca009ecda8e77d99376532634d06e67815b971119edb3f4f97f4467aa7863e9",
+    "name": "sites/_shared/brand/kit-v4/badges/badge-dark.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "8d7e87ac7cdfc8f72273ddb5176601f02c8d935aeb826eb7cd56a75704d94c97",
+    "name": "sites/_shared/brand/kit-v4/badges/badge-emerald.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "c9f57420c2b516ca959d441b5fb8e9982dd6bdad0456eceb5d44b7073b5bf6e5",
+    "name": "sites/_shared/brand/kit-v4/badges/badge-light.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "368a4cf965ee7159804a43f830323fa7253dcf44727c83a535d7c6081ca48781",
+    "name": "sites/_shared/brand/kit-v4/badges/badge-pill.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "53833f5c21492b21c1f9e4338a00f251644c2a7a848ce826961f301387bffbcc",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-dark-2x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "a4d3ef6a0984893c2f3e9b6c49af61180f3d6606685c6613bf6ddc63f6b21219",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-dark-3x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "004c9627d6501fc83ddae5f623e81ef044e02d804515d3849b9395c46842017c",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-dark.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "02e6842c112586e0f4880f9df917e9b52b455f310cdecd2001fb1e6ae78972f9",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-dark.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "0e170f3328a0925654639cd0f570c3b68b5e25fe2255c5710499af7309369e1f",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-emerald-2x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "19eb61841dc98f81ad6b470df5c120316724a8f494bb63845c96d8ab7298c873",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-emerald-3x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "b676c5094bd742fc1841489155ccaaaabfb6c7e6a025ec072c7f512b6f53fc0e",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-emerald.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "6989d7fadf04144f783adb2f609889d7e9a2b7496852d414cf34f9b538e783d7",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-emerald.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "4d7019f58ab1db029fa8d47471f6716997df1ffb7b927cbe47fa2e59883fed41",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-light-2x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "87671696ac4673e72f51ee8ada0c032d368be79b50db1d54f1ea635468458cb6",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-light-3x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "a9094c5a820ff7c770a4a1eaf6dda4d21e32c470330f7e7404e10a6e82359c4e",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-light.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "2fc360ab9a6a5a252334e0495da39b09c112850d76ac944da267111e78165ae2",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-light.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "dd79f7c75370be3768291d0fb9caf68a15a193efd5ad685d1a1d506640f24eb7",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-dark-2x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "40faa6f2d8f6b87c83224d07c7039c2948bc290fbec4f0118a5abcf8a1e0e8ca",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-dark-3x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "9f0ba1967c13e7c06a8cc09b3cd01afa6ba061141d51c1a0039e8a60b755412e",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-dark.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "b93e952ac9d89c632ddeabd457bfdef2beb2a34751d9a676715ffc45b4a7b43c",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-dark.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "9107e8331237acb96e16bff1e51f0603c12163d834fd5c690c2515c6f5f1787e",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-emerald-2x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "50afa95d77e840ae5634a279af3bdb65f9156d4ff6dc350a0dfcc74c50502cd4",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-emerald-3x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "698022c5a4ec402efd667bd5828bc51f3d9f6cfa722af68dcd14a0a4831faee1",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-emerald.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "2ec8f9686c1c978898287c78beb5276ac904df72b78f53e3b520d86c8a8a75bb",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-emerald.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "f4a47d2e92205f26d8ee4d0f54b0ab3f000957d8321934073eaa17f6a646cbd7",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-light-2x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "64faed21da9fce1d2f88d66949d6df5bf13c01305b720922b3724d2cef9fbad1",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-light-3x.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "eabae88651e4a817b08de1aeca8582fa0cab4f8804f9cb4dfbbe039b63a3fa5e",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-light.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "4feb3c095b447391cf33e802af306326e099dab58212ddcf9a69c7825d4bea30",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-light.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "ca3586205d4a62c63b9601665a788cd6c9755e8a48529d311d941dba354e702b",
+    "name": "sites/_shared/brand/kit-v4/logo/gc-icon-emerald.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "64dad4ae6a9744e91cee02c26e73ed4d2012303f2db947abca3d8b4930949e40",
+    "name": "sites/_shared/brand/kit-v4/logo/gc-icon-ink.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "4f757f1f7b7802ca67ccd39a621edec6e011a82e7a7a17e58613085f743f32b5",
+    "name": "sites/_shared/brand/kit-v4/logo/gc-icon-white.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "4f86d2a0c2bb1afda317f21ae7c2198564ca61241f2c48cc75df1cb87033739b",
+    "name": "sites/_shared/brand/kit-v4/logo/gc-icon.svg",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "e3ebd29bff2ab4577246de3c97d4bad72421af2c7df0fc7adce6ae44f14b4c97",
+    "name": "sites/_shared/brand/kit-v4/mascots/mascot-builder.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "3e130446792c626fcaea3c51b7ee98a6874ebb0ea4782dab819a119681ee47d6",
+    "name": "sites/_shared/brand/kit-v4/mascots/mascot-executive.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "93e59014a26463e60dd14ab2e217eb808222f057287221ae75e2e79057f2262e",
+    "name": "sites/_shared/brand/kit-v4/mascots/mascot-presenter.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "1c47b010e499e2a78d5343e13f8c67de1c4b29665a60226089c19e451eb416fe",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-160.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "eefd81b4f15b4c59a454d68c86a9026862d3e8f95f685cb5b006c12396c6269c",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-256.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "aa6398dcc186cbc9b98273357c33d95e743261c45af74d02e0a2177b8d891c53",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-512.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "ee4734aa95b46f8c975da12db282a312d9b488c0676fededf73fc6a82744572b",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-64.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "7c06c949297cd2926b27d6b84cff1aecd085e964411d63f12f705ca62cf88239",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-emerald-160.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "486ff383e1e3e1f13fe753e6994d34d80c7f5d10267500a8d89ec52f87fdfe84",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-emerald-256.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "e8bd211585457ca09ee8157ccb14dcd44d16d9b9244272f0db5f3d4d6b86b446",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-emerald-512.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "33c5a90f89de1fd99bafe61e1714c65dd2e22088abd104c75f4de58dc221d15c",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-emerald-64.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "3fa62588f642325685d1bb769a07f90f9e844c58e004fe1d9128755b350ae13c",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-ink-160.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "63d136c03622ef338835d8e4c23fda268d9c32619f5666fedc02dcc0b174de70",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-ink-256.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "54d7f83c48cf6da0edae3d3027137553b8f68db5cc533efe556e2f129b90c7e8",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-ink-512.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "9601102cf9c346325a3a1e37eb1d3f402a3342287f8f23b1b2c85c1d95dfb812",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-ink-64.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "624b972c40176098b64b790f6c64705067f849ef89ade95b921d9927e8c8a57a",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-white-160.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "9d0c72af9a4bdbaad9f653e9e08e5e30291a49f18a7496ca5f62a76375a1003d",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-white-256.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "ee3cc185888e7a23c2d4761b1c106c6a1199f7e4c0df326396906e6751e3e309",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-white-512.png",
+    "group": "gully-chain-kit-v4"
+   },
+   {
+    "sha256": "ddc3fe75712bb33abf1d19748bf0dc80114d6714fdbb5a873f8b37fcf094500f",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-white-64.png",
+    "group": "gully-chain-kit-v4"
+   }
+  ],
+  "prints": [
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAA8AAAAEACAYAAAB8oR8GAAAQAElEQVR4AeydB2AcxfXGvznpVNy7jekGTLMxmN5JKKH3GiAQaiCVhIRU0v8JCUkgJIFASGihBwi9d7AxPRiD6dXduFvtdPd/3+zt6U46SXenk3Qn",
+    "name": "sites/_shared/brand/kit-v4/badges/badge-dark.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAA8AAAAEACAYAAAB8oR8GAAAQAElEQVR4AezdB5wU9d0/8M/M1juQIgL2hqJixQbYgi1iLKjEDmosWJInic8/edRUU3zU6BNT1RA1FmI3ETUqscYG2LAXFAEFFakWbvvM//edvTuu",
+    "name": "sites/_shared/brand/kit-v4/badges/badge-emerald.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAA8AAAAEACAYAAAB8oR8GAAAQAElEQVR4AeydBWBcVfbGv5u6u1ADWlpqFGiBosWdFofisrizwCK7wB/ZxRcWWHRhF5dd3F1KgUKhpQIVWkrd3SX5n+++eZOZZJLMTCbJTPIN77x7",
+    "name": "sites/_shared/brand/kit-v4/badges/badge-light.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAtAAAACQCAYAAAAhkFzZAAAQAElEQVR4AexdB5gUxdY9PTMbySA5CIiIBAOSxIQKiGD2GXjGZ845gDk8BcScxeyvz/TMEk0gKgsK6hMQJErOmY2z0/89NdOzPbMzm8Pscuer21V1",
+    "name": "sites/_shared/brand/kit-v4/badges/badge-pill.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAASQAAAAwCAYAAAC4yQfVAAAX8UlEQVR4nO2dC3QUVZrHv+6kk246JKGbDTEPYE3iiJLgCxiHkEiUl+AOZHwCs+OIOAjqrusL1jniW8R158wKmFmOqCsvdUY5I8pLQRJAA6tCguJI",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-dark-2x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAbYAAABICAYAAACa5tCtAAAjvElEQVR4nO2dCXQUVbrHv+6s3VlIWLMIjhMCEwfiWwZwYTMqBMQB8bgBozPqe4P7eHyjOIriNgOOc3wjivgcdRaC+hxBBWVRo6wKvFlMkIgElSUJ",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-dark-3x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAJIAAAAYCAYAAAARUKQwAAAKpUlEQVR4nO1bCXBURRr+3puZJJMEAjkIS4AsJKxAMgHBQJAAigpEcElc1JjAeuCF4FXumkVXPGqVw3VdZYVaFHRVQqgVZUsiRqFETkkEJAkg5KoN",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-dark.png",
+    "how": "base64"
+   },
+   {
+    "print": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDYgMjQiIHdpZHRoPSIxNDYiIGhlaWdodD0iMjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0Ij48dGl0",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-dark.svg",
+    "how": "base64"
+   },
+   {
+    "print": "M110 12 202 60 178 95 111 57 49 93 49 153 110 188 169 154 16",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-dark.svg",
+    "how": "svg-path"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAASQAAAAwCAYAAAC4yQfVAAAP7UlEQVR4nO1dTWxc1RU+bzwZGxK7VDUiwpYwsEgQIjZqQ5pC1QgBpe0Cp5WqSuXHXRV100ilKHTRJN0QUSh0Q2FRxRQqdRXCooWWv6j8pIZW2JEQ",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-emerald-2x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAbYAAABICAYAAACa5tCtAAAYSElEQVR4nO2dX4wd1X3Hf3P3n8li15LtYtWWWOMHO0K112oBuxSyoZCmyQPrVEKVCsV5aaK8AKWNFh7qTR5glZbIqBKEhwoSiFT1ITYPTSgpZKsY",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-emerald-3x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAJIAAAAYCAYAAAARUKQwAAAHgElEQVR4nO1bW2wUVRj+Z6+FtpTScpEWS9tIMQZaI2CqIihK8JJQfDJRQ71EDYm+EAj4gvgiUZQHH4QnIfJgfIDyoOAF8AI0QIyUhFCjpSVpmyIl",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-emerald.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAASQAAAAwCAYAAAC4yQfVAAAYgklEQVR4nO2dCXxU1dnG3yyTFUIW9uwEoYABBBWFEBBCkQItUhC/giW2hQLqV2x/VZDWpZVCVT53QbAaKqgYS1EStySIELFSokQMlCVAyIQEsick",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-light-2x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAbYAAABICAYAAACa5tCtAAAk70lEQVR4nO2dCXwV1b3H/0lu9j1kJwmVPVCQShVJgJCGSDUBRcVqwYe+V6tEQdt+noJaXKoC9r3WSgu19n0KraKCO8GCYYkSNjWIIkFZgoSQFbIn",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-light-3x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAJIAAAAYCAYAAAARUKQwAAAKpElEQVR4nO1beVSTVxa/hIAsgSSEgKjIokREECoiIItYoKKilerYjuKIS3WwY2t7Zjy4DdLpCGPbUbsAKp0pU3EU/YNK1HEQykxkUdGCLFZUlKAI",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-mark-light.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAYQAAABwCAYAAAAeyQdoAAAioElEQVR4nO2dCXxU5bn/n1kzk0ASkhQ0QWlZRUmwrQEXFqGyFfiI9tNeBVstqK3YTVut2r82rX8FxeV6r9utV9Sror23VXoBQbCAiijgdUlQUBK8",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-dark-2x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAkYAAACoCAYAAAAFDCG3AAA3UUlEQVR4nO2dCZwU5ZnG3+6Z6ZmeGRgYEOQQooCoEXQTAQ9QQ7wQjICbqECOTdZ4mzW7qxg04ipRs9m4q6JZs3E3CWDMgXfwRBAvwKiAFwKeDAhy",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-dark-3x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAMIAAAA4CAYAAACv6CdOAAAQ2UlEQVR4nO2dCVAUVxrHv+6ZAQYVCERNOQJGxMRsQI3iEQGJJ0TdeOwmLrqXJhXPPWqzarZ24yZbGzUmm9rEI7sVs5XyWDe1iSRg0LjBqKARoijj",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-dark.png",
+    "how": "base64"
+   },
+   {
+    "print": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTQgNTYiIHdpZHRoPSIxOTQiIGhlaWdodD0iNTYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0Ij48dGl0",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-dark.svg",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAYQAAABwCAYAAAAeyQdoAAAW70lEQVR4nO2dbawc1XnHn9m7d/cSY2MJUhDXUi74g4mi+BoVY1KSxkBMQvoBux9QJSDwqaGRKpySWCaVihOpIUohNaoEdj+lxJWqfAj2h5YUiuMo",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-emerald-2x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAkYAAACoCAYAAAAFDCG3AAAi+klEQVR4nO3dW4wc1Z3H8dM9N2fNxRJmQRgJg1fCURSPI4UQErKwJCYh+4C90vISCLzFSrQKGxJk8rCYvAQRSMjDcnlaAkRaJVIwD6tkIThmA9hc",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-emerald-3x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAMIAAAA4CAYAAACv6CdOAAALxElEQVR4nO1dW2wcVxn+Z/bmxHHSgkOiGJTURmoQInYQSeTWCBdooLxgkCgPpMRISES8gFS1MnmJy0MblRSeaNMnoA1CQoI4D4goLq4RaU0TUGNX",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-emerald.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAYQAAABwCAYAAAAeyQdoAAAjk0lEQVR4nO2dCXxU5dXGD9lDyAIJQkhIWGMDBCKrgSAoCFYSBSqiAoXaUiqtC7UKSIViP0WpsqiFKq1CBarQWioBBUFFAigSQAIB2RMSQBKyQTJZ",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-light-2x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAkYAAACoCAYAAAAFDCG3AAA5BUlEQVR4nO2dCWBU5bn3nyxkJSsQliTsqIAISmWRRaggKlAVxRWrrTso2tteBbHQ+qmgrRVRsdZbi3UttGCFoAgIyiKoIIrgQtgS9iULZF+Y7/xP",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-light-3x.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAMIAAAA4CAYAAACv6CdOAAAQ00lEQVR4nO2dC1wU173H/wvIy8vugpAIuIDgiygKGuMDVFqxlQqJ3ERM1dxijFYxVtv7Sa4krSG590YTk97UNGjepNU0ovERIGqRKxFQGwEVNFSs",
+    "name": "sites/_shared/brand/kit-v4/badges/gully-core/gully-core-powered-by-light.png",
+    "how": "base64"
+   },
+   {
+    "print": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMjIwIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxtZXRhZGF0YT48YzJwYTptYW5p",
+    "name": "sites/_shared/brand/kit-v4/logo/gc-icon-emerald.svg",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAnYAAAH2CAYAAAD9DMG8AAAQAElEQVR4Aez9CYBlR1n3j3+fqnPO3Xrvnp49M9nDLqK4oIgLKgrIKyDuKIKoQKO+ikJEERD1BZSOKJtCXiSEYJgsBMKWjSRkmywzmcy+T0/v+93v",
+    "name": "sites/_shared/brand/kit-v4/mascots/mascot-builder.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAhcAAAIjCAYAAACwMjnzAAAQAElEQVR4Aex9B6AtV1X2t/aemdNuL6+3JKQ3akILBKk2QCkiHeRXQbyR5i8g/oCIoiDcCEYEIYAxREKIQQgtnfSevN7b7f30MuX/1j73vgQI8AJJ",
+    "name": "sites/_shared/brand/kit-v4/mascots/mascot-executive.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAoQAAAIoCAYAAADwafraAAAQAElEQVR4Aex9B4BtVXX2t/Y5t02feb2/R+8giA0RO7EjVqxgLL/GzIu9xcQoMTFo4hATJSRKiIgoIiAoTQQBgQfvwet13rzpfeb2fs7+v3XuPCBG",
+    "name": "sites/_shared/brand/kit-v4/mascots/mascot-presenter.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAQAElEQVR4nOx9CZgc1XXuf3tmtIEkFiEhhSAsSwE/+bNswFYc+T1MeH55cZ4X2UYksd/7ogVhx5KQkLWARmJYBBJawMCAREBsBkOQCchLMI4NxPBs",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-160.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAQAElEQVR4nOy9C7hdVXku/I61d0ICJCCGhCAVDKD8P9Ycgb/4N30eyuH01GOlWg+kIlqBcKtyR5JwSdhAAwm5ySWFIAKCrRZE6qVWWiu1lVaeyukj",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-256.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAQAElEQVR4nOz9CbysV1UnDP93nXtvEpIQhZAQTAtmAhpeoiQIn/A10vipDSKIJChqawABZxkSApkOU8hwM5ABiCCg3do0dkvTDi3aiL4NfvoKv/5h",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-512.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAKlElEQVR4nORbD0xV1xn/zgUUUUGFirZpt8J0ZCZNoy427dbNsCXOtCT9M5bNdKlTIShgHSoiFp9/Sv2HYAulrKs2Mlhrmy2N3VrXbs4lLjahzexa",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-64.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAOR0lEQVR4nOydC3BU1RnH//fuhjysWh0L2tH6grEtFgcMyQY7UnU602ofovVVnU4VpVVEQEl2E2JYHkl2k/AQFDFVKzPq2EE7lNrR2qm2VshuiO9B",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-emerald-160.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAQAElEQVR4nOzdCZAc1X0G8O/1zEq7EoLiiDGYGBsQUIChLFZ74fKZSqp8JPgAgwUGkyAINkbSSjOzOkfIq53ZQzLIGCHABDs+YoGNj8SxY8chhbQz",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-emerald-256.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAQAElEQVR4nOzdC5RcVZ33/d+pqk66Exg0IJeRkTEYjRNeswZCupu4VoY3vmuNo6PCI8Nl8EFECGCAhCRd1bkW5NJdnQ7hFkNAEZRBBRXxNi/zPDzq",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-emerald-512.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFyklEQVR4nOybW2wUVRjH/2enJW2BoNVolBgTKkqC4QGxN40RL9EQJFHig9EYJUCDVgzSdndbwQWk3S3KTbkI8iJSH3wUY9AYL5HubllQEEhMEBO8",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-emerald-64.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAOuUlEQVR4nOydeZAcVR3Hv29mZzMzmelVS/EoFYpDPLFAERVLqqD8BxWIyCVoyWkpR+RMCCEXSQiwQLhDBIQqQCgQEVEQSwSUWy4pIBzhkFsup3uu",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-ink-160.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAQAElEQVR4nOzdC7AkVXkH8P/puXPvzNzpvqUhKkp8wCKGjZBIREtTajRVqRIrAQQVAVEiYFBh2ZV9P1l32WUfCBvZByAiPnmIItFgNCUpMaCulCII",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-ink-256.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAQAElEQVR4nOzde7QkZX3v/+9TvS/dvbuqFRFDJCEBRjBjMusc4iFrkbXGc8Y/Eu8QjUI0iKhcHHWQyzDMFWYYZoYZ7uPMiFziXaIi3vIjCb8friX5",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-ink-512.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAF+klEQVR4nOybbYhUVRjH/+fOzM7M3bl3xKQoiUCzNMEPBRkR0iuEiFB+04iCVDJfMCXdNd9rM0VRKzG1L5X7pW9ZhEVQHxKFtLIUoq3AXoyKbOfO",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-ink-64.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAMZUlEQVR4nOyde7BWVRnGn6OQjIxaTmI6eQkwNBAHHIOi0qHxj6xELQhKmwzBiARJEeQmIChyTwHRgZICiwmTyNKYwYoRIk1NGC7KJUkzU8lESQjk",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-white-160.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAQAElEQVR4nOzde7BeVXkG8OcAlpuB0dKiNK1EESipYbgz4EhH+pdY7kTuIsqloBCCkAvkxiVICaGB0iAkRtRgi2AUUlu16cBMoEREhoAQIMGoiApI",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-white-256.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAQAElEQVR4nOzdB9BeZbnu8SsQigTEjRFFEbaRQCRIjiAHZmAG9oE5s1W6IkWQJtVIJ5UUCCUBktBDr0pRkCLoQWVOmCNu2IAYitQAgoB0aVJC+M51",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-white-512.png",
+    "how": "base64"
+   },
+   {
+    "print": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE8UlEQVR4nOyba6gVVRTH/8e6ET0wKoqSCq49lOhCDzIieodgaVTfVHpAFpkpkaD3Rg97mD3pWmmkfsnyS/QlpbAHZJBYZO8k6arQyyjRyizK6vpb",
+    "name": "sites/_shared/brand/kit-v4-png/gc-icon-white-64.png",
+    "how": "base64"
+   }
+  ],
+  "names": [
+   "gc-icon"
+  ]
+ }
 }

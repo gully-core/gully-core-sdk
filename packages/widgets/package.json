@@ -1,6 +1,6 @@
 {
   "name": "@gullycore/widgets",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Embeddable swap, liquidity, launch and buy-alert widgets for Gully Core. Headless controllers plus drop-in styled UI, with first-class integrator fee attribution.",
   "license": "MIT",
   "type": "module",
