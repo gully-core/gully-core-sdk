@@ -10,7 +10,7 @@
  *   transcript test) without a pty.
  *
  * Kit palette: clack draws its own chrome with `node:util`'s `styleText` in terminal colours (cyan,
- * green, yellow). `installKitPalette` remaps those names onto the kit's emerald, Success and Muted,
+ * green, yellow). `installKitPalette` remaps those names onto the kit's orange, Up and Muted,
  * so the whole screen stays in the brand's colours. It patches the process-wide builtin, which is why
  * only the `gullycore` binary calls it and the library surface never does.
  */
