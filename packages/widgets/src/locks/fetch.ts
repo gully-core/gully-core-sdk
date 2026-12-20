@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 /**
  * The lock reads with no React in them: one pool's locks or one token's locks,
- * read through the MIT SDK (`@gullylabs/core-sdk/lock`). `usePoolLocks` /
+ * read through the MIT SDK (`@gullycore/sdk/lock`). `usePoolLocks` /
  * `useTokenLocks` wrap these as resources; the framework-free embed
  * (`gullycore-embed.js`) calls them directly.
  */
@@ -22,7 +22,7 @@ import {
   type CurrencyLockSummary,
   type PoolLockSummary,
   type TokenPermanentPool,
-} from "@gullylabs/core-sdk/lock";
+} from "@gullycore/sdk/lock";
 
 import type { LocksTokenMeta, LpLockerSource } from "./model.js";
 import { shortAddress } from "../core/format.js";

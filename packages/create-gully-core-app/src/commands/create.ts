@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-/** `@gullylabs/create-core-app <directory>` — the one command this package has. */
+/** `@gullycore/create-app <directory>` — the one command this package has. */
 
 import { relative } from "node:path";
 
@@ -20,10 +20,10 @@ import { scaffold } from "../scaffold.js";
 import { CLI_VERSION } from "../version.js";
 
 const HELP = `
-${bold("@gullylabs/create-core-app")} — the Gully Core app template (DEX, Launchpad or both) on Gully Core's shared core.
+${bold("@gullycore/create-app")} — the Gully Core app template (DEX, Launchpad or both) on Gully Core's shared core.
 
-  ${cyan("npm create @gullylabs/core-app")} <directory> -- [options]
-  ${cyan("npx @gullylabs/create-core-app")} <directory> [options]
+  ${cyan("npm create @gullycore/app")} <directory> -- [options]
+  ${cyan("npx @gullycore/create-app")} <directory> [options]
 
 ${bold("Options")}
   --chain <name|id>        Chain to point at. Deployed: ${
@@ -207,7 +207,7 @@ export async function runCreate(argv: readonly string[]): Promise<number> {
   } else {
     warn(
       `chain ${options.chainId} (${options.chainName}): Gully Core is coming soon there. The app renders one ` +
-        "\"Coming soon\" page until @gullylabs/core-sdk records the chain; nothing else in the project changes then.",
+        "\"Coming soon\" page until @gullycore/sdk records the chain; nothing else in the project changes then.",
     );
   }
   step(`features: ${options.features.join(", ")}`);

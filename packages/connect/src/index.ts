@@ -1,5 +1,5 @@
 /* ============================================================================
-   @gullylabs/core-connect — public surface.
+   @gullycore/connect — public surface.
 
    Everything an integrator may import from the package root is listed here by
    name. Nothing is `export *`-ed: the surface of an MIT package that sits on

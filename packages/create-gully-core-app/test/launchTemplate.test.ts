@@ -23,7 +23,7 @@ describe("--template launch", () => {
     expect(config).toContain('APP_NAME = "Mochi Launch"');
     const pkg = JSON.parse(await readFile(join(dir, "package.json"), "utf8")) as { name: string; dependencies: Record<string, string> };
     expect(pkg.name).toBe("my-launch");
-    expect(pkg.dependencies["@gullylabs/core-sdk"]).toBeDefined();
+    expect(pkg.dependencies["@gullycore/sdk"]).toBeDefined();
     expect(existsSync(join(dir, ".gitignore"))).toBe(true);
     for (const f of ["package.json", "index.html", "README.md", "src/config.ts", "src/main.tsx"]) expect(await readFile(join(dir, f), "utf8")).not.toMatch(/__GULLYCORE_/);
   });

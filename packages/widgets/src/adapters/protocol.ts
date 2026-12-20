@@ -16,7 +16,7 @@
  */
 
 import type { Address, Hex } from "viem";
-import type { PoolKey, PoolId } from "@gullylabs/core-sdk";
+import type { PoolKey, PoolId } from "@gullycore/sdk";
 import type { LaunchGuard } from "../callpath/launch.js";
 import type { ChainConfig } from "../config/chain.js";
 import type { ResolvedIntegratorConfig } from "../config/integrator.js";
@@ -521,7 +521,7 @@ export class UnsupportedOperationError extends Error {
   readonly operation: string;
 
   constructor(operation: string, detail: string) {
-    super(`[@gullylabs/core-widgets] ${operation} is not available: ${detail}`);
+    super(`[@gullycore/widgets] ${operation} is not available: ${detail}`);
     this.name = "UnsupportedOperationError";
     this.operation = operation;
   }
@@ -542,7 +542,7 @@ export class SwapTooLargeError extends Error {
 
   constructor(tokenIn: TokenInfo, amountIn: bigint, largestAmountIn: bigint | null) {
     super(
-      `[@gullylabs/core-widgets] the trade is larger than the pool can fill${largestAmountIn === null ? "" : `; the most it can fill now is ${largestAmountIn} of ${tokenIn.symbol} (smallest units)`}`,
+      `[@gullycore/widgets] the trade is larger than the pool can fill${largestAmountIn === null ? "" : `; the most it can fill now is ${largestAmountIn} of ${tokenIn.symbol} (smallest units)`}`,
     );
     this.name = "SwapTooLargeError";
     this.tokenIn = tokenIn;
@@ -565,7 +565,7 @@ export class BatchUnavailableError extends Error {
 
 export class WalletNotConnectedError extends Error {
   constructor(action: string) {
-    super(`[@gullylabs/core-widgets] connect a wallet before attempting to ${action}`);
+    super(`[@gullycore/widgets] connect a wallet before attempting to ${action}`);
     this.name = "WalletNotConnectedError";
   }
 }
@@ -576,7 +576,7 @@ export class NoRouteError extends Error {
   readonly tokenOut: Address;
 
   constructor(tokenIn: Address, tokenOut: Address) {
-    super(`[@gullylabs/core-widgets] no pool connects ${tokenIn} to ${tokenOut}`);
+    super(`[@gullycore/widgets] no pool connects ${tokenIn} to ${tokenOut}`);
     this.name = "NoRouteError";
     this.tokenIn = tokenIn;
     this.tokenOut = tokenOut;

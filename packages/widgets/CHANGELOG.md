@@ -1,7 +1,8 @@
-# Changelog — `@gullylabs/core-widgets`
+# Changelog — `@gullycore/widgets` (was `@gullylabs/core-widgets`)
 
 ## Unreleased
 
+- **Renamed:** the package is now `@gullycore/widgets` (was `@gullylabs/core-widgets`), same version line; earlier versions stay on npm under the old name. The error tag is `[@gullycore/widgets]`.
 - `<gully-buys>`: Gully Chain Testnet (485590) is retired and no longer a served chain; every chain reads app.gullycore.xyz.
 
 ## 0.4.0 (2026-11-28, on npm with core-sdk 0.4.0; prepared 2026-11-12)

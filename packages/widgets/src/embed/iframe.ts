@@ -214,7 +214,7 @@ export function serveWidgetIframe(options: ServeWidgetIframeOptions): () => void
 
   if (widgetOrigin === "*" || widgetOrigin.trim() === "") {
     throw new Error(
-      '[@gullylabs/core-widgets] widgetOrigin must be an exact origin, never "*". ' +
+      '[@gullycore/widgets] widgetOrigin must be an exact origin, never "*". ' +
         "A wildcard origin lets any framed page impersonate the widget.",
     );
   }
@@ -332,7 +332,7 @@ export async function createIframeBridgeAdapter(
   const timeoutMs = options.timeoutMs ?? 60_000;
 
   if (hostOrigin === "*" || hostOrigin.trim() === "") {
-    throw new Error('[@gullylabs/core-widgets] hostOrigin must be an exact origin, never "*"');
+    throw new Error('[@gullycore/widgets] hostOrigin must be an exact origin, never "*"');
   }
 
   const pending = new Map<string, PendingCall>();
@@ -379,7 +379,7 @@ export async function createIframeBridgeAdapter(
     return new Promise<unknown>((resolve, reject) => {
       const timer = setTimeout(() => {
         pending.delete(id);
-        reject(new Error(`[@gullylabs/core-widgets] host did not answer ${method} in ${timeoutMs}ms`));
+        reject(new Error(`[@gullycore/widgets] host did not answer ${method} in ${timeoutMs}ms`));
       }, timeoutMs);
       pending.set(id, {
         resolve: (value) => {

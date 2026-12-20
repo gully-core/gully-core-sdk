@@ -12,7 +12,7 @@
  * closed, to Gully Core pools; never guess that a venue exists.
  */
 
-import { RoutedQuoteError, fetchRouterSources, type RouterEndpointConfig } from "@gullylabs/core-widgets";
+import { RoutedQuoteError, fetchRouterSources, type RouterEndpointConfig } from "@gullycore/widgets";
 import type { Address } from "viem";
 
 import { resolveConfig } from "../config/resolve";

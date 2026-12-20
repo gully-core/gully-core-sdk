@@ -131,7 +131,7 @@ async function main() {
   }
 
   const contracts = { ...core, ...(config.chain.contracts ?? {}) };
-  const { CHAIN_RPCS } = await import("@gullylabs/core-sdk");
+  const { CHAIN_RPCS } = await import("@gullycore/sdk");
   const urls = [
     ...(config.chain.rpcUrls ?? []),
     ...(Object.values(CHAIN_RPCS).find((c) => c.chainId === chainId)?.endpoints.map((e) => e.url) ??
@@ -428,7 +428,7 @@ function printStateOfPlay(config, contracts) {
       process.stdout.write(
         dim(
           "\n  The SDK address book has no shared LaunchpadKitV2 on this chain yet. Bump\n" +
-            "  @gullylabs/core-sdk when Gully Core deploys one; the v1 kit below still works meanwhile.\n",
+            "  @gullycore/sdk when Gully Core deploys one; the v1 kit below still works meanwhile.\n",
         ),
       );
     }

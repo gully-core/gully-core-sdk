@@ -1,5 +1,5 @@
 /**
- * `@gullylabs/core-sdk/router` — the Gully Core Router API client. See `client.ts` for what it verifies.
+ * `@gullycore/sdk/router` — the Gully Core Router API client. See `client.ts` for what it verifies.
  */
 export {
   GullyCoreRouterClient,

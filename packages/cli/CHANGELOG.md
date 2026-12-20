@@ -1,7 +1,8 @@
-# Changelog — `@gullylabs/core-cli`
+# Changelog — `@gullycore/cli` (was `@gullylabs/core-cli`)
 
 ## Unreleased
 
+- **Renamed:** the package is now `@gullycore/cli` (was `@gullylabs/core-cli`), same version line; earlier versions stay on npm under the old name. The bins are `gullycore`, `cli` (so `npx @gullycore/cli` runs) and the older `core-cli`; the hosted pad link is `https://app.gullycore.xyz/p/<pad>` (was the retired gullychain.xyz/core).
 - **Breaking:** Gully Chain Testnet (485590, `gully-testnet` / `testnet` / `gully`) is retired: no longer a chain target or alias. `STOCK_TRADE_CHAIN` becomes `STOCK_TRADE_CHAINS` (empty: no network takes stock swaps until the next testnet); examples use `--chain base`. `smoke:testnet` removed.
 
 ## 0.8.0 (2026-12-14)

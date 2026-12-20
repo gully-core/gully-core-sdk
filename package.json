@@ -9,7 +9,7 @@
     "build": "pnpm -r --workspace-concurrency=1 run build",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r --workspace-concurrency=1 run test",
-    "sync-check": "pnpm --filter @gullylabs/core-sdk run sync-check",
+    "sync-check": "pnpm --filter @gullycore/sdk run sync-check",
     "smoke": "node scripts/smoke-pack.mjs",
     "publish:dry": "bash scripts/publish.sh --dry-run"
   },

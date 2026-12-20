@@ -26,7 +26,7 @@ export const NEVER_COPY_FILES = new Set([".env", ".env.local", ".DS_Store", "tsc
  * `path` must be RELATIVE to the tree being copied. Testing an absolute path
  * would ask whether any ancestor directory happens to be named `dist` or
  * `node_modules` — and the published template lives at
- * `node_modules/@gullylabs/create-core-app/dist/template`, so an absolute check silently rejects every
+ * `node_modules/@gullycore/create-app/dist/template`, so an absolute check silently rejects every
  * file in it and scaffolds an empty project.
  */
 export function isCopyable(relativePath: string): boolean {

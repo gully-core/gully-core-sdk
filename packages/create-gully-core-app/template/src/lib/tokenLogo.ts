@@ -23,7 +23,7 @@
  * page life. The pure parts are tested in node (`tokenLogo.test.ts`).
  */
 
-import { decodeTokenMetadataURI, ipfsToHttp, parseIpfsUri, tokenImageUrls, validateTokenMetadata, verifyRawCid, type TokenMetadata } from "@gullylabs/core-sdk";
+import { decodeTokenMetadataURI, ipfsToHttp, parseIpfsUri, tokenImageUrls, validateTokenMetadata, verifyRawCid, type TokenMetadata } from "@gullycore/sdk";
 import type { Address } from "viem";
 
 import { resolveConfig } from "../config/resolve";

@@ -8,9 +8,9 @@
  * the field it belongs to rather than thrown.
  */
 
-import { ipfsToHttp } from "@gullylabs/core-sdk";
+import { ipfsToHttp } from "@gullycore/sdk";
 import { getAddress, isAddress, type Address } from "viem";
-import type { SplitDraft, SplitDraftPayee } from "@gullylabs/core-sdk/split";
+import type { SplitDraft, SplitDraftPayee } from "@gullycore/sdk/split";
 
 /* ------------------------------------------------------------- splits --- */
 

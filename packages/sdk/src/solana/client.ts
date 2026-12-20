@@ -5,7 +5,7 @@
  * EVM SDK where the same idea exists (`readChainFeeTerms`, `GullyCore...RouterClient.quote({ tokenIn, tokenOut, amountIn })`).
  *
  * The public devnet RPC rate-limits per IP: the RPC wrapper keeps one request in flight by default and waits out a
- * 429's Retry-After. Pass your own RPC URL (e.g. a Gully RPC or dRPC endpoint) for real traffic.
+ * 429's Retry-After. Pass your own RPC URL (e.g. a Railhaus or dRPC endpoint) for real traffic.
  */
 import { base64Decode, type SolanaAddress } from "./codec.js";
 import {

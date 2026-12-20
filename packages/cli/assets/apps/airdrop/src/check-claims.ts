@@ -7,7 +7,7 @@
 
 import { readFile } from "node:fs/promises";
 
-import { claimsOf, parseDropClaimsFile, readDrop, readDropClaimed, verifyDropClaimsFile } from "@gullylabs/core-sdk/drop";
+import { claimsOf, parseDropClaimsFile, readDrop, readDropClaimed, verifyDropClaimsFile } from "@gullycore/sdk/drop";
 
 import { address, args, need, str, utc } from "./lib/args.js";
 import { connect } from "./lib/chain.js";

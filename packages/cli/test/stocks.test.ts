@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { UNIVERSAL_ROUTER_ABI } from "@gullylabs/core-sdk/trading";
+import { UNIVERSAL_ROUTER_ABI } from "@gullycore/sdk/trading";
 import type { Address } from "viem";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 

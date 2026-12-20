@@ -35,7 +35,7 @@
  * the pool's own fee is rounded up.
  */
 
-import { guardBuyCharges, guardGenerationOfKey, guardQuoteTake } from "@gullylabs/core-sdk";
+import { guardBuyCharges, guardGenerationOfKey, guardQuoteTake } from "@gullycore/sdk";
 
 import type { LaunchCharges, LaunchFeeParts, PoolInfo, TokenInfo } from "../adapters/protocol.js";
 import { formatPercentFromBps, formatPercentFromPips } from "./format.js";

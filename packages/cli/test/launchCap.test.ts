@@ -6,7 +6,7 @@
    liquidity locked for good, at a cap nobody chose. */
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_OPENING_MARKET_CAP_USD, formatUsdAmount, type NativeUsdResult } from "@gullylabs/core-sdk/price";
+import { DEFAULT_OPENING_MARKET_CAP_USD, formatUsdAmount, type NativeUsdResult } from "@gullycore/sdk/price";
 
 import { isNativeQuote, scriptedDefaultCap } from "../src/commands/launch.js";
 

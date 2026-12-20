@@ -26,8 +26,8 @@
 
 import { createClient, http, isAddress, type Address, type Hex, type PublicClient } from "viem";
 import { getBlock, getBlockNumber, getLogs, readContract } from "viem/actions";
-import { getDeployment } from "@gullylabs/core-sdk/deployments";
-import { gullycoreTransport } from "@gullylabs/core-sdk";
+import { getDeployment } from "@gullycore/sdk/deployments";
+import { gullycoreTransport } from "@gullycore/sdk";
 
 import { fetchPoolLocks, fetchTokenLocks, type PoolLocksData, type TokenLocksData } from "../locks/fetch.js";
 import { poolEmbedView, tokenEmbedView } from "../locks/embedModel.js";

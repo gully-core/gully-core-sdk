@@ -13,8 +13,8 @@
 import { describe, expect, it } from "vitest";
 import { decodeFunctionData, recoverTypedDataAddress, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { createCLPoolKey, type PoolKey } from "@gullylabs/core-sdk";
-import { verifySwapCalldata } from "@gullylabs/core-sdk/router";
+import { createCLPoolKey, type PoolKey } from "@gullycore/sdk";
+import { verifySwapCalldata } from "@gullycore/sdk/router";
 import { COMMANDS, UNIVERSAL_ROUTER_ABI } from "../src/callpath/constants.js";
 import { buildPermitSingle, PERMIT_MAX_AMOUNT, permitTypedData, type SignedPermit } from "../src/callpath/permit2.js";
 import { buildSwapCall } from "../src/callpath/swap.js";

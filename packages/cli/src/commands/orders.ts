@@ -18,7 +18,7 @@
  * Transaction Builder file (`--safe-batch`).
  */
 
-import { buildErc20Approve, readErc20Allowance } from "@gullylabs/core-sdk/lock";
+import { buildErc20Approve, readErc20Allowance } from "@gullycore/sdk/lock";
 import {
   DCA_ABI,
   DCA_MAX_SLICES,
@@ -43,7 +43,7 @@ import {
   tickToPrice,
   type DcaPlanState,
   type MakerOrder,
-} from "@gullylabs/core-sdk/orders";
+} from "@gullycore/sdk/orders";
 import { erc20Abi, getAddress, isAddress, type Abi, type Address } from "viem";
 
 import { API_FLAGS, apiBase } from "../lib/api.js";

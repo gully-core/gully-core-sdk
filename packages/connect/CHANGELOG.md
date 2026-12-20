@@ -1,7 +1,8 @@
-# Changelog — `@gullylabs/core-connect`
+# Changelog — `@gullycore/connect` (was `@gullylabs/core-connect`)
 
 ## Unreleased
 
+- **Renamed:** the package is now `@gullycore/connect` (was `@gullylabs/core-connect`), same version line; earlier versions stay on npm under the old name.
 - **Breaking:** `gullyChainTestnet` (485590, retired) is removed; `GULLYCORE_TESTNET_CHAINS` is empty and `GULLYCORE_DEFAULT_CHAIN` is Base.
 
 ## 0.2.1 (2026-11-28)

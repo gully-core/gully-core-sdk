@@ -15,7 +15,7 @@
 
 import { describe, expect, it } from "vitest";
 import { decodeAbiParameters, decodeFunctionData } from "viem";
-import { createCLPoolKey } from "@gullylabs/core-sdk";
+import { createCLPoolKey } from "@gullycore/sdk";
 import {
   BPS_DENOMINATOR,
   IntegratorConfigError,

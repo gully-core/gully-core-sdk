@@ -21,7 +21,7 @@ import { applyTokens, findUnresolvedTokens, tokensFor } from "../src/template.js
 import { scaffold, templateRoot } from "../src/scaffold.js";
 import { copyTree, listFiles } from "../src/util/fsx.js";
 import { parseArgs } from "../src/util/args.js";
-import { GULLYCORE_CHAIN_IDS, GULLYCORE_DEPLOYMENTS, isGullyCoreChainId, type GullyCoreChainId } from "@gullylabs/core-sdk";
+import { GULLYCORE_CHAIN_IDS, GULLYCORE_DEPLOYMENTS, isGullyCoreChainId, type GullyCoreChainId } from "@gullycore/sdk";
 
 /* Obviously synthetic: a fixture, never anybody's wallet. */
 const FEE_WALLET = "0x00000000000000000000000000000000000dC0dE";
@@ -251,21 +251,22 @@ describe("the template itself", () => {
     }
   });
 
-  it("only asks for @gullylabs versions that are on npm or published before this package", async () => {
+  it("only asks for @gullycore versions that are on npm or published before this package", async () => {
     // A range that no published version satisfies makes `npm install` fail in
     // every fresh app. Allowed: a version on npm (list below; add it once it is
     // published), or the version of the package in this workspace, because
-    // scripts/publish.sh publishes core-sdk, core-connect and core-widgets
-    // BEFORE create-core-app and stops at the first failure, so create-core-app
-    // never reaches npm ahead of what its template installs.
+    // scripts/publish.sh publishes sdk, connect and widgets BEFORE create-app
+    // and stops at the first failure, so create-app never reaches npm ahead of
+    // what its template installs. Nothing is on npm under @gullycore yet (the
+    // older versions are under the old @gullylabs/core-* names).
     const ON_NPM: Record<string, string[]> = {
-      "@gullylabs/core-sdk": ["0.3.0", "0.3.1"],
-      "@gullylabs/core-connect": ["0.2.0"],
-      "@gullylabs/core-widgets": ["0.3.0"],
+      "@gullycore/sdk": [],
+      "@gullycore/connect": [],
+      "@gullycore/widgets": [],
     };
     let workspace = templateRoot();
     for (let i = 0; i < 5 && !existsSync(join(workspace, "pnpm-workspace.yaml")); i++) workspace = join(workspace, "..");
-    const dirs: Record<string, string> = { "@gullylabs/core-sdk": "sdk", "@gullylabs/core-connect": "connect", "@gullylabs/core-widgets": "widgets" };
+    const dirs: Record<string, string> = { "@gullycore/sdk": "sdk", "@gullycore/connect": "connect", "@gullycore/widgets": "widgets" };
     const PUBLISHED: Record<string, string[]> = {};
     for (const [name, list] of Object.entries(ON_NPM)) {
       const dir = dirs[name]!;
@@ -279,7 +280,7 @@ describe("the template itself", () => {
       devDependencies: Record<string, string>;
     };
     const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-    const own = Object.entries(deps).filter(([name]) => name.startsWith("@gullylabs/"));
+    const own = Object.entries(deps).filter(([name]) => name.startsWith("@gullycore/"));
     expect(own.length).toBeGreaterThan(0);
     for (const [name, range] of own) {
       const published = PUBLISHED[name];
@@ -352,7 +353,7 @@ describe("scaffold", () => {
   /**
    * Regression. The copy filter used to test ABSOLUTE paths against a list of
    * directory names that includes `dist` and `node_modules`. The published
-   * template lives at `node_modules/@gullylabs/create-core-app/dist/template`, so every file in it was
+   * template lives at `node_modules/@gullycore/create-app/dist/template`, so every file in it was
    * filtered out and the published scaffolder produced an empty directory while
    * reporting success. Tests passed throughout, because they ran against
    * `src/../template`, which has no excluded ancestor.

@@ -12,7 +12,7 @@
  * deploying and verifying nineteen contracts.
  */
 
-import { launchSplitBounds } from "@gullylabs/core-sdk";
+import { launchSplitBounds } from "@gullycore/sdk";
 import type { ReactElement } from "react";
 import { formatEther } from "viem";
 

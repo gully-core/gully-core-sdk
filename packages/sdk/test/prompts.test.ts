@@ -3,7 +3,7 @@
    The coding-agent prompts (`prompts/*.md`) ship in the npm tarball and are
    pasted into other people's agents. Every name they tell an agent to import
    must be a real export, or the agent invents the rest. This reads each
-   `import { ... } from "@gullylabs/core-sdk[/router]"` block in the prompts
+   `import { ... } from "@gullycore/sdk[/router]"` block in the prompts
    and checks the names against the SDK's own entry points, and checks the
    contract limits the launchpad prompt states against the guard source.
    ============================================================================ */
@@ -20,7 +20,7 @@ const PROMPTS = ["../prompts/launchpad-integration.md", "../prompts/dex-integrat
 
 function importsOf(text: string): { from: string; names: string[] }[] {
   const out: { from: string; names: string[] }[] = [];
-  for (const m of text.matchAll(/import\s*\{([^}]*)\}\s*from\s*"(@gullylabs\/core-sdk(?:\/[a-z]+)?)"/g)) {
+  for (const m of text.matchAll(/import\s*\{([^}]*)\}\s*from\s*"(@gullycore\/sdk(?:\/[a-z]+)?)"/g)) {
     const names = m[1]!.split(",").map((n) => n.trim().replace(/^type\s+/, "")).filter(Boolean);
     out.push({ from: m[2]!, names });
   }
@@ -43,7 +43,7 @@ describe("coding-agent prompts", () => {
     });
 
     it(`${rel}: never states an install line without saying nothing is published yet`, () => {
-      if (text.includes("npm install @gullylabs/core-sdk")) expect(text).toMatch(/NOTHING IS PUBLISHED ON NPM YET/);
+      if (text.includes("npm install @gullycore/sdk")) expect(text).toMatch(/NOTHING IS PUBLISHED ON NPM YET/);
     });
 
     it(`${rel}: describes Kit v2 durations, never block counts`, () => {

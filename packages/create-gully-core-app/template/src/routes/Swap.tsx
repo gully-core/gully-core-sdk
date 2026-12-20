@@ -2,7 +2,7 @@
 /**
  * Swap.
  *
- * The widget itself comes from `@gullylabs/core-widgets`: it quotes every
+ * The widget itself comes from `@gullycore/widgets`: it quotes every
  * Gully Core pool, asks the configured router API for a routed fill when one is
  * on, pays the native coin straight into a wrapped-native pool (wrap and swap
  * in one transaction), grants Permit2 by signature, simulates the exact bytes
@@ -13,7 +13,7 @@
  * they were not told about.
  */
 
-import { SwapWidget, useWidgetContext, type TokenInfo } from "@gullylabs/core-widgets";
+import { SwapWidget, useWidgetContext, type TokenInfo } from "@gullycore/widgets";
 import { useMemo, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 

@@ -10,7 +10,7 @@
  * GULLYCORE_API_KEY is sent if set (a server-side key) and is never printed.
  */
 
-import { GullyCoreRouterClient, GullyCoreRouterError } from "@gullylabs/core-sdk/router";
+import { GullyCoreRouterClient, GullyCoreRouterError } from "@gullycore/sdk/router";
 import type { Address } from "viem";
 
 import type { ChainContext } from "./chain.js";

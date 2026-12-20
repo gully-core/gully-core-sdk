@@ -15,7 +15,7 @@
  * is a revert, which makes a simulation a free and complete pre-flight.
  */
 
-import { LAUNCHPAD_KIT_ABI, LAUNCHPAD_KIT_BLOCK_ABI, type DurationClock } from "@gullylabs/core-sdk";
+import { LAUNCHPAD_KIT_ABI, LAUNCHPAD_KIT_BLOCK_ABI, type DurationClock } from "@gullycore/sdk";
 import { encodeFunctionData, type Address, type Hex } from "viem";
 
 import { resolveConfig } from "../config/resolve";

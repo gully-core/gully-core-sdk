@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-import { getDeployment } from "@gullylabs/core-sdk/deployments";
-import { gullycoreTransport } from "@gullylabs/core-sdk";
-import { planQuickLaunch, quickLaunch, type QuickLaunchPlan } from "@gullylabs/core-sdk/launchpad";
+import { getDeployment } from "@gullycore/sdk/deployments";
+import { gullycoreTransport } from "@gullycore/sdk";
+import { planQuickLaunch, quickLaunch, type QuickLaunchPlan } from "@gullycore/sdk/launchpad";
 import { StrictMode, useState, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { createPublicClient, createWalletClient, custom, type Address, type Chain } from "viem";

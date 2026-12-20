@@ -17,7 +17,7 @@
  * `launchMarketCap.test.ts`.
  */
 
-import { readSpotPrice, type LaunchLegV2, type LaunchRecordV2, type MarketPool, type NativeUsdQuote } from "@gullylabs/core-sdk";
+import { readSpotPrice, type LaunchLegV2, type LaunchRecordV2, type MarketPool, type NativeUsdQuote } from "@gullycore/sdk";
 import { formatUnits, type Address, type Hex, type PublicClient } from "viem";
 
 import { usdCompact, usdPerUnit } from "./usdFormat";

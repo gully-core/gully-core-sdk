@@ -1,4 +1,4 @@
-# Releasing `@gullylabs/core-sdk`, `@gullylabs/core-cli` and `@gullylabs/create-core-app`
+# Releasing `@gullycore/sdk`, `@gullycore/cli` and `@gullycore/create-app`
 
 The three packages are released together from the public repository
 <https://github.com/gully-labs/gully-core-sdk>, never from a working tree with local changes.
@@ -18,9 +18,9 @@ The three packages are released together from the public repository
    ```
 
    `scripts/publish.sh` uses `NPM_TOKEN` from the environment when it is set (an npm automation token
-   for the `@gullylabs` scope), or the npm login of the machine it runs on. With GitHub Actions, the
+   for the `@gullycore` scope), or the npm login of the machine it runs on. With GitHub Actions, the
    release workflow does the same on a `v*` tag and adds npm provenance.
-4. **Verify.** `npm view @gullylabs/core-sdk version`, then install the published version in a fresh
+4. **Verify.** `npm view @gullycore/sdk version`, then install the published version in a fresh
    folder and run the README's quote example.
 
 A version on npm is permanent: a bad one is deprecated (`npm deprecate`), never overwritten.

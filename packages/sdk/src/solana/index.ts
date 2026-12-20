@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 /**
- * `@gullylabs/core-sdk/solana`: Gully Core on Solana (DEVNET ONLY). The address book, account decoders and a minimal
+ * `@gullycore/sdk/solana`: Gully Core on Solana (DEVNET ONLY). The address book, account decoders and a minimal
  * read client: pools, launches and launch types, hosted launchpads and the kit settings, locks, airdrops, splits, the
  * fee settings and Gully Router quotes. No signing and no transactions.
  *
- *   import { requireDeployment, createSolanaRpc, listPools, GullyCoreSolanaRouterClient } from "@gullylabs/core-sdk/solana";
+ *   import { requireDeployment, createSolanaRpc, listPools, GullyCoreSolanaRouterClient } from "@gullycore/sdk/solana";
  *   const d = requireDeployment("devnet");
  *   const rpc = createSolanaRpc({ url: d.rpc });
  *   const pools = await listPools(rpc, d);

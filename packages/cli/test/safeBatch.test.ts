@@ -8,11 +8,11 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { encodeCLPoolParameters, poolKeyToId, type PoolKey } from "@gullylabs/core-sdk";
-import { GULLYCORE_LP_LOCKER_ABI, GULLYCORE_PAD_ABI, GULLYCORE_PAD_FACTORY_ABI, LAUNCHPAD_KIT_V2_ABI, LAUNCH_GUARD_HOOK_ABI, LAUNCH_TOKEN_FACTORY_ABI } from "@gullylabs/core-sdk/launchpad";
-import { parseTransactionBuilderBatch } from "@gullylabs/core-sdk/safe";
-import { GULLYCORE_SPLIT_FACTORY_ABI } from "@gullylabs/core-sdk/split";
-import { MANAGED_VAULT_ABI, ORACLE_HOOK_ABI, ORACLE_KIND, VAULT_FACTORY_ABI, defaultVaultConfig } from "@gullylabs/core-sdk/vaults";
+import { encodeCLPoolParameters, poolKeyToId, type PoolKey } from "@gullycore/sdk";
+import { GULLYCORE_LP_LOCKER_ABI, GULLYCORE_PAD_ABI, GULLYCORE_PAD_FACTORY_ABI, LAUNCHPAD_KIT_V2_ABI, LAUNCH_GUARD_HOOK_ABI, LAUNCH_TOKEN_FACTORY_ABI } from "@gullycore/sdk/launchpad";
+import { parseTransactionBuilderBatch } from "@gullycore/sdk/safe";
+import { GULLYCORE_SPLIT_FACTORY_ABI } from "@gullycore/sdk/split";
+import { MANAGED_VAULT_ABI, ORACLE_HOOK_ABI, ORACLE_KIND, VAULT_FACTORY_ABI, defaultVaultConfig } from "@gullycore/sdk/vaults";
 import { decodeFunctionData, encodeFunctionData, erc20Abi, getAddress, isAddress, parseAbi, type Abi, type AbiParameter, type Address, type Hex } from "viem";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 

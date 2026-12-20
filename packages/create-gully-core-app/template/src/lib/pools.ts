@@ -13,8 +13,8 @@
  * topic0-only filter silently merges CL and Bin activity into one list.
  */
 
-import { getHooksRegistrationBitmap, getTickSpacing, type PoolKey } from "@gullylabs/core-sdk";
-import type { PoolInfo, TokenInfo } from "@gullylabs/core-widgets";
+import { getHooksRegistrationBitmap, getTickSpacing, type PoolKey } from "@gullycore/sdk";
+import type { PoolInfo, TokenInfo } from "@gullycore/widgets";
 import { parseAbi, type Address, type Hex } from "viem";
 
 import { resolveConfig } from "../config/resolve";
@@ -124,7 +124,7 @@ function nativeToken(): TokenInfo {
 }
 
 /**
- * Pools in the shape `@gullylabs/core-widgets` wants.
+ * Pools in the shape `@gullycore/widgets` wants.
  *
  * A pool whose token metadata could not be read is DROPPED rather than filled
  * in with a placeholder symbol. A swap picker offering "???" against a real

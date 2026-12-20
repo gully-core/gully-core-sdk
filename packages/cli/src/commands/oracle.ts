@@ -11,8 +11,8 @@
  * Cairn is in beta and its signers are run by Gully Labs: every Cairn output says so.
  */
 
-import { CAIRN_CHAIN_IDS, PERP_IMPLIED_LABEL, cairnDeployment, findFeed, listFeeds, readFeed, readFeedFlagged, type CairnFeed, type CairnFlaggedRead } from "@gullylabs/core-sdk/cairn";
-import { readOracleHook, readVaultTwap } from "@gullylabs/core-sdk/vaults";
+import { CAIRN_CHAIN_IDS, PERP_IMPLIED_LABEL, cairnDeployment, findFeed, listFeeds, readFeed, readFeedFlagged, type CairnFeed, type CairnFlaggedRead } from "@gullycore/sdk/cairn";
+import { readOracleHook, readVaultTwap } from "@gullycore/sdk/vaults";
 import type { PublicClient } from "viem";
 
 import { API_FLAGS, apiBase } from "../lib/api.js";

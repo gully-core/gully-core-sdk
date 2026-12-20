@@ -1,7 +1,7 @@
 import { rmSync } from "node:fs";
 
-import { encodeCLPoolParameters, poolKeyToId, type PoolKey } from "@gullylabs/core-sdk";
-import { MANAGED_VAULT_ABI, ORACLE_HOOK_ABI, ORACLE_KIND, VAULT_FACTORY_ABI, defaultVaultConfig } from "@gullylabs/core-sdk/vaults";
+import { encodeCLPoolParameters, poolKeyToId, type PoolKey } from "@gullycore/sdk";
+import { MANAGED_VAULT_ABI, ORACLE_HOOK_ABI, ORACLE_KIND, VAULT_FACTORY_ABI, defaultVaultConfig } from "@gullycore/sdk/vaults";
 import { decodeFunctionData, type Address, type Hex } from "viem";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 

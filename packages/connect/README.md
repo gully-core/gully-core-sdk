@@ -7,11 +7,13 @@
 
 <p align="center">
   <a href="https://gullycore.xyz">Website</a> ·
-  <a href="https://www.npmjs.com/package/@gullylabs/core-connect">npm</a> ·
+  <a href="https://www.npmjs.com/package/@gullycore/connect">npm</a> ·
   <a href="https://github.com/gully-labs">GitHub</a>
 </p>
 
-# @gullylabs/core-connect
+# @gullycore/connect
+
+Renamed from `@gullylabs/core-connect`; earlier versions stay on npm under that name.
 
 The wallet layer for Gully Core: a thin, Gully Core-themed wrapper over
 [RainbowKit](https://rainbowkit.com) and [wagmi](https://wagmi.sh), plus the
@@ -28,7 +30,7 @@ against it without importing GPL code.
 ## Install
 
 ```sh
-npm install @gullylabs/core-connect @rainbow-me/rainbowkit wagmi viem @tanstack/react-query
+npm install @gullycore/connect @rainbow-me/rainbowkit wagmi viem @tanstack/react-query
 ```
 
 Peer dependencies (you install them; this package does not bundle them):
@@ -49,7 +51,7 @@ Two stylesheets, RainbowKit's first, then ours:
 
 ```ts
 import '@rainbow-me/rainbowkit/styles.css'
-import '@gullylabs/core-connect/styles.css'
+import '@gullycore/connect/styles.css'
 ```
 
 Create the wagmi config **once**, at module scope, and pass it to the provider.
@@ -58,7 +60,7 @@ session.
 
 ```tsx
 // wallet.ts
-import { createGullyCoreConfig } from '@gullylabs/core-connect'
+import { createGullyCoreConfig } from '@gullycore/connect'
 
 export const wagmiConfig = createGullyCoreConfig({
   appName: 'My Gully Core App',
@@ -73,7 +75,7 @@ import {
   GullyCoreWalletProvider,
   GullyCoreConnectButton,
   GullyCoreChainSwitcher,
-} from '@gullylabs/core-connect'
+} from '@gullycore/connect'
 
 import { wagmiConfig } from './wallet'
 
@@ -128,7 +130,7 @@ COMING SOON
 ```
 
 **Available** is `GULLYCORE_DEPLOYED_CHAIN_IDS`: BNB Chain (56), Robinhood Chain (4663), Anubis (6714),
-Base (8453) and Kinetiq Elysium (99901), the chains in `@gullylabs/core-sdk`'s address book. **Coming
+Base (8453) and Kinetiq Elysium (99901), the chains in `@gullycore/sdk`'s address book. **Coming
 soon** is everything else in the config: endpoint-verified chains with no contracts yet. Testnet
 is a per-row `TEST` tag, not a group — it qualifies a chain, it does not decide
 whether the app works.
@@ -188,7 +190,7 @@ environment so a fork does not silently bill its traffic to Gully Core's quota.
 ## Chains
 
 ```ts
-import { GULLYCORE_CHAINS, GULLYCORE_DEPLOYED_CHAIN_IDS, hyperEvm, monad } from '@gullylabs/core-connect/chains'
+import { GULLYCORE_CHAINS, GULLYCORE_DEPLOYED_CHAIN_IDS, hyperEvm, monad } from '@gullycore/connect/chains'
 ```
 
 `GULLYCORE_CHAINS` offers **twelve** mainnets (Anubis, HyperEVM, Robinhood Chain,
@@ -215,7 +217,7 @@ They are collected in `GULLYCORE_UNLISTED_CHAINS`, and opting one back in is one
 line:
 
 ```ts
-import { GULLYCORE_CHAINS, stableTestnet, createGullyCoreConfig } from '@gullylabs/core-connect'
+import { GULLYCORE_CHAINS, stableTestnet, createGullyCoreConfig } from '@gullycore/connect'
 createGullyCoreConfig({ chains: [...GULLYCORE_CHAINS, stableTestnet] })
 ```
 
@@ -232,7 +234,7 @@ carrying fewer than five endpoints; its scope is every chain this package
 ## Theme
 
 ```ts
-import { gullycoreTheme, GULLYCORE_THEME, GULLYCORE_COLORS } from '@gullylabs/core-connect/theme'
+import { gullycoreTheme, GULLYCORE_THEME, GULLYCORE_COLORS } from '@gullycore/connect/theme'
 ```
 
 `gullycoreTheme({ accentColor?, accentColorForeground? })` returns a RainbowKit
@@ -249,7 +251,7 @@ defines Gully Core's CSS tokens restyles the controls for free, and one that doe
 not still gets the brand.
 
 - `--gullycore-connect-logo`: image shown before the connect-modal title. Defaults
-  to the Gully Chain icon (kit v4 `gc-icon.svg`, byte-identical), inlined as a data URI (no file to host); set to `none` to disable, or
+  to the `gc-icon.svg` mark carried over from the retired Gully Chain kit v4 (byte-identical), inlined as a data URI (no file to host); set to `none` to disable, or
   point it at your own asset.
 - `--gullycore-connect-plug-mask`: optional mask image for the plug glyph on the
   disconnected button.
@@ -270,13 +272,13 @@ a fork replaces the internals of this package without touching its consumers.
 
 ## Other Gully Core packages
 
-- [`@gullylabs/core-sdk`](../sdk/README.md) — TypeScript SDK: pool keys and ids, the hook permission bitmap, typed events, the address book, market reads and the Launchpad builders
-- [`@gullylabs/core-widgets`](../widgets/README.md) — embeddable swap, liquidity and launch widgets with integrator fee attribution
-- [`@gullylabs/core-cli`](../cli/README.md) — the `gullycore` command: launches, hosted Launchpad and DEX sites, airdrops, splits, locks and `gullycore doctor`
-- [`@gullylabs/create-core-app`](../create-gully-core-app/README.md) — the Gully Core app template: a DEX, a Launchpad or both, on the shared core
-- [`@gullylabs/create-core-hook`](../create-gully-core-hook/README.md) — the hook starter: from a checkout, `node packages/create-gully-core-hook/bin/create-hook.js my-gullycore --template dynamic-fee` (`npx @gullylabs/create-core-hook` once it is on npm)
+- [`@gullycore/sdk`](../sdk/README.md) — TypeScript SDK: pool keys and ids, the hook permission bitmap, typed events, the address book, market reads and the Launchpad builders
+- [`@gullycore/widgets`](../widgets/README.md) — embeddable swap, liquidity and launch widgets with integrator fee attribution
+- [`@gullycore/cli`](../cli/README.md) — the `gullycore` command: launches, hosted Launchpad and DEX sites, airdrops, splits, locks and `gullycore doctor`
+- [`@gullycore/create-app`](../create-gully-core-app/README.md) — the Gully Core app template: a DEX, a Launchpad or both, on the shared core
+- [`@gullycore/create-hook`](../create-gully-core-hook/README.md) — the hook starter: from a checkout, `node packages/create-gully-core-hook/bin/create-hook.js my-gullycore --template dynamic-fee` (`npx @gullycore/create-hook` once it is on npm)
 
-`@gullylabs/core-sdk`, `core-connect`, `core-widgets`, `core-cli` and `create-core-app` are on npm (`npm view @gullylabs/<name> version`). `@gullylabs/create-core-hook` is not published yet and runs from a checkout.
+`@gullycore/sdk`, `@gullycore/connect`, `@gullycore/widgets`, `@gullycore/cli` and `@gullycore/create-app` are not on npm yet under these names; earlier versions are on npm as `@gullylabs/core-sdk`, `core-connect`, `core-widgets`, `core-cli` and `create-core-app` (`npm view @gullylabs/<name> version`). `@gullycore/create-hook` is not published yet and runs from a checkout.
 
 Website: [gullycore.xyz](https://gullycore.xyz) · Docs: [docs.gullycore.xyz](https://docs.gullycore.xyz)
 

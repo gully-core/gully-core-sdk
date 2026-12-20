@@ -16,7 +16,7 @@
  * the Safe's owners to load and sign. A step that would revert stops the flow and no file is written.
  */
 
-import { doNotQueueHits } from "@gullylabs/core-sdk/safe";
+import { doNotQueueHits } from "@gullycore/sdk/safe";
 import { getAddress, parseEventLogs, type Abi, type Hex } from "viem";
 
 import { ui } from "./brand.js";

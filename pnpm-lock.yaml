@@ -24,7 +24,7 @@ importers:
       '@clack/prompts':
         specifier: ^1.8.1
         version: 1.9.0
-      '@gullylabs/core-sdk':
+      '@gullycore/sdk':
         specifier: workspace:*
         version: link:../sdk
       picocolors:
@@ -44,13 +44,13 @@ importers:
         specifier: ^4.1.11
         version: 4.1.11(@types/node@22.20.5)(vite@6.4.6(@types/node@22.20.5))
     optionalDependencies:
-      '@gullylabs/create-core-app':
+      '@gullycore/create-app':
         specifier: workspace:*
         version: link:../create-gully-core-app
 
   packages/connect:
     dependencies:
-      '@gullylabs/core-sdk':
+      '@gullycore/sdk':
         specifier: workspace:*
         version: link:../sdk
     devDependencies:
@@ -87,7 +87,7 @@ importers:
 
   packages/create-gully-core-app:
     devDependencies:
-      '@gullylabs/core-sdk':
+      '@gullycore/sdk':
         specifier: workspace:*
         version: link:../sdk
       '@types/node':
@@ -130,7 +130,7 @@ importers:
 
   packages/widgets:
     dependencies:
-      '@gullylabs/core-sdk':
+      '@gullycore/sdk':
         specifier: workspace:*
         version: link:../sdk
       '@radix-ui/react-dialog':

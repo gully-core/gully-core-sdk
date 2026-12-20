@@ -15,7 +15,7 @@
  */
 
 import { isAddress, type Address, type Hex } from "viem";
-import { getDeployment, priceFromBinId, priceFromSqrt, type MarketPool, type Trade } from "@gullylabs/core-sdk";
+import { getDeployment, priceFromBinId, priceFromSqrt, type MarketPool, type Trade } from "@gullycore/sdk";
 
 export const BUYS_TAG = "gully-buys";
 
@@ -35,7 +35,7 @@ export function siteFor(_chainId: number): string {
   return "https://app.gullycore.xyz";
 }
 
-/** Gully RPC's keyless project: every Gully Core chain, 25 req/s per visitor, no key. */
+/** Railhaus's keyless project: every Gully Core chain, 25 req/s per visitor, no key. */
 export function keylessRpcFor(chainId: number): string {
   return `https://rpc.gullyrpc.xyz/gullychain/evm/${chainId}`;
 }

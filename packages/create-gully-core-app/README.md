@@ -4,7 +4,9 @@
   <a href="https://github.com/gully-labs/gully-core-sdk">GitHub</a>
 </p>
 
-# @gullylabs/create-core-app
+# @gullycore/create-app
+
+Renamed from `@gullylabs/create-core-app`; earlier versions stay on npm under that name.
 
 The Gully Core app template: scaffold a **DEX, a Launchpad or both** on Gully Core's
 **shared core**. You get a Vite + React front end, one config file
@@ -14,7 +16,7 @@ already runs on the chain you pick. Set the fee wallet, restyle if you want, shi
 MIT, and so is everything it emits.
 
 ```bash
-npm create @gullylabs/core-app@latest my-app -- \
+npm create @gullycore/app@latest my-app -- \
   --chain base \
   --fee-wallet 0xYourTreasury \
   --fee-bps 25 \
@@ -26,14 +28,14 @@ npm run gullycore:verify     # read every configured address back off chain
 npm run dev
 ```
 
-`npx @gullylabs/create-core-app my-app …` does the same thing. The `--` after the
+`npx @gullycore/create-app my-app …` does the same thing. The `--` after the
 directory is npm's: it passes the flags through `npm create` to the scaffolder.
 
 Run it with no flags and it prompts. Add `--yes` and it never will: every option
 has a flag, and anything with no safe default is an error rather than a guess.
 
-The same scaffolder runs as `gullycore init` in `@gullylabs/core-cli`,
-and it is also importable: `import { runCreate } from "@gullylabs/create-core-app"`,
+The same scaffolder runs as `gullycore init` in `@gullycore/cli`,
+and it is also importable: `import { runCreate } from "@gullycore/create-app"`,
 then `await runCreate(["my-app", "--chain", "base", "--yes"])` returns the exit code.
 
 ---
@@ -62,7 +64,7 @@ Everything a tenant changes to go to market is in `gullycore.config.ts`. Restyli
 is a colour edit there — no stylesheet in the template hardcodes a colour, the chart
 kit included.
 
-**What the app does today, all read from chain:** a swap box (`@gullylabs/core-widgets`
+**What the app does today, all read from chain:** a swap box (`@gullycore/widgets`
 `SwapWidget`: pays the native coin straight into a wrapped-native pool, Permit2 by
 signature, every send simulated first, routed fills through Gully Core's router API
 when they pay more, dollar figures under a well only from the chain's native/USD
@@ -80,7 +82,7 @@ Team splits, locks and airdrops (multisend and Merkle drops).
 
 The tenant does **not** deploy `Vault`, `CLPoolManager` or `BinPoolManager`. Their
 pools live in the core Gully Core deploys and verifies on the chosen chain: Base
-(8453), BNB Chain (56), Robinhood Chain (4663), Kinetiq Elysium (99901) or Anubis (6714), as recorded in the `@gullylabs/core-sdk`
+(8453), BNB Chain (56), Robinhood Chain (4663), Kinetiq Elysium (99901) or Anubis (6714), as recorded in the `@gullycore/sdk`
 address book. A chain the book does not record is refused
 by the scaffolder with that list; nothing is "coming soon" that Gully Core has not
 announced.
@@ -188,13 +190,13 @@ charts too; the data colours stay the kit's validated set.
 
 **This package and everything it emits are MIT**, and a tenant may close-source
 their fork. That holds for exactly one reason: the emitted app reaches the
-protocol through the MIT `@gullylabs/core-sdk` and through ABIs, never through GPL
+protocol through the MIT `@gullycore/sdk` and through ABIs, never through GPL
 Solidity. An ABI call is not linking and does not create a derivative work.
 
 | Layer | Licence |
 |---|---|
 | This scaffolder and its template | **MIT** |
-| `@gullylabs/core-sdk`, `/widgets`, `/connect` | MIT, independently authored |
+| `@gullycore/sdk`, `/widgets`, `/connect` | MIT, independently authored |
 | Gully Core core, periphery, router, Gully Core's hooks | **GPL-2.0-or-later** |
 
 > **Never import GPL Solidity, or anything generated from it, into `template/`.**
@@ -240,15 +242,15 @@ marker comment is gone, and `scaffold()` fails loudly if any marker survives.
 | `--yes` | Never prompt. |
 
 The fee ceiling of 100 bps mirrors `MAX_INTEGRATOR_FEE_BPS` in
-`@gullylabs/core-widgets`, which is what actually builds the calldata. If the two
+`@gullycore/widgets`, which is what actually builds the calldata. If the two
 ever disagree, the widget is authoritative.
 
 ---
 
 ## Other Gully Core packages
 
-- `@gullylabs/core-sdk` — TypeScript SDK: pool keys and ids, the hook permission bitmap, typed events, the address book, market reads, the native/USD resolver and the Launchpad builders
-- `@gullylabs/core-cli` — the `gullycore` command: swaps, pools, launches, hosted Launchpad and DEX sites, airdrops, splits, locks and `gullycore doctor`
+- `@gullycore/sdk` — TypeScript SDK: pool keys and ids, the hook permission bitmap, typed events, the address book, market reads, the native/USD resolver and the Launchpad builders
+- `@gullycore/cli` — the `gullycore` command: swaps, pools, launches, hosted Launchpad and DEX sites, airdrops, splits, locks and `gullycore doctor`
 
 Website: [gullycore.xyz](https://gullycore.xyz) · Docs: [docs.gullycore.xyz](https://docs.gullycore.xyz)
 
@@ -276,7 +278,7 @@ example.
 
 Two consequences worth knowing before extending the template:
 
-- **`@gullylabs/core-widgets` exports a `LaunchWidget` that this template does not
+- **`@gullycore/widgets` exports a `LaunchWidget` that this template does not
   use.** It is bound to a *proposed* token-sale interface that no deployed Gully Core
   contract implements. The launch screens here are written against the real
   `LAUNCHPAD_KIT_ABI` instead, and they render a fee schedule rather than a sale

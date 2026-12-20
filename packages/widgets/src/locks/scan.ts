@@ -10,7 +10,7 @@
  */
 
 import type { Address, Hex, PublicClient } from "viem";
-import { findClLpLockerTokenIds } from "@gullylabs/core-sdk/lock";
+import { findClLpLockerTokenIds } from "@gullycore/sdk/lock";
 
 export interface ScanOptions {
   readonly fromBlock: bigint;

@@ -1059,7 +1059,7 @@ const STYLE_ELEMENT_ID = "gullycore-widgets-styles";
  * Injects the stylesheet into the document once.
  *
  * React hosts call this automatically the first time a styled widget mounts.
- * Hosts that bundle CSS themselves can import `@gullylabs/core-widgets/styles.css`
+ * Hosts that bundle CSS themselves can import `@gullycore/widgets/styles.css`
  * instead and never call it.
  */
 export function injectWidgetStyles(target: Document | ShadowRoot | null = globalThis.document ?? null): void {

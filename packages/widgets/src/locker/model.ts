@@ -11,7 +11,7 @@
  */
 
 import { parseUnits, type Address } from "viem";
-import type { FeeGateTerms, PositionLockRecord, TokenLockView, VestingSchedule } from "@gullylabs/core-sdk/lock";
+import type { FeeGateTerms, PositionLockRecord, TokenLockView, VestingSchedule } from "@gullycore/sdk/lock";
 
 /* ------------------------------------------------------------------ inputs --- */
 

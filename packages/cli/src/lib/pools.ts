@@ -14,7 +14,7 @@ import {
   readPoolDirectory,
   type PoolKey,
   type PoolListing,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import { getAddress, type Address, type Hex } from "viem";
 
 import { apiGet } from "./api.js";

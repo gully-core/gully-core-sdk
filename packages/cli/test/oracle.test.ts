@@ -2,9 +2,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { encodeCLPoolParameters, poolKeyToId, type PoolKey } from "@gullylabs/core-sdk";
-import { CAIRN_FEED_ABI, CAIRN_FEED_V2_ABI, PERP_IMPLIED_LABEL, findFeed, listFeeds } from "@gullylabs/core-sdk/cairn";
-import { ORACLE_HOOK_ABI, ORACLE_KIND } from "@gullylabs/core-sdk/vaults";
+import { encodeCLPoolParameters, poolKeyToId, type PoolKey } from "@gullycore/sdk";
+import { CAIRN_FEED_ABI, CAIRN_FEED_V2_ABI, PERP_IMPLIED_LABEL, findFeed, listFeeds } from "@gullycore/sdk/cairn";
+import { ORACLE_HOOK_ABI, ORACLE_KIND } from "@gullycore/sdk/vaults";
 import type { Address, Hex } from "viem";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 

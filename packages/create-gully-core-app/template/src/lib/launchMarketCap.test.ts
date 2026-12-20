@@ -2,7 +2,7 @@
 /* A launch's market cap per pool: spot × supply, dollars only where the quote is native/wrapped
    and the native/USD read answered, nothing for a pool whose price could not be read. */
 import { describe, expect, it } from "vitest";
-import type { LaunchLegV2, LaunchRecordV2, MarketPool, NativeUsdQuote } from "@gullylabs/core-sdk";
+import type { LaunchLegV2, LaunchRecordV2, MarketPool, NativeUsdQuote } from "@gullycore/sdk";
 import type { Hex, PublicClient } from "viem";
 
 import { capFromSpot, capUsd, formatQuoteCap, marketCapText, marketPoolOf, readLaunchMarketCaps } from "./launchMarketCap";

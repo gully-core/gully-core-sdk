@@ -942,7 +942,7 @@ export function requireContract(deployment: GullyCoreDeployment, key: ContractKe
   if (value === null) {
     throw new Error(
       `${key} is not deployed on ${deployment.name} (${deployment.chainId}). ` +
-        "It is recorded as null in @gullylabs/core-sdk deployments, which means " +
+        "It is recorded as null in @gullycore/sdk deployments, which means " +
         "not-yet-deployed — handle its absence rather than substituting an address.",
     );
   }
@@ -1008,7 +1008,7 @@ export function requireLaunchpadV2(deployment: GullyCoreDeployment): { readonly 
   if (missing.length > 0) {
     throw new Error(
       `LaunchpadKitV2 is not deployed on ${deployment.name} (${deployment.chainId}): ${missing.join(", ")} ` +
-        "recorded as null in @gullylabs/core-sdk deployments.",
+        "recorded as null in @gullycore/sdk deployments.",
     );
   }
   return g as { readonly [K in keyof LaunchpadV2Deployment]: Address };

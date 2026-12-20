@@ -13,7 +13,7 @@
  *   useSwapQuote,
  *   useSwapExecute,
  *   validateIntegratorConfig,
- * } from "@gullylabs/core-widgets/headless";
+ * } from "@gullycore/widgets/headless";
  * ```
  *
  * The one thing you do not get to skip by going headless is fee validation:

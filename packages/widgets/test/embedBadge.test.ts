@@ -1,6 +1,6 @@
 import type { Address, Hex } from "viem";
 import { describe, expect, it } from "vitest";
-import { summarizePoolLocks, type CurrencyLockSummary } from "@gullylabs/core-sdk/lock";
+import { summarizePoolLocks, type CurrencyLockSummary } from "@gullycore/sdk/lock";
 
 import { parseLockBadgeAttributes } from "../src/embed/lockBadge.js";
 import { poolEmbedView, tokenEmbedView } from "../src/locks/embedModel.js";

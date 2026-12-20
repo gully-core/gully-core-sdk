@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { requireDeployment, type SolanaRpc } from "@gullylabs/core-sdk/solana";
+import { requireDeployment, type SolanaRpc } from "@gullycore/sdk/solana";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { commandTree } from "../src/commands/completion.js";

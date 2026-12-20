@@ -77,7 +77,7 @@ export async function scaffold(
   if (files.length === 0) {
     throw new ScaffoldError(
       `Copied 0 files out of ${templateDir}. The template is missing or was filtered out; ` +
-        "this is a bug in @gullylabs/create-core-app, not in your input.",
+        "this is a bug in @gullycore/create-app, not in your input.",
     );
   }
 
@@ -100,7 +100,7 @@ export async function scaffold(
     if (leftover.length > 0) {
       throw new ScaffoldError(
         `${relativePath} still contains unresolved placeholders after substitution: ` +
-          `${leftover.join(", ")}. This is a bug in @gullylabs/create-core-app, not in your input.`,
+          `${leftover.join(", ")}. This is a bug in @gullycore/create-app, not in your input.`,
       );
     }
     await writeText(absolute, substituted);

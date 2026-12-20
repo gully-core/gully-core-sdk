@@ -15,8 +15,8 @@ import {
   readPositionApproval,
   readPositionLockContext,
   validatePositionLock,
-} from "@gullylabs/core-sdk/lock";
-import { CL_POSITION_MANAGER_ABI } from "@gullylabs/core-sdk";
+} from "@gullycore/sdk/lock";
+import { CL_POSITION_MANAGER_ABI } from "@gullycore/sdk";
 import { erc721Abi } from "viem";
 
 import { address, args, need, str, utc, when } from "./lib/args.js";

@@ -21,7 +21,7 @@
 
 import { useCallback, useMemo } from "react";
 import type { Address, Hex } from "viem";
-import type { PoolId } from "@gullylabs/core-sdk";
+import type { PoolId } from "@gullycore/sdk";
 import type { LaunchCharges, LaunchInfo } from "../adapters/protocol.js";
 import {
   evaluateLaunchBuy,

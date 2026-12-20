@@ -9,7 +9,7 @@
  * and it being true.
  *
  * The `--gullycore-*` names are also set, because that is the namespace
- * `@gullylabs/core-widgets` themes through. Setting both from one source is what
+ * `@gullycore/widgets` themes through. Setting both from one source is what
  * stops the embedded swap widget looking like a different product from the page
  * around it.
  */

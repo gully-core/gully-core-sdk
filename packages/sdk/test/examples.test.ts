@@ -30,7 +30,7 @@ describe("examples/simple-launch", () => {
       types: ["node"],
       baseUrl: sdkRoot,
       paths: {
-        "@gullylabs/core-sdk/launchpad": [join(sdkRoot, "src", "launchpad", "index.ts")],
+        "@gullycore/sdk/launchpad": [join(sdkRoot, "src", "launchpad", "index.ts")],
         viem: [join(sdkRoot, "node_modules", "viem")],
         "viem/*": [join(sdkRoot, "node_modules", "viem", "*")],
       },

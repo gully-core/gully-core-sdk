@@ -1,10 +1,11 @@
-# Changelog — `@gullylabs/core-sdk`
+# Changelog — `@gullycore/sdk` (was `@gullylabs/core-sdk`)
 
 MIT. Source: <https://github.com/gully-labs/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
 ## Unreleased
 
+- **Renamed:** the package is now `@gullycore/sdk` (was `@gullylabs/core-sdk`), same version line; earlier versions stay on npm under the old name. The prompts use `https://app.gullycore.xyz` as the router API base (was the retired gullychain.xyz/core).
 - **Breaking:** Gully Chain Testnet (485590) is retired and leaves the address book (`GULLYCORE_DEPLOYMENTS`, `GULLYCORE_CHAIN_IDS`), `CHAIN_RPCS` (`gullyTestnet`), `SAFE_CONTRACTS` and `GULLYCORE_ROUTER_CHAINS`; `records/gully-core-485590.json` is removed.
 
 ## 0.6.0 (2026-12-14)

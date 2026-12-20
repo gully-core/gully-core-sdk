@@ -88,7 +88,7 @@ export default defineGullyCoreDex({
      -------------------------------------------------------------------------- */
   chain: {
     /* The chain this app reads and writes. Its core addresses come from the
-       @gullylabs/core-sdk address book — the list of chains is not restated
+       @gullycore/sdk address book — the list of chains is not restated
        here, because a list in a comment is a list that goes stale. Run
        `npm run gullycore:verify` and it prints the chains it knows, with a live
        `eth_getCode` against every address it is about to use.
@@ -151,7 +151,7 @@ export default defineGullyCoreDex({
        `fee` below still lands — it is an action inside the swap plan your
        router executes, so it is yours through either one.
 
-       IT MUST BE THAT ROUTER'S ABI. @gullylabs/core-widgets encodes
+       IT MUST BE THAT ROUTER'S ABI. @gullycore/widgets encodes
        `execute(bytes,bytes[],uint256)` with the Infinity command set, and it
        grants the input token's Permit2 allowance to this address. So this is a
        deployment of Gully Core's UniversalRouter — forking it is allowed, it is
@@ -196,7 +196,7 @@ export default defineGullyCoreDex({
      YOUR FEE — the reason this front end exists.
 
      Taken from the swap OUTPUT, inside the same transaction as the swap, by
-     @gullylabs/core-widgets. Nothing is escrowed, owed, or reconciled later:
+     @gullycore/widgets. Nothing is escrowed, owed, or reconciled later:
      either the fee is paid atomically with the swap or the whole transaction
      reverts.
 
@@ -307,7 +307,7 @@ export default defineGullyCoreDex({
      beside `tokens` and the tokens of every pool on the core. 'gullycore' is
      Gully Core's own list for the chain above (generated from the SDK's address
      book and verified stock registry, published from a separate public
-     repository; see `gullycoreTokenListUrl` in @gullylabs/core-sdk). Add your own
+     repository; see `gullycoreTokenListUrl` in @gullycore/sdk). Add your own
      https:// URLs after it. Order is precedence: the first list to name an
      address wins in the picker. Each list is fetched and schema-checked at
      runtime; one that does not load is named in the picker, never hidden.

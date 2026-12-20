@@ -6,7 +6,7 @@
  * always: a floor that low is not a floor. The same flag is the only way past a price impact above 5%.
  */
 
-import { applySlippage } from "@gullylabs/core-sdk/trading";
+import { applySlippage } from "@gullycore/sdk/trading";
 
 import { EXIT, UserError } from "../util/log.js";
 import { bpsPercent, parsePercentBps } from "./amounts.js";

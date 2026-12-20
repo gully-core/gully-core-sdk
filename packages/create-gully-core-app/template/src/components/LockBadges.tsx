@@ -2,7 +2,7 @@
 /**
  * Lock badges beside pools and launched tokens.
  *
- * TOKENS use `@gullylabs/core-widgets`' `LocksBadge` as it ships: it reads the
+ * TOKENS use `@gullycore/widgets`' `LocksBadge` as it ships: it reads the
  * token's locks in `GullyCoreTokenLock` through the SDK and says exactly that.
  *
  * POOLS use the widgets' own view model (`poolBadgeView`, the same words and
@@ -17,7 +17,7 @@
  * share it shows is time-locked plus permanent, and it says which is which.
  */
 
-import { LocksBadge, formatCountdown, poolBadgeView, useChainClock } from "@gullylabs/core-widgets";
+import { LocksBadge, formatCountdown, poolBadgeView, useChainClock } from "@gullycore/widgets";
 import { useMemo, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import type { Address, Hex } from "viem";

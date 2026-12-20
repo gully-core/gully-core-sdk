@@ -9,7 +9,7 @@
  * holds itself to for on-chain reads.
  */
 
-import { DEFAULT_OPENING_MARKET_CAP_USD, IPFS_GATEWAYS, gullycoreTokenListUrl } from "@gullylabs/core-sdk";
+import { DEFAULT_OPENING_MARKET_CAP_USD, IPFS_GATEWAYS, gullycoreTokenListUrl } from "@gullycore/sdk";
 import { getAddress, isAddress, type Address } from "viem";
 
 import config from "../../gullycore.config";
@@ -33,7 +33,7 @@ export interface UtilityAddresses {
   readonly dropFactory: Address | null;
 }
 
-/** Ceiling `@gullylabs/core-widgets` enforces on an integrator fee. Mirrored, not owned. */
+/** Ceiling `@gullycore/widgets` enforces on an integrator fee. Mirrored, not owned. */
 export const MAX_FEE_BPS = 100;
 
 /**
@@ -64,7 +64,7 @@ export const GULLYCORE_ROUTING_API = "https://app.gullycore.xyz";
 
 /**
  * What the swap box is handed as its `router` (`RouterEndpointConfig` in
- * `@gullylabs/core-widgets`, restated structurally so this module stays free of
+ * `@gullycore/widgets`, restated structurally so this module stays free of
  * React and the widgets). `endpoint` is `undefined` whenever routed fills are
  * off, and `reason` says why in one sentence a screen may render — or `null`
  * when they are on.
@@ -278,7 +278,7 @@ function resolveFee(
       field: "fee.bps",
       severity: "error",
       message:
-        `${bps} bps exceeds the ${MAX_FEE_BPS} bps (1%) ceiling @gullylabs/core-widgets enforces. ` +
+        `${bps} bps exceeds the ${MAX_FEE_BPS} bps (1%) ceiling @gullycore/widgets enforces. ` +
         "That ceiling exists so an embedder cannot quietly take a third of a user's output.",
     });
     return { wallet: ZERO_ADDRESS, bps: 0, mode, active: false };
@@ -427,7 +427,7 @@ export function utilityWarnings(
       severity: "warning",
       message:
         `on, but the SDK address book records no ${names} on ${chainName}, so that page says ` +
-        "\"not deployed\" until Gully Core deploys it there (then bump @gullylabs/core-sdk).",
+        "\"not deployed\" until Gully Core deploys it there (then bump @gullycore/sdk).",
     });
   };
   if (features.splits && utilities.splitFactory === null) missing("splits", "GullyCoreSplitFactory");
@@ -495,7 +495,7 @@ export function resolveExplorer(
  * This refuses early and by name, the same way `resolveFee` refuses a fee share
  * with nowhere to pay it, because every failure here is silent at run time:
  *
- *   * The ZERO address. `@gullylabs/core-widgets` throws on it, but only once a
+ *   * The ZERO address. `@gullycore/widgets` throws on it, but only once a
  *     user has picked a pair and pressed swap — a build-time value should not
  *     wait for that.
  *   * A core address pasted by mistake (the Vault, a pool manager, Permit2, a

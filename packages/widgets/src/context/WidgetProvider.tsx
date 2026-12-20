@@ -132,12 +132,12 @@ export function WidgetProvider(props: WidgetProviderProps): ReactElement {
 
   if (!Number.isInteger(defaultSlippageBps) || defaultSlippageBps < 0) {
     throw new RangeError(
-      `[@gullylabs/core-widgets] defaultSlippageBps must be a non-negative integer: ${defaultSlippageBps}`,
+      `[@gullycore/widgets] defaultSlippageBps must be a non-negative integer: ${defaultSlippageBps}`,
     );
   }
   if (defaultSlippageBps > MAX_SLIPPAGE_BPS) {
     throw new RangeError(
-      `[@gullylabs/core-widgets] defaultSlippageBps ${defaultSlippageBps} exceeds ` +
+      `[@gullycore/widgets] defaultSlippageBps ${defaultSlippageBps} exceeds ` +
         `MAX_SLIPPAGE_BPS (${MAX_SLIPPAGE_BPS})`,
     );
   }
@@ -145,7 +145,7 @@ export function WidgetProvider(props: WidgetProviderProps): ReactElement {
   useEffect(() => {
     for (const warning of resolvedIntegrator.warnings) {
       // eslint-disable-next-line no-console
-      console.warn(`[@gullylabs/core-widgets] ${warning}`);
+      console.warn(`[@gullycore/widgets] ${warning}`);
     }
   }, [resolvedIntegrator]);
 
@@ -172,7 +172,7 @@ export function useWidgetContext(): WidgetContextValue {
   const value = useContext(WidgetContext);
   if (value === null) {
     throw new Error(
-      "[@gullylabs/core-widgets] no WidgetProvider found. Wrap your app (or just the " +
+      "[@gullycore/widgets] no WidgetProvider found. Wrap your app (or just the " +
         "widget) in <WidgetProvider adapter={...} integrator={...}>.",
     );
   }

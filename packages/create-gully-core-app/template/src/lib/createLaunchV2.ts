@@ -51,7 +51,7 @@ import {
   type LaunchParamsV2,
   type LaunchV2Issue,
   type LegParamsV2,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import { encodeFunctionData, type Address, type Hex } from "viem";
 
 import { publicClient } from "./client";

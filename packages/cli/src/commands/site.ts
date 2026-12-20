@@ -29,7 +29,7 @@ import {
   type PadRecord,
   type PadTerms,
   type PadTheme,
-} from "@gullylabs/core-sdk/launchpad";
+} from "@gullycore/sdk/launchpad";
 import { formatUnits, getAddress, isAddress, type Abi, type Address, type Hex } from "viem";
 import { readFileSync } from "node:fs";
 
@@ -261,7 +261,7 @@ function brandRows(brand: PadBrand | null): Array<readonly [string, string]> {
 
 function siteUrl(ctx: ChainContext, pad: Address): string | null {
   if (ctx.overrideSource !== null || ctx.deployment === null) return null;
-  return `${ctx.deployment.isMainnet ? "https://gullychain.xyz/core" : "https://gullychain.xyz/core"}/p/${pad}`;
+  return `https://app.gullycore.xyz/p/${pad}`;
 }
 
 /* ------------------------------------------------------------- stepper */

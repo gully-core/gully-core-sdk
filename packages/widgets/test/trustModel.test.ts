@@ -1,6 +1,6 @@
 import type { Address, Hex } from "viem";
 import { describe, expect, it } from "vitest";
-import type { PoolTrust, TokenTrust } from "@gullylabs/core-sdk/trust";
+import type { PoolTrust, TokenTrust } from "@gullycore/sdk/trust";
 
 import { tokenTrustView } from "../src/trust/model.js";
 

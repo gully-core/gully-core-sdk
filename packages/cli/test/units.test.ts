@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { bpsPercent, decimalToRawFloor, formatSignificant, formatUnitsTrim, humanSeconds, parsePercentBps, parseUnitsExact, pipsPercent } from "../src/lib/amounts.js";
 import { mergeDeployment, parseChain, requireFeature, resolveChain } from "../src/lib/chain.js";
-import { getDeployment } from "@gullylabs/core-sdk";
+import { getDeployment } from "@gullycore/sdk";
 import { parsePayees } from "../src/commands/utilities.js";
 
 describe("amounts", () => {

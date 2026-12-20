@@ -20,7 +20,7 @@
  * beneficiary, claim to the split's address).
  */
 
-import { readLaunchAllocation } from "@gullylabs/core-sdk";
+import { readLaunchAllocation } from "@gullycore/sdk";
 import {
   GULLYCORE_TOKEN_LOCK_ABI,
   buildErc20Approve,
@@ -28,7 +28,7 @@ import {
   readChainNow,
   readErc20Allowance,
   validateTokenLock,
-} from "@gullylabs/core-sdk/lock";
+} from "@gullycore/sdk/lock";
 import { useMemo, useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { decodeEventLog, erc20Abi, formatUnits, parseUnits, type Abi, type Address, type Hex } from "viem";

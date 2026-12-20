@@ -22,8 +22,8 @@ import {
   sortCurrencies,
   binIdFromRawPrice,
   type PoolKey,
-} from "@gullylabs/core-sdk";
-import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI } from "@gullylabs/core-sdk/trading";
+} from "@gullycore/sdk";
+import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI } from "@gullycore/sdk/trading";
 import { encodeFunctionData, getAddress, isAddress, isAddressEqual, parseAbi, type Abi, type Address, type Hex } from "viem";
 
 import { API_FLAGS, apiBase } from "../lib/api.js";

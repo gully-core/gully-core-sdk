@@ -8,7 +8,7 @@
 
 import { describe, expect, it } from "vitest";
 import { decodeAbiParameters } from "viem";
-import { createCLPoolKey, NATIVE_CURRENCY } from "@gullylabs/core-sdk";
+import { createCLPoolKey, NATIVE_CURRENCY } from "@gullycore/sdk";
 import { ACTIONS, BIN_DISTRIBUTION_SCALE, MSG_SENDER, POSITION_MANAGER_ABI } from "../src/callpath/constants.js";
 import { buildCLMintCall } from "../src/callpath/liquidity.js";
 import { buildUniformBinDistribution } from "../src/adapters/binDistribution.js";

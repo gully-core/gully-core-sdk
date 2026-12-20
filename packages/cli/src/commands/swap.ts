@@ -12,9 +12,9 @@
  * shown before anything is signed, exact-amount approvals built locally, and a simulation of the exact bytes.
  */
 
-import { approvalsOf, verifySwapCalldata, type RouterApproval, type RouterQuote } from "@gullylabs/core-sdk/router";
-import { UNIVERSAL_ROUTER_ABI, applySlippage, quoteBinExactInputSingle, quoteExactInputSingle } from "@gullylabs/core-sdk/trading";
-import { buildErc20Approve } from "@gullylabs/core-sdk/lock";
+import { approvalsOf, verifySwapCalldata, type RouterApproval, type RouterQuote } from "@gullycore/sdk/router";
+import { UNIVERSAL_ROUTER_ABI, applySlippage, quoteBinExactInputSingle, quoteExactInputSingle } from "@gullycore/sdk/trading";
+import { buildErc20Approve } from "@gullycore/sdk/lock";
 import { erc20Abi, getAddress, isAddress, isAddressEqual, type Abi, type Address } from "viem";
 
 import { API_FLAGS, apiBase, routerClient, routerFailure } from "../lib/api.js";

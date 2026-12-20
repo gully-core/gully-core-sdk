@@ -67,7 +67,7 @@ const COMMANDS = [
   ["airdrop", "build, create, verify and claim Merkle airdrops"],
   ["multisend", "send to many addresses from a CSV"],
   ["split", "create a Team split"],
-  ["init", "scaffold a Gully Core app: DEX, Launchpad or both (@gullylabs/create-core-app)"],
+  ["init", "scaffold a Gully Core app: DEX, Launchpad or both (@gullycore/create-app)"],
   ["new", "scaffold a hook project"],
   ["devnet", "run a local node with the whole protocol deployed"],
   ["bitmap", "encode, decode and explain hook permission bitmaps"],

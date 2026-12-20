@@ -1,10 +1,10 @@
 /* ============================================================================
-   @gullylabs/core-connect — component styles.
+   @gullycore/connect — component styles.
 
    Import once, near the app's other global sheets:
 
      import '@rainbow-me/rainbowkit/styles.css'
-     import '@gullylabs/core-connect/styles.css'
+     import '@gullycore/connect/styles.css'
 
    RainbowKit's sheet must come FIRST. Ours only ever adds rules; it never
    depends on cascade order against RainbowKit except for the optional modal

@@ -22,7 +22,7 @@
  * and returns focus to the button.
  */
 
-import { GullyCoreConnectButton } from "@gullylabs/core-connect";
+import { GullyCoreConnectButton } from "@gullycore/connect";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 

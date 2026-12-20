@@ -45,7 +45,7 @@ function parseJsonAttribute<T>(value: string | null, label: string): T | null {
     return JSON.parse(value) as T;
   } catch (cause: unknown) {
     throw new Error(
-      `[@gullylabs/core-widgets] the ${label} attribute is not valid JSON: ${String(cause)}`,
+      `[@gullycore/widgets] the ${label} attribute is not valid JSON: ${String(cause)}`,
     );
   }
 }

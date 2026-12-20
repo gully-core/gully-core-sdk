@@ -2,7 +2,7 @@
 /**
  * Which chain, which addresses, which RPC.
  *
- * Every address comes from `@gullylabs/core-sdk`'s address book. The CLI hardcodes none. Two overrides
+ * Every address comes from `@gullycore/sdk`'s address book. The CLI hardcodes none. Two overrides
  * exist, both the user's own, both announced on every screen that uses them:
  *
  *   --rpc <url>            or GULLYCORE_RPC_<chainId>              (the SDK's own env name)
@@ -26,7 +26,7 @@ import {
   getDeployment,
   gullycoreTransport,
   type GullyCoreDeployment,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import { createPublicClient, defineChain, fallback, http, type Address, type Chain, type PublicClient, type Transport } from "viem";
 
 import { loadConfig } from "./config.js";

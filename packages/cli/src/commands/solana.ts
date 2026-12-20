@@ -16,7 +16,7 @@
 import {
   SOLANA_LAUNCH_LIMITS, SOLANA_LAUNCH_TYPES, createSolanaRpc, explorerAddressUrl, isSolanaAddress, listDistributors, listLaunches, listLaunchpads, listLocks, listSplits,
   readChainFeeTerms, readKitSettings, requireDeployment, solanaLaunchTypeName, type GullyCoreSolanaDeployment, type SolanaRpc,
-} from "@gullylabs/core-sdk/solana";
+} from "@gullycore/sdk/solana";
 
 import { ui } from "../lib/brand.js";
 import { helpText, parseCommand, type CommandSpec } from "../lib/command.js";

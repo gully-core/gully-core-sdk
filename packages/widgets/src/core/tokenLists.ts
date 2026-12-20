@@ -13,7 +13,7 @@ import {
   stockExtensionOf,
   type MergedTokenList,
   type TokenList,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import { isAddress, type Address } from "viem";
 import type { TokenInfo } from "../adapters/protocol.js";
 

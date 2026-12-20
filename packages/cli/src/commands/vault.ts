@@ -14,9 +14,9 @@
  * sender and the salt, so the same command run twice with the same `--salt` cannot make two vaults.
  */
 
-import { poolKeyToId, readCLPoolKeyParameters } from "@gullylabs/core-sdk";
-import { buildErc20Approve, readErc20Allowance } from "@gullylabs/core-sdk/lock";
-import { formatUsdAmount, resolveNativeUsd } from "@gullylabs/core-sdk";
+import { poolKeyToId, readCLPoolKeyParameters } from "@gullycore/sdk";
+import { buildErc20Approve, readErc20Allowance } from "@gullycore/sdk/lock";
+import { formatUsdAmount, resolveNativeUsd } from "@gullycore/sdk";
 import {
   MANAGED_VAULT_ABI,
   VAULT_FACTORY_ABI,
@@ -48,7 +48,7 @@ import {
   withSlippage,
   type VaultConfig,
   type VaultState,
-} from "@gullylabs/core-sdk/vaults";
+} from "@gullycore/sdk/vaults";
 import { randomBytes } from "node:crypto";
 import { erc20Abi, getAddress, isAddress, type Abi, type Address, type Hex } from "viem";
 

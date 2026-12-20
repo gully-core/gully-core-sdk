@@ -17,7 +17,7 @@
  *   theme    `dark` (default) | `light` | `auto`
  *   step     dollars per emoji (default 10), emoji (default 🟢), min (dollars; smaller trades hidden)
  *   limit    alerts kept (feed 10, strip 12); corner (toast: bottom-right …)
- *   rpc      an RPC URL instead of Gully RPC's keyless project; api, site overrides
+ *   rpc      an RPC URL instead of Railhaus's keyless project; api, site overrides
  *
  * Renders plain DOM into a shadow root; every colour is a `--gully-buys-*`
  * custom property a host may override. Animations stop under

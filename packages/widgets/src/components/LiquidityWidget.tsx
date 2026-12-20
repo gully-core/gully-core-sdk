@@ -27,7 +27,7 @@ import {
 import { useAccount, usePoolState, usePools } from "../hooks/useTokens.js";
 import { binStepOf, tickSpacingOf } from "../core/pool.js";
 import { bumpOnConfirmed, reconcileSelection, withdrawablePositions } from "../core/liquidityRefresh.js";
-import { isDynamicLPFee } from "@gullylabs/core-sdk";
+import { isDynamicLPFee } from "@gullycore/sdk";
 import {
   ActionButton,
   AmountField,
