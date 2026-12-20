@@ -5,7 +5,7 @@
    Two cases (2026-11-05):
 
      GULLY TERMS     a Launchpad the Gully governance Safe has designated AND that
-                     has opted in itself (kre8 on Gully Chain). The release 2 rules:
+                     has opted in itself (kre8). The release 2 rules:
                      the 1% trade fee split 50/50 with Gully, 10% of the creator
                      tax, the launch fee, and NO core protocol fee on the pool.
      OUTSIDE TERMS   every other Launchpad, DEX and builder, and a launch made
@@ -18,7 +18,7 @@
    Both keep the 1% minimum trade fee and the fixed 1,000,000,000 supply.
 
    THE RULE IS NOT EVERY CHAIN. Outside terms need kit release 3 and the fee
-   controller V5 (live on Gully Chain Testnet since 2026-11-06). A chain still on
+   controller V5 (live on testnet 485590 since 2026-11-06). A chain still on
    release 2 charges EVERY launch the Gully terms, whoever's Launchpad it was
    made on. So this module keeps the two
    apart: `FEE_TERMS` and `feeTermsTable` state the rule, and `readChainFeeTerms`

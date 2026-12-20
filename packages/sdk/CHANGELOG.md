@@ -3,10 +3,14 @@
 MIT. Source: <https://github.com/gully-core/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
+## 0.6.1 (2026-12-20)
+
+- Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
+
 ## Unreleased
 
-- **Renamed:** the package is now `@gullycore/sdk` (was `@gullylabs/core-sdk`), same version line; earlier versions stay on npm under the old name. The prompts use `https://app.gullycore.xyz` as the router API base (was the retired gullychain.xyz/core).
-- **Breaking:** Gully Chain Testnet (485590) is retired and leaves the address book (`GULLYCORE_DEPLOYMENTS`, `GULLYCORE_CHAIN_IDS`), `CHAIN_RPCS` (`gullyTestnet`), `SAFE_CONTRACTS` and `GULLYCORE_ROUTER_CHAINS`; `records/gully-core-485590.json` is removed.
+- **Renamed:** the package is now `@gullycore/sdk` (was `@gullylabs/core-sdk`), same version line; earlier versions stay on npm under the old name. The prompts use `https://app.gullycore.xyz` as the router API base (was a retired host).
+- **Breaking:** Testnet 485590 is retired and leaves the address book (`GULLYCORE_DEPLOYMENTS`, `GULLYCORE_CHAIN_IDS`), `CHAIN_RPCS` (`gullyTestnet`), `SAFE_CONTRACTS` and `GULLYCORE_ROUTER_CHAINS`; `records/gully-core-485590.json` is removed.
 
 ## 0.6.0 (2026-12-14)
 
@@ -92,7 +96,7 @@ A minor release: a new subpath and new helpers, nothing removed or renamed.
 ## 0.3.0 (2026-11-11)
 
 - **Every live Gully Core chain in the address book:** Anubis (6714), Robinhood Chain (4663), Base (8453),
-  BNB Chain (56), Kinetiq Elysium (99901) and Gully Chain Testnet (485590), generated from the public
+  BNB Chain (56), Kinetiq Elysium (99901) and the retired testnet (485590), generated from the public
   deployment records of gully-core/gully-core (`records/gully-core-<id>.json` are byte copies of its
   `deployments/<id>.json`).
 - **CommonJS build** beside the ESM build (`require("@gullylabs/core-sdk")`), each with its own types.
@@ -103,7 +107,7 @@ A minor release: a new subpath and new helpers, nothing removed or renamed.
 ## Before 0.3.0 (unreleased)
 
 - **Anubis (6714) in the address book**, generated from its deployment record by
-  `scripts/generate-deployments.mjs`. Gully Chain Testnet is checked against its record.
+  `scripts/generate-deployments.mjs`. Testnet 485590 is checked against its record.
 - `nativeValueAllowed`, `defaultQuote`, `assertNativeValue`, `multicall3For`. A launch that quotes in native on
   a gas-only chain is an error issue from `buildLaunchV2` and `buildLaunchAndBuyV2`.
 - `LOG_RANGE_LIMITS` carries Anubis (5,000 blocks).
@@ -157,7 +161,7 @@ First release on npm as `@gullylabs/core-sdk`.
 
 ## Unreleased: release 3
 
-- **Gully Chain Testnet is on launch kit release 3 and fee controller V5.** A launch through an outside
+- **Testnet 485590 is on launch kit release 3 and fee controller V5.** A launch through an outside
   Launchpad, or with no Launchpad, restates a zero protocol share and pays Gully no launch fee and no share
   of the fee or tax; the pool pays the flat 0.30%. `readLaunchValue` answers `terms`, and `readKitV2Limits`
   applies them to `rules`, `tax` and `feeSplit`.

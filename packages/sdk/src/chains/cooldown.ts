@@ -7,7 +7,7 @@ import { HttpRequestError, TimeoutError, http, type HttpTransportConfig, type Tr
  * rate-limiting (429), down (5xx) or unreachable, every read in the app pays one failed request to
  * it before reaching a provider that answers — and a page's burst of reads plus a block poller turns
  * one struggling gateway into a request storm against it, which only deepens the rate limit. Measured
- * on gullychain.xyz's /app (2026-09-25): with the first Sepolia endpoint answering 429, every
+ * on the retired testnet's app (2026-09-25): with the first Sepolia endpoint answering 429, every
  * request went to it first, doubling the page's traffic for as long as the tab stayed open; with every
  * endpoint down, the page kept sending ~15 requests per 10 s forever.
  *

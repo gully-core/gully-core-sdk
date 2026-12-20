@@ -1,12 +1,12 @@
 {
   "name": "@gullycore/sdk",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "MIT TypeScript SDK for Gully Core on Anubis, Robinhood Chain, Base, BNB Chain and Kinetiq Elysium: the deployed contract address book, pool key/id derivation, hook permission bitmaps, typed events, quotes and the Gully Core registry. Build hooks without importing GPL Solidity.",
   "license": "MIT",
   "homepage": "https://docs.gullycore.xyz",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gully-labs/gully-core-sdk.git",
+    "url": "git+https://github.com/gully-core/gully-core-sdk.git",
     "directory": "packages/sdk"
   },
   "bugs": {
@@ -228,14 +228,15 @@
     "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"require('node:fs').writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }) + String.fromCharCode(10))\"",
     "build:generate": "npm run generate && npm run build:ci",
     "build:ci": "tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"require('node:fs').writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }) + String.fromCharCode(10))\"",
-    "prepack": "npm run clean && npm run build:ci",
+    "prepack": "npm run clean && npm run build:ci && node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
     "prepublishOnly": "npm run generate:check && npm run build && npm test",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "generate:nativefeeds": "node scripts/generate-native-feeds.mjs",
-    "sync-check": "node scripts/sync-check.mjs"
+    "sync-check": "node scripts/sync-check.mjs",
+    "domain-sweep": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
   },
   "keywords": [
     "gullycore",

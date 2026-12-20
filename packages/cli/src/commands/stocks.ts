@@ -8,7 +8,7 @@
  * check's verdict, the fee and the venues.
  *
  * QUOTE ONLY ON EVERY MAINNET. `stocks swap` builds a transaction only on a test network in STOCK_TRADE_CHAINS (none
- * since Gully Chain Testnet 485590 was retired; the next testnet joins when it exists): on any other chain it refuses HERE, before one request is made, whatever the API would answer. The API
+ * since testnet 485590 was retired; the next testnet joins when it exists): on any other chain it refuses HERE, before one request is made, whatever the API would answer. The API
  * refuses a mainnet too (403 STOCK_TRADING_OFF); this file does not rely on that.
  *
  * On the test network nothing from the API is signed on trust. The target must be a Gully Core router from the
@@ -40,7 +40,7 @@ import { approvalsFrom } from "./swap.js";
 
 /** The chains the stock router quotes on. */
 export const STOCK_QUOTE_CHAINS: readonly number[] = [4663, 8453, 56];
-/** The test networks a stock swap may be built on. Never a mainnet. Empty since Gully Chain Testnet (485590) was retired. */
+/** The test networks a stock swap may be built on. Never a mainnet. Empty since testnet 485590 was retired. */
 export const STOCK_TRADE_CHAINS: readonly number[] = [];
 /** The API's own ceiling on a stock trade's slippage. */
 const STOCK_MAX_SLIPPAGE_BPS = 1_000;

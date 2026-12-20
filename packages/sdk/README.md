@@ -481,7 +481,7 @@ Kinetiq Elysium 99901: 4 crypto feeds (ETH, BTC, USDC, HYPE / USD) and 12 stock 
 import { createPublicClient, http } from "viem";
 import { listFeeds, readFeed, readFeedFlagged, readUpdateFee } from "@gullycore/sdk/cairn";
 
-const client = createPublicClient({ transport: http("https://rpc.gullyrpc.xyz/gullychain/evm/99901") });
+const client = createPublicClient({ transport: http("https://rpc.railhaus.xyz/gullychain/evm/99901") });
 
 listFeeds();                         // 16 feeds; listFeeds({ kind: "stock-perp" }) for the 12 stock feeds
 const eth = await readFeed({ client, feed: "eth-usd" });
