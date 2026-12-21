@@ -48,7 +48,16 @@ export function TokenLogo(props: { readonly token: TokenInfo | null; readonly si
   if (src !== null && failed !== src) {
     return <img className="gullycore-token-logo" src={src} alt="" width={size} height={size} referrerPolicy="no-referrer" onError={() => setFailed(src)} />;
   }
-  const label = (t?.symbol ?? "?").slice(0, 4).toUpperCase();
+  /* No token picked yet ("Select"): an empty slot drawn as a mark, not a "?" monogram posing as a token. */
+  if (t === null) {
+    return (
+      <svg className="gullycore-token-logo gullycore-token-logo--empty" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.55" />
+        <path d="M12 8v8M8 12h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
+      </svg>
+    );
+  }
+  const label = t.symbol.slice(0, 4).toUpperCase();
   return (
     <span
       className="gullycore-token-logo gullycore-token-logo--initials"

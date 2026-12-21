@@ -66,6 +66,7 @@ import {
 } from "../locker/model.js";
 import { formatLockAmount, formatLockBps, formatUtc, releaseSchedule, vestedBps } from "../locks/model.js";
 import { ScheduleSpark } from "./lockCharts.js";
+import { CtaIcon } from "./primitives.js";
 import { injectWidgetStyles } from "../styles/css.js";
 
 export interface LockerWidgetProps {
@@ -235,6 +236,7 @@ function PositionTab(p: { props: LockerWidgetProps; account: Address | null; wal
       <FeeBox terms={p.fee} native={p.props.native ?? DEFAULT_NATIVE} />
       <p className="gullycore-note">Until the unlock date nobody can remove the liquidity or move the NFT. The lock owner keeps collecting its swap fees and withdraws after the date. A lock can be extended, never shortened.</p>
       <button type="button" className="gullycore-cta" disabled={!ready} onClick={go}>
+        <CtaIcon name="lock" />
         {plan.length > 1 ? "Approve and lock" : "Lock position"}
       </button>
       <Progress state={runner.state} explorerTxUrl={p.props.explorerTxUrl} />
@@ -578,7 +580,7 @@ export function LockerWidget(props: LockerWidgetProps): ReactElement {
         </p>
       ) : (
         <>
-          <div className="gullycore-locker__tabs" role="tablist">
+          <div className="gullycore-locker__tabs" role="tablist" data-no-icon="value choice: what to lock">
             {tabs.map((t) => (
               <button key={t.key} type="button" role="tab" className="gullycore-locker__tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}>
                 {t.label}
@@ -587,6 +589,7 @@ export function LockerWidget(props: LockerWidgetProps): ReactElement {
           </div>
           {account === null ? (
             <button type="button" className="gullycore-cta" disabled={connect === undefined} onClick={connect}>
+              <CtaIcon name="wallet" />
               Connect wallet
             </button>
           ) : (

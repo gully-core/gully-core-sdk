@@ -9,22 +9,38 @@
  * through its `PERMIT2_PERMIT` command, first in the swap's own command list. So the grant costs a
  * signature (no gas, no transaction) and rides in the swap.
  *
- * What is signed is exactly what the transaction step used to grant: the router as spender, the input
- * token, `MAX_UINT160`, expiring in 30 days, at Permit2's current nonce for (owner, token, router). The
- * router passes `msg.sender` to Permit2 as the owner, so only the signer's own transaction can use it. The
- * SDK's `verifySwapCalldata` accepts the command only first, only for `tokenIn`, only to the router the
- * transaction is addressed to, and for at least `amountIn`.
+ * NO STANDING APPROVALS (owner, 2026-12-08: "no days"). What is signed is the grant for THIS swap and
+ * nothing wider: the router as spender, the input token, the swap's exact input amount, lapsing with the
+ * swap's own deadline (never more than an hour ahead), at Permit2's current nonce for (owner, token,
+ * router). The router passes `msg.sender` to Permit2 as the owner, so only the signer's own transaction
+ * can use it. The SDK's `verifySwapCalldata` accepts the command only first, only for `tokenIn`, only to
+ * the router the transaction is addressed to, and for at least `amountIn`.
  *
- * The one-time `token.approve(Permit2)` stays a transaction (an ERC-20 with no EIP-2612 has no other way),
- * at the maximum, so it is asked once per token per wallet.
+ * The `token.approve(Permit2)` stays a transaction (an ERC-20 with no EIP-2612 has no other way), for the
+ * exact amount too: the swap pulls all of it, so nothing is left approved afterwards. A wallet that takes
+ * an atomic batch (EIP-5792) confirms the approval and the swap as one.
  */
 
 import { encodeAbiParameters, type Address, type Hex } from "viem";
 
-/** Permit2's `uint160` ceiling: the same grant `Permit2.approve(token, router, MAX_UINT160, …)` made. */
-export const PERMIT_MAX_AMOUNT = (1n << 160n) - 1n;
-/** How long the granted allowance lasts (Permit2 `expiration`). */
-export const PERMIT_EXPIRATION_SECONDS = 30 * 24 * 60 * 60;
+/** Permit2's `uint160` ceiling: an amount above it cannot be granted (and is never asked for). */
+export const PERMIT_AMOUNT_CEILING = (1n << 160n) - 1n;
+/** The longest a swap's allowance may live: it lapses with the swap's deadline, capped at this. */
+export const APPROVAL_MAX_LIFETIME_SECONDS = 60 * 60;
+/** The lifetime used when the caller names no deadline (the default swap deadline window). */
+export const APPROVAL_DEFAULT_LIFETIME_SECONDS = 20 * 60;
+
+/**
+ * When an allowance granted for a swap lapses (unix seconds): the swap's `deadline`, never later than
+ * `APPROVAL_MAX_LIFETIME_SECONDS` after `nowSeconds`; with no deadline, the default window. Always after
+ * `nowSeconds`, so the grant is usable by the transaction it rides with.
+ */
+export function approvalExpiration(nowSeconds: number, deadline?: bigint | number): number {
+  const cap = nowSeconds + APPROVAL_MAX_LIFETIME_SECONDS;
+  const wanted = deadline === undefined ? nowSeconds + APPROVAL_DEFAULT_LIFETIME_SECONDS : Number(deadline);
+  const floor = nowSeconds + 1;
+  return Math.min(cap, Math.max(floor, wanted));
+}
 /** How long the signature itself may be used (Permit2 `sigDeadline`). */
 export const PERMIT_SIG_DEADLINE_SECONDS = 30 * 60;
 
@@ -39,10 +55,21 @@ export interface SignedPermit {
   readonly signature: Hex;
 }
 
-/** The permit a swap of `token` through `spender` asks the wallet to sign, at Permit2's `nonce`. */
-export function buildPermitSingle(o: { readonly token: Address; readonly spender: Address; readonly nonce: number; readonly nowSeconds: number }): PermitSingle {
+/**
+ * The permit a swap of `amount` of `token` through `spender` asks the wallet to sign, at Permit2's `nonce`:
+ * the exact amount, lapsing with the swap (`deadline`, at most an hour ahead).
+ */
+export function buildPermitSingle(o: {
+  readonly token: Address;
+  readonly spender: Address;
+  readonly amount: bigint;
+  readonly nonce: number;
+  readonly nowSeconds: number;
+  readonly deadline?: bigint | number;
+}): PermitSingle {
+  if (o.amount <= 0n || o.amount > PERMIT_AMOUNT_CEILING) throw new Error("a Permit2 grant is for the swap's exact input amount (above zero, within uint160)");
   return {
-    details: { token: o.token, amount: PERMIT_MAX_AMOUNT, expiration: o.nowSeconds + PERMIT_EXPIRATION_SECONDS, nonce: o.nonce },
+    details: { token: o.token, amount: o.amount, expiration: approvalExpiration(o.nowSeconds, o.deadline), nonce: o.nonce },
     spender: o.spender,
     sigDeadline: BigInt(o.nowSeconds + PERMIT_SIG_DEADLINE_SECONDS),
   };

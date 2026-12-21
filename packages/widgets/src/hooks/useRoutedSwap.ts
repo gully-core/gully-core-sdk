@@ -18,12 +18,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Address, Hex } from "viem";
 import type { TokenInfo } from "../adapters/protocol.js";
-import { WalletNotConnectedError } from "../adapters/protocol.js";
+import { BatchUnavailableError, WalletNotConnectedError } from "../adapters/protocol.js";
 import { useWidgetContext } from "../context/WidgetProvider.js";
 import {
   buildRoutedSwap,
   chooseRoute,
-  fetchRoutedQuote,
+  fetchRoutedQuoteDetailed,
   fetchRouterSources,
   routedMinReceived,
   isTransientRouterError,
@@ -31,6 +31,7 @@ import {
   ROUTED_NATIVE,
   simulateRoutedSwap,
   type RouteChoice,
+  type RouteComparison,
   type RoutedQuote,
   type RouterEndpointConfig,
 } from "../core/routed.js";
@@ -64,6 +65,8 @@ export interface UseRoutedQuoteResult {
   readonly choice: RouteChoice;
   /** Floor for the routed fill, from the fee-net output. `null` on the Gully Core path. */
   readonly minReceived: bigint | null;
+  /** Every venue the router quoted for THIS request, read off the same answer; `null` until one is in. Display only. */
+  readonly comparison: RouteComparison | null;
   refetch(): void;
 }
 
@@ -75,7 +78,7 @@ function tokenAddress(t: TokenInfo): Address {
 export function useRoutedQuote(p: UseRoutedQuoteParams): UseRoutedQuoteResult {
   const { chain } = useWidgetContext();
   const chainId = chain.chainId;
-  const [state, setState] = useState<{ key: string; status: RoutedStatus; quote: RoutedQuote | null }>({ key: "", status: "idle", quote: null });
+  const [state, setState] = useState<{ key: string; status: RoutedStatus; quote: RoutedQuote | null; comparison: RouteComparison | null }>({ key: "", status: "idle", quote: null, comparison: null });
   const [tick, setTick] = useState(0);
   const names = useRef<{ key: string; map: ReadonlyMap<string, string> } | null>(null);
   const blockedUntil = useRef(0);
@@ -91,20 +94,20 @@ export function useRoutedQuote(p: UseRoutedQuoteParams): UseRoutedQuoteResult {
   useEffect(() => {
     if (key === "" || p.router === undefined || p.tokenIn === null || p.tokenOut === null || p.amountIn === null) return;
     if (Date.now() < blockedUntil.current) {
-      setState({ key, status: "unavailable", quote: null });
+      setState({ key, status: "unavailable", quote: null, comparison: null });
       return;
     }
     const router = p.router;
     const ctl = new AbortController();
     const req = { chainId, tokenIn: tokenAddress(p.tokenIn), tokenOut: tokenAddress(p.tokenOut), amountIn: p.amountIn, slippageBps: p.slippageBps };
-    setState((s) => (s.key === key ? s : { key, status: "loading", quote: null }));
+    setState((s) => (s.key === key ? s : { key, status: "loading", quote: null, comparison: null }));
     (async () => {
       const nk = `${router.baseUrl}|${chainId}|${router.fillRouter}`;
       if (names.current === null || names.current.key !== nk) names.current = { key: nk, map: await fetchRouterSources(router, chainId, ctl.signal) };
-      return fetchRoutedQuote(router, req, names.current.map, ctl.signal);
+      return fetchRoutedQuoteDetailed(router, req, names.current.map, ctl.signal);
     })()
-      .then((q) => {
-        if (!ctl.signal.aborted) setState({ key, status: q === null ? "none" : "ready", quote: q });
+      .then(({ quote: q, comparison }) => {
+        if (!ctl.signal.aborted) setState({ key, status: q === null ? "none" : "ready", quote: q, comparison });
       })
       .catch((err: unknown) => {
         if (ctl.signal.aborted) return;
@@ -120,7 +123,7 @@ export function useRoutedQuote(p: UseRoutedQuoteParams): UseRoutedQuoteResult {
           }, TRANSIENT_RETRY_MS);
           return;
         }
-        setState({ key, status: "unavailable", quote: null });
+        setState({ key, status: "unavailable", quote: null, comparison: null });
       });
     return () => ctl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the request, not the objects
@@ -135,12 +138,12 @@ export function useRoutedQuote(p: UseRoutedQuoteParams): UseRoutedQuoteResult {
   const refetch = useCallback(() => setTick((t) => t + 1), []);
 
   return useMemo(() => {
-    if (!active) return { status: "off" as const, quote: null, choice: { kind: "gullycore" as const }, minReceived: null, refetch };
-    if (key === "" || state.key !== key) return { status: key === "" ? ("idle" as const) : ("loading" as const), quote: null, choice: { kind: "gullycore" as const }, minReceived: null, refetch };
+    if (!active) return { status: "off" as const, quote: null, choice: { kind: "gullycore" as const }, minReceived: null, comparison: null, refetch };
+    if (key === "" || state.key !== key) return { status: key === "" ? ("idle" as const) : ("loading" as const), quote: null, choice: { kind: "gullycore" as const }, minReceived: null, comparison: null, refetch };
     // Only a quote for THIS request, and only once the Gully Core side has settled, is ever compared.
     const choice: RouteChoice = p.gullycoreNetOut === undefined ? { kind: "gullycore" } : chooseRoute(p.gullycoreNetOut, state.quote);
     const minReceived = choice.kind === "routed" ? routedMinReceived(choice.quote, p.slippageBps) : null;
-    return { status: state.status, quote: state.quote, choice, minReceived, refetch };
+    return { status: state.status, quote: state.quote, choice, minReceived, comparison: state.comparison, refetch };
   }, [active, key, state, p.gullycoreNetOut, p.slippageBps, refetch]);
 }
 
@@ -218,7 +221,30 @@ export function useRoutedExecute(p: {
         recipient: p.recipient ?? account,
         amountOutMinimum: p.minReceived,
       };
-      let built = await buildRoutedSwap(p.router, req, q.feeBps);
+      /* A wallet that confirms several calls at once (EIP-5792): the exact approval and the fill as ONE confirmation,
+         simulated together by the API from this account and again by the host before the wallet sees them. */
+      const canBatch = adapter.sendBatch !== undefined && (await adapter.supportsAtomicBatch?.()) === true;
+      let built = await buildRoutedSwap(p.router, canBatch ? { ...req, batch: true } : req, q.feeBps);
+      if (built.kind === "batch") {
+        setStep("awaiting-signature");
+        try {
+          const hash = await adapter.sendBatch!([
+            { to: built.approval.to, data: built.approval.data, value: 0n, summary: "Approve the exact amount for this routed swap", source: "live" },
+            { to: built.swap.tx.to, data: built.swap.tx.data, value: built.swap.tx.value, summary: `Routed swap via ${q.venueName} (routing fee ${q.feeBps / 100}%)`, source: "live" },
+          ]);
+          setTxHash(hash);
+          setStep("pending");
+          const outcome = await adapter.waitForTransaction(hash);
+          if (outcome.status === "reverted") throw new Error(`The swap was mined but reverted (${hash}).`);
+          setStep("success");
+          p.onSuccess?.(hash);
+          return;
+        } catch (cause) {
+          if (!(cause instanceof BatchUnavailableError)) throw cause;
+          // Not as a batch after all: the same exact approval first, then the fill, below.
+          built = { kind: "approval", ...built.approval };
+        }
+      }
       if (built.kind === "approval") {
         /* The exact-amount approval the API asked for (checked in buildRoutedSwap), then the fill, in this same click. */
         setApproval({ to: built.to, data: built.data, amount: built.amount });

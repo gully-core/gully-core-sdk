@@ -180,7 +180,7 @@ describe("the trade panel (0.2): variant panel, showPortions, slippageControl, b
 
   it("slippageControl inline: a radio group of the choices, the provider's default checked; no popover", () => {
     const html = mount(createElement(SwapWidget, { pair: { token: TKN, quote: GAS }, variant: "compact", slippageControl: "inline" }));
-    expect(html).toMatch(/<span class="gullycore-slippage__opts" role="radiogroup" aria-labelledby="[^"]+">/);
+    expect(html).toMatch(/<span class="gullycore-slippage__opts" role="radiogroup" aria-labelledby="[^"]+" data-no-icon="value choice: a slippage percentage">/);
     const radios = [...html.matchAll(/role="radio" aria-checked="(true|false)" class="gullycore-slippage__btn">([^<]+)</g)].map((m) => `${m[2]}:${m[1]}`);
     expect(radios).toEqual(["0.1%:false", "0.5%:true", "1%:false"]);
     expect(html).not.toContain("gullycore-settings-trigger");
@@ -207,7 +207,7 @@ describe("the trade panel (0.2): variant panel, showPortions, slippageControl, b
 
   it("the call to action announces itself politely", () => {
     const html = mount(createElement(SwapWidget, {}));
-    expect(html).toMatch(/<button[^>]*class="gullycore-cta"[^>]*aria-live="polite"[^>]*>Connect wallet<\/button>/);
+    expect(html).toMatch(/<button[^>]*class="gullycore-cta"[^>]*aria-live="polite"[^>]*><svg class="gullycore-cta__ic"[^>]*><path[^>]*><\/path><\/svg>Connect wallet<\/button>/);
   });
 });
 

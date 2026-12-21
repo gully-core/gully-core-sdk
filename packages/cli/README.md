@@ -257,7 +257,7 @@ gullycore devnet
 # NOTE: this is anvil's well-known deterministic account #0. It is public, holds no
 #       real funds, and exists only for local development. NEVER export a real
 #       private key this way - shell history and terminal transcripts persist it.
-export PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+export PRIVATE_KEY=<account #0 key printed by gullycore devnet>
 export CL_POOL_MANAGER=<address printed by gullycore devnet>
 forge script script/DeployMyHook.s.sol:DeployMyHook --rpc-url http://127.0.0.1:8545 --broadcast
 ```

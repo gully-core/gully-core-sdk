@@ -23,6 +23,8 @@ export * from "./config/chain.js";
 // --- headless core ---------------------------------------------------------
 export * from "./core/math.js";
 export * from "./core/routed.js";
+export * from "./core/sponsoredGas.js";
+export * from "./core/signNote.js";
 export * from "./core/format.js";
 export * from "./core/clMath.js";
 export * from "./core/errors.js";

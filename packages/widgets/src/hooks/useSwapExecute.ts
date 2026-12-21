@@ -12,9 +12,11 @@
  * just to sell the token how can we cut it to 1?"). `execute` runs the whole plan:
  *   - the Permit2 grant to the router is a SIGNATURE carried in the swap (`PERMIT2_PERMIT`) wherever the
  *     wallet signs typed data; a `Permit2.approve` transaction only where it cannot;
- *   - the one-time `token.approve(Permit2)` (at the maximum, so it is asked once per token per wallet)
- *     goes in ONE EIP-5792 atomic batch with the swap where the wallet supports it, else it is sent and
- *     mined first and the swap follows in the same click;
+ *   - the `token.approve(Permit2)` goes in ONE EIP-5792 atomic batch with the swap where the wallet
+ *     supports it, else it is sent and mined first and the swap follows in the same click;
+ *   - NO STANDING APPROVALS (owner, 2026-12-08: "no days"): both approvals are for this swap's exact
+ *     input amount and the Permit2 grant lapses with the swap's own deadline (at most an hour), so a
+ *     sell leaves nothing approved behind and the next sell asks again;
  *   - every transaction is still built, verified and simulated before the wallet sees it (a batch is
  *     simulated as a batch by the host, or not sent as one).
  * `plan` names the stages ahead (`allow`, `grant`, `sign`, `swap`) and `batched` whether the
@@ -52,7 +54,7 @@ export type SwapExecutionStep =
   | "error";
 
 /**
- * One stage of a swap's plan: `allow` the one-time ERC-20 approval of Permit2 (a transaction), `grant`
+ * One stage of a swap's plan: `allow` the ERC-20 approval of Permit2 for this swap's amount (a transaction), `grant`
  * Permit2's allowance to the router as a TRANSACTION (only where the wallet cannot sign it), `sign` the
  * same grant as a signature carried in the swap, `swap` the swap itself.
  */
@@ -78,6 +80,11 @@ export async function runSwapPlan(o: {
   readonly tokenIn: TokenInfo;
   readonly owner: `0x${string}`;
   readonly amountIn: bigint;
+  /**
+   * The swap's deadline (unix seconds). The approvals are tied to it: a Permit2 grant lapses here, never
+   * more than an hour ahead. `buildSwap` must build the swap with the same deadline.
+   */
+  readonly deadline?: bigint;
   readonly buildSwap: (permit: SignedPermit | undefined) => Promise<WidgetTransactionRequest>;
   readonly onStage?: (stage: SwapStage, step: SwapExecutionStep) => void;
 }): Promise<Hex> {
@@ -86,15 +93,16 @@ export async function runSwapPlan(o: {
   const canSign = adapter.canSignPermit2?.() === true && adapter.signPermit2 !== undefined;
   const allowReq = fresh.find((a) => a.kind === "erc20-to-permit2");
   const grantReq = fresh.find((a) => a.kind === "permit2-to-router");
+  const tied = o.deadline === undefined ? undefined : { deadline: o.deadline };
 
   let permit: SignedPermit | undefined;
   if (grantReq !== undefined && canSign) {
     o.onStage?.("sign", "signing");
-    permit = await adapter.signPermit2!(grantReq);
+    permit = await adapter.signPermit2!(grantReq, tied);
   }
   const approvalTxs: WidgetTransactionRequest[] = [];
-  if (allowReq !== undefined) approvalTxs.push(await adapter.buildApproval(allowReq));
-  if (grantReq !== undefined && permit === undefined) approvalTxs.push(await adapter.buildApproval(grantReq));
+  if (allowReq !== undefined) approvalTxs.push(await adapter.buildApproval(allowReq, tied));
+  if (grantReq !== undefined && permit === undefined) approvalTxs.push(await adapter.buildApproval(grantReq, tied));
 
   o.onStage?.("swap", "building");
   const transaction = await o.buildSwap(permit);
@@ -152,6 +160,12 @@ export interface UseSwapExecuteResult {
   readonly statusMessage: string;
   /** The built transaction, exposed so a host can inspect or simulate it. */
   readonly preparedTransaction: WidgetTransactionRequest | null;
+  /**
+   * Builds (never sends) the swap transaction exactly as `execute` would, for a plan that is the swap alone;
+   * `null` for any plan with an approval, a grant or a permit, or when nothing can be built. The review
+   * uses it to ask the host who pays the gas (core/sponsoredGas).
+   */
+  previewSwap(): Promise<WidgetTransactionRequest | null>;
   approve(): Promise<void>;
   execute(): Promise<void>;
   reset(): void;
@@ -224,7 +238,7 @@ export function useSwapExecute(params: UseSwapExecuteParams): UseSwapExecuteResu
     setError(null);
     setStep("approving");
     try {
-      const transaction = await adapter.buildApproval(next);
+      const transaction = await adapter.buildApproval(next, { deadline: await chainDeadline(chain, adapter) });
       const hash = await adapter.sendTransaction(transaction);
       await adapter.waitForTransaction(hash);
       setApprovalToken((token) => token + 1);
@@ -235,7 +249,7 @@ export function useSwapExecute(params: UseSwapExecuteParams): UseSwapExecuteResu
       setStep("error");
       params.onError?.(wrapped);
     }
-  }, [adapter, approvals, params]);
+  }, [adapter, approvals, chain, params]);
 
   const execute = useCallback(async (): Promise<void> => {
     if (tokenIn === null || tokenOut === null || amountIn === null) return;
@@ -251,11 +265,14 @@ export function useSwapExecute(params: UseSwapExecuteParams): UseSwapExecuteResu
     setError(null);
     setTxHash(null);
     try {
+      /* One deadline for the whole plan: the approvals lapse with the swap they are for. */
+      const deadline = await chainDeadline(chain, adapter);
       const hash = await runSwapPlan({
         adapter,
         tokenIn,
         owner: account,
         amountIn,
+        deadline,
         buildSwap: async (permit) => {
           const transaction = await adapter.buildSwap({
             quote,
@@ -267,7 +284,7 @@ export function useSwapExecute(params: UseSwapExecuteParams): UseSwapExecuteResu
             // The validated config from context. Never a raw prop.
             integrator,
             recipient: params.recipient ?? account,
-            deadline: await chainDeadline(chain, adapter),
+            deadline,
             ...(permit === undefined ? {} : { permit }),
           });
           setPrepared(transaction);
@@ -310,6 +327,27 @@ export function useSwapExecute(params: UseSwapExecuteParams): UseSwapExecuteResu
     tokenOut,
   ]);
 
+  const previewSwap = useCallback(async (): Promise<WidgetTransactionRequest | null> => {
+    if (tokenIn === null || tokenOut === null || amountIn === null || quote === null || breakdown === null) return null;
+    if (account === null || account === undefined) return null;
+    if (plan.length !== 1 || plan[0] !== "swap") return null;
+    try {
+      return await adapter.buildSwap({
+        quote,
+        tokenIn,
+        tokenOut,
+        amountIn,
+        minAmountOutGross: breakdown.minAmountOutGross,
+        minAmountOutNet: breakdown.minAmountOutNet,
+        integrator,
+        recipient: params.recipient ?? account,
+        deadline: await chainDeadline(chain, adapter),
+      });
+    } catch {
+      return null;
+    }
+  }, [adapter, account, amountIn, breakdown, chain, integrator, params.recipient, plan, quote, tokenIn, tokenOut]);
+
   const reset = useCallback(() => {
     setStep("idle");
     setError(null);
@@ -337,6 +375,7 @@ export function useSwapExecute(params: UseSwapExecuteParams): UseSwapExecuteResu
     canExecute,
     statusMessage,
     preparedTransaction: prepared,
+    previewSwap,
     approve,
     execute,
     reset,

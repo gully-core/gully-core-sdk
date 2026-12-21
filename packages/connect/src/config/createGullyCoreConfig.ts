@@ -59,6 +59,13 @@ export interface CreateGullyCoreConfigOptions {
    */
   readonly transports?: Record<number, Transport>
 
+  /**
+   * How often wagmi/viem poll the chain head for anything that watches blocks (wallet balance, pending tx). Default 20 s:
+   * viem's 4 s default is 15 polls a minute per chain per tab, which with a few tabs burned the shared Elysium budget
+   * (owner console 2026-12-14: 429 on getBlockNumber). A head poll that is 20 s late costs nothing here.
+   */
+  readonly pollingInterval?: number
+
   /** Set true when rendering on a server. Defaults to false. */
   readonly ssr?: boolean
 }
@@ -163,6 +170,7 @@ export function createGullyCoreConfig(options: CreateGullyCoreConfigOptions = {}
     ),
     transports: options.transports ?? defaultTransports(chains),
     ssr: options.ssr ?? false,
+    pollingInterval: options.pollingInterval ?? 20_000,
   })
 }
 

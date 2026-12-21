@@ -95,7 +95,9 @@ export function GullyCoreConnectButton({
                     className="gullycore-connect__btn gullycore-connect__btn--cta"
                     onClick={openConnectModal}
                   >
-                    <span className="gullycore-connect__plug" aria-hidden="true" />
+                    <svg className="gullycore-connect__ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 5.5M16 13.5h.01" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                     <span className="gullycore-connect__label">{label}</span>
                   </button>
                 )

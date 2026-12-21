@@ -28,6 +28,7 @@ import { formatUnits } from "viem";
 import { formatPercentFromPips } from "../../core/format.js";
 import { feeLine } from "../../core/launchCharges.js";
 import type { PriceImpactSeverity, QuoteBreakdown } from "../../core/math.js";
+import type { RouteComparison } from "../../core/routed.js";
 import type { AsyncStatus } from "../../hooks/useAsyncResource.js";
 
 /** Which way a pinned pair is traded: `buy` pays the quote for the token. */
@@ -297,6 +298,11 @@ export interface SwapQuoteView {
   readonly isRefreshing: boolean;
   readonly isMock: boolean;
   readonly updatedAt: number | null;
+  /**
+   * The router's venue comparison read off the same `/quote` answer (display only; `null` when the router was not
+   * asked or answered nothing). The route in use is `routing` (or a Gully Core pool when `routing` is `null`).
+   */
+  readonly comparison?: RouteComparison | null;
   /**
    * Set when the widget will fill this trade on a third-party venue through `GullyCoreFillRouter`
    * (it beat every Gully Core pool for the user). `null` on a Gully Core pool, which pays no routing fee.

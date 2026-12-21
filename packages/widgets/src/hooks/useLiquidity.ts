@@ -255,7 +255,8 @@ export function useAddLiquidityExecute(
         refetchShortfall();
         throw new InsufficientBalanceError(short);
       }
-      const transaction = await adapter.buildApproval(next);
+      /* For the deposit's exact amount, lapsing with the deposit's deadline window: nothing stays approved. */
+      const transaction = await adapter.buildApproval(next, { deadline: await chainDeadline(chain, adapter) });
       const hash = await adapter.sendTransaction(transaction);
       await adapter.waitForTransaction(hash);
       setApprovalToken((token) => token + 1);
@@ -264,7 +265,7 @@ export function useAddLiquidityExecute(
       setError(toError(cause));
       setStep("error");
     }
-  }, [adapter, approvals, readShortfall, refetchShortfall]);
+  }, [adapter, approvals, chain, readShortfall, refetchShortfall]);
 
   const execute = useCallback(async (): Promise<void> => {
     if (quote === null || amounts === null) return;

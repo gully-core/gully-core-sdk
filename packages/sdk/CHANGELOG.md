@@ -3,6 +3,14 @@
 MIT. Source: <https://github.com/gully-core/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
+## Unreleased
+
+- **Solana writes (devnet):** `@gullycore/sdk/solana` builds a transaction for every write: launch (each launch type), buy and
+  sell, hosted launchpads, lock and withdraw, airdrop claim, splits; `walletStandardSigner`, `sendPlan` and `simulatePlan`.
+  The SDK never sees a user's key and refuses `solana:mainnet`. Plans are checked against the devnet programs
+  (`SOLANA_DEVNET_SIM=1`) and end to end on a local validator (`test/solanaLocalnet.test.ts`).
+- `trust`: an Unverified hook's detail line says what Unverified means (no curator has reviewed it yet), not a finding.
+
 ## 0.6.2 (2026-12-20)
 
 - The npm page shows the generated README top (Gully Core banner, install line, short quickstart, links from the registry): 0.6.1 was packed before that README landed. No code change.

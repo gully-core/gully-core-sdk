@@ -129,6 +129,7 @@
   box-shadow: var(--sh-btn, 0 10px 30px rgba(253, 119, 22, 0.32));
 }
 
+.gullycore-connect__ic { flex: 0 0 auto; display: block; }
 .gullycore-connect__plug {
   flex: 0 0 auto;
   width: 14px;
