@@ -82,7 +82,7 @@ export function stockChain(rpc: Rpc, opts: { allowance?: bigint; balance?: bigin
 }
 
 /** A scrypt keystore with a key generated for this run. Returns its file, password and address. */
-export function throwawayKeystore(): { file: string; password: string; address: Address; dir: string } {
+export function throwawayKeystore(): { file: string; password: string; address: Address; dir: string; key: Hex } {
   const key = generatePrivateKey();
   const password = "correct horse";
   const salt = randomBytes(32);
@@ -102,5 +102,5 @@ export function throwawayKeystore(): { file: string; password: string; address: 
       crypto: { cipher: "aes-128-ctr", cipherparams: { iv: iv.toString("hex") }, ciphertext: ciphertext.toString("hex"), kdf: "scrypt", kdfparams: { dklen: 32, n: 1024, r: 8, p: 1, salt: salt.toString("hex") }, mac },
     }),
   );
-  return { file, password, address, dir };
+  return { file, password, address, dir, key };
 }

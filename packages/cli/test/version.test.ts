@@ -15,7 +15,7 @@ describe("CLI_VERSION", () => {
 describe("bin", () => {
   /* `npx @gullycore/cli <cmd>` needs a bin named after the unscoped package name ("cli"): with several
      bins and none called that, npm exits "could not determine executable to run" (found on the published
-     @gullylabs/core-cli 0.3.0). "core-cli" stays for people who used the old package's command. */
+     0.3.0 of the old core-cli package). "core-cli" stays for people who used the old package's command. */
   it("has a cli bin (and the older core-cli bin) that runs the gullycore command", () => {
     const pkgPath = join(dirname(fileURLToPath(import.meta.url)), "..", "package.json");
     const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as { name: string; bin: Record<string, string> };

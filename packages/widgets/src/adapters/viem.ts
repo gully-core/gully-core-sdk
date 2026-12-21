@@ -239,12 +239,10 @@ import { nextBlockClock, requireContract } from "../config/chain.js";
 import {
   ERC20_ABI,
   MAX_UINT160,
-  MAX_UINT256,
-  MAX_UINT48,
   PERMIT2_ABI,
 } from "../callpath/constants.js";
 import { buildSwapCall, type SwapHop } from "../callpath/swap.js";
-import { buildPermitSingle, permitTypedData, type PermitTypedData, type SignedPermit } from "../callpath/permit2.js";
+import { approvalExpiration, buildPermitSingle, permitTypedData, type PermitTypedData, type SignedPermit } from "../callpath/permit2.js";
 import {
   buildBinAddCall,
   buildBinRemoveCall,
@@ -268,6 +266,9 @@ import { binShareAmounts, binStepOf, tickSpacingOf } from "../core/pool.js";
 import { swapNotFilledOf } from "../core/errors.js";
 import { spotAfterCharges } from "../core/launchCharges.js";
 import { buildUniformBinDistribution } from "./binDistribution.js";
+
+/** A Permit2 grant with less than this left is treated as lapsed: the transaction that uses it needs time to be mined. */
+const APPROVAL_SAFETY_SECONDS = 120n;
 import {
   BatchUnavailableError,
   SwapTooLargeError,
@@ -276,6 +277,7 @@ import {
   type AddLiquidityExecutionRequest,
   type AddLiquidityQuote,
   type AddLiquidityQuoteRequest,
+  type ApprovalOptions,
   type ApprovalRequirement,
   type LaunchCharges,
   type LaunchInfo,
@@ -527,8 +529,10 @@ class ViemProtocolAdapter implements ProtocolAdapter {
       functionName: "allowance",
       args: [owner, token.address, router],
     });
+    /* A grant now lapses with the swap it was made for, so one about to lapse is no grant: Permit2 refuses
+       once the block time passes `expiration` (0 = already lapsed), and the next swap needs minutes. */
     const nowSeconds = BigInt(Math.floor(Date.now() / 1000));
-    const expired = BigInt(expiration) !== 0n && BigInt(expiration) <= nowSeconds;
+    const expired = BigInt(expiration) <= nowSeconds + APPROVAL_SAFETY_SECONDS;
     if (BigInt(permit2Amount) < amount || expired) {
       requirements.push({
         kind: "permit2-to-router",
@@ -547,7 +551,7 @@ class ViemProtocolAdapter implements ProtocolAdapter {
   }
 
   /** The Permit2 grant a `permit2-to-router` requirement asks for, as a signature (callpath/permit2.ts). */
-  async signPermit2(requirement: ApprovalRequirement): Promise<SignedPermit> {
+  async signPermit2(requirement: ApprovalRequirement, options?: ApprovalOptions): Promise<SignedPermit> {
     if (requirement.kind !== "permit2-to-router") throw new UnsupportedOperationError("signPermit2", "only a Permit2 grant to a spender can be signed");
     const wallet = this.#options.wallet;
     if (wallet?.signTypedData === undefined) throw new UnsupportedOperationError("signPermit2", "the wallet cannot sign typed data");
@@ -561,7 +565,14 @@ class ViemProtocolAdapter implements ProtocolAdapter {
       args: [owner, requirement.token.address, requirement.spender],
     });
     const now = Number(await this.getBlockTimestamp());
-    const permit = buildPermitSingle({ token: requirement.token.address, spender: requirement.spender, nonce: Number(nonce), nowSeconds: now });
+    const permit = buildPermitSingle({
+      token: requirement.token.address,
+      spender: requirement.spender,
+      amount: requirement.required,
+      nonce: Number(nonce),
+      nowSeconds: now,
+      ...(options?.deadline === undefined ? {} : { deadline: options.deadline }),
+    });
     const signature = await wallet.signTypedData(permitTypedData(this.chain.chainId, permit2, permit));
     return { permit, signature };
   }
@@ -585,14 +596,19 @@ class ViemProtocolAdapter implements ProtocolAdapter {
     return last;
   }
 
-  async buildApproval(requirement: ApprovalRequirement): Promise<WidgetTransactionRequest> {
+  /**
+   * The exact amount, never the maximum, and a Permit2 grant that lapses with the swap or deposit it is
+   * for (owner, 2026-12-08: no standing approvals).
+   */
+  async buildApproval(requirement: ApprovalRequirement, options?: ApprovalOptions): Promise<WidgetTransactionRequest> {
+    if (requirement.required <= 0n) throw new UnsupportedOperationError("buildApproval", "an approval is for an amount above zero");
     if (requirement.kind === "erc20-to-permit2") {
       return {
         to: requirement.token.address,
         data: encodeFunctionData({
           abi: ERC20_ABI,
           functionName: "approve",
-          args: [requirement.spender, MAX_UINT256],
+          args: [requirement.spender, requirement.required],
         }),
         value: 0n,
         summary: `Approve ${requirement.token.symbol} for Permit2`,
@@ -600,12 +616,14 @@ class ViemProtocolAdapter implements ProtocolAdapter {
       };
     }
     const permit2 = requireContract(this.chain, "permit2", "approve the router through Permit2");
+    if (requirement.required > MAX_UINT160) throw new UnsupportedOperationError("buildApproval", "the amount exceeds Permit2's uint160 allowance");
+    const now = Number(await this.getBlockTimestamp());
     return {
       to: permit2,
       data: encodeFunctionData({
         abi: PERMIT2_ABI,
         functionName: "approve",
-        args: [requirement.token.address, requirement.spender, MAX_UINT160, Number(MAX_UINT48)],
+        args: [requirement.token.address, requirement.spender, requirement.required, approvalExpiration(now, options?.deadline)],
       }),
       value: 0n,
       summary: `Approve ${requirement.spender} to spend ${requirement.token.symbol} via Permit2`,

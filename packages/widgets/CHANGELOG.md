@@ -1,5 +1,13 @@
 # Changelog — `@gullycore/widgets` (was `@gullylabs/core-widgets`)
 
+## Unreleased
+
+- Swap review: "Compared N venues" row (`RouteCompare`), read off the same router quote, net of any routing fee.
+- `sponsoredGas` host lookup: a sponsor-paid swap shows the real fee and one "Gas for this swap is paid by ..." line
+  (swap-only plans, never with an approval or a routed fill).
+- `signNote` host lookup: one plain-words line about the exact call before the wallet prompt, drawn after the amounts;
+  a line that calls a swap safe is dropped.
+
 ## 0.4.2 (2026-12-20)
 
 - Default mark is the Gully Core kit icon (gully-ops sites/_shared/brand/gully-core-kit/02-icon/gully-core-icon-orange.svg, sha256 a70e62714e1e2a5fb5863631f0435ab98ba5ef3ba1d06118f1f637978b34e6a8); the retired kit v4 icon is gone, from the files and from the text. The lock badge loads it from `<site>/brand/02-icon/gully-core-icon-orange.svg` (answers 200 on gullycore.xyz); the old `/kit/gully-core-kit/` path answered 404.

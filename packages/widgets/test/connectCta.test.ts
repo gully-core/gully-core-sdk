@@ -38,9 +38,9 @@ const CHAIN: ChainConfig = {
   },
 };
 
-/** Every `<button …>` tag whose text is "Connect wallet", with its attributes. */
+/** Every `<button …>` tag whose text is "Connect wallet" (after its icon, live-ui), with its attributes. */
 function connectButtons(html: string): string[] {
-  return [...html.matchAll(/<button([^>]*)>Connect wallet<\/button>/g)].map((m) => m[1] ?? "");
+  return [...html.matchAll(/<button([^>]*)>(?:<svg class="gullycore-cta__ic"[^>]*><path[^>]*><\/path><\/svg>)?Connect wallet<\/button>/g)].map((m) => m[1] ?? "");
 }
 
 function mount(child: ReactElement, provider: { onConnectRequest?: () => void } = {}): string {

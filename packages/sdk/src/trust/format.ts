@@ -269,7 +269,7 @@ export function describeRegistry(r: PoolRegistryTrust): TrustLine {
   const source = r.permissionSource === "SelfReported" ? "self-reported permissions" : r.permissionSource === "PoolAttestedDivergent" ? "a live pool proved permissions the hook did not report" : "permissions attested by a live pool";
   return {
     headline: `Listed in GullyCoreRegistry: ${r.listing ?? "?"} · ${r.verification ?? "?"}`,
-    detail: `${r.name ? `${r.name}. ` : ""}Risk class ${r.riskClass ?? "?"} from ${source}. This is what the registry records; a listing is not an audit.`,
+    detail: `${r.name ? `${r.name}. ` : ""}Risk class ${r.riskClass ?? "?"} from ${source}. This is what the registry records; a listing is not an audit.${r.verification === "Unverified" ? " Unverified means no curator has reviewed the listing yet: every hook enters the registry there. It is not a finding about the hook." : ""}`,
     tone: r.listing === "Deprecated" || r.permissionSource === "PoolAttestedDivergent" ? "caution" : "neutral",
   };
 }

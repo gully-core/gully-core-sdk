@@ -230,6 +230,12 @@ export interface ApprovalRequirement {
   readonly required: bigint;
 }
 
+/** What an approval is tied to: the deadline of the swap (or deposit) it is for. */
+export interface ApprovalOptions {
+  /** Unix seconds. A Permit2 grant lapses here, never more than an hour ahead. */
+  readonly deadline?: bigint;
+}
+
 /** Parameters for building a swap transaction. */
 export interface SwapExecutionRequest {
   readonly quote: SwapQuoteResult;
@@ -445,14 +451,19 @@ export interface ProtocolAdapter {
     amount: bigint,
     spender?: Address,
   ): Promise<readonly ApprovalRequirement[]>;
-  buildApproval(requirement: ApprovalRequirement): Promise<WidgetTransactionRequest>;
+  /**
+   * Builds the approval that meets `requirement`, for the exact `required` amount and nothing wider (owner,
+   * 2026-12-08: no standing approvals). A Permit2 grant lapses at `options.deadline` (the swap's or the
+   * deposit's own deadline), never more than an hour ahead; with no deadline, after the default window.
+   */
+  buildApproval(requirement: ApprovalRequirement, options?: ApprovalOptions): Promise<WidgetTransactionRequest>;
   /**
    * Optional. `true` when a `permit2-to-router` requirement can be met by a SIGNATURE (`signPermit2`)
    * carried in the swap, rather than a `Permit2.approve` transaction: the wallet can sign typed data.
    */
   canSignPermit2?(): boolean;
   /** Optional. Asks the wallet to sign the Permit2 `PermitSingle` that meets `requirement` (kind `permit2-to-router`). */
-  signPermit2?(requirement: ApprovalRequirement): Promise<SignedPermit>;
+  signPermit2?(requirement: ApprovalRequirement, options?: ApprovalOptions): Promise<SignedPermit>;
   /**
    * Optional. `true` when the wallet can send several calls as ONE atomic batch on this chain (EIP-5792
    * `wallet_getCapabilities` reports `atomic` supported or ready).
