@@ -72,7 +72,7 @@ async function forkOf(chainId: number): Promise<{ url: string; upstream: string 
   if (upstream === undefined) return { unreachable: why.join("; ") || "no endpoint known" };
   const p = port++;
   const hf = HARDFORK[chainId];
-  procs.push(spawn("anvil", ["--fork-url", upstream, "--port", String(p), "--silent", "--compute-units-per-second", "25", "--retries", "6", "--fork-retry-backoff", "1500", "--timeout", "120000", ...(hf === undefined ? [] : ["--hardfork", hf])], { stdio: "ignore" }));
+  procs.push(spawn("anvil", ["--fork-url", upstream, "--port", String(p), "--silent", "--accounts", "1", "--compute-units-per-second", "25", "--retries", "6", "--fork-retry-backoff", "1500", "--timeout", "120000", ...(hf === undefined ? [] : ["--hardfork", hf])], { stdio: "ignore" }));
   const url = `http://127.0.0.1:${p}`;
   await waitFor(url);
   if (hf !== undefined) await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "evm_mine", params: [] }) });
