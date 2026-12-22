@@ -12,9 +12,9 @@
  * shown before anything is signed, exact-amount approvals built locally, and a simulation of the exact bytes.
  */
 
-import { approvalsOf, verifySwapCalldata, type RouterApproval, type RouterQuote } from "@gullylabs/core-sdk/router";
-import { UNIVERSAL_ROUTER_ABI, applySlippage, quoteBinExactInputSingle, quoteExactInputSingle } from "@gullylabs/core-sdk/trading";
-import { buildErc20Approve } from "@gullylabs/core-sdk/lock";
+import { approvalsOf, verifySwapCalldata, type RouterApproval, type RouterQuote } from "@gullycore/sdk/router";
+import { UNIVERSAL_ROUTER_ABI, applySlippage, quoteBinExactInputSingle, quoteExactInputSingle } from "@gullycore/sdk/trading";
+import { buildErc20Approve } from "@gullycore/sdk/lock";
 import { erc20Abi, getAddress, isAddress, isAddressEqual, type Abi, type Address } from "viem";
 
 import { API_FLAGS, apiBase, routerClient, routerFailure } from "../lib/api.js";
@@ -50,7 +50,7 @@ export const SWAP_QUOTE_SPEC: CommandSpec = {
   usage: "gullycore swap quote --in <token> --out <token> --amount <n> --chain <chain> [--pool <id>]",
   bytes32Flags: ["pool"],
   flags: { ...CHAIN_FLAGS, ...TRADE_FLAGS },
-  examples: ["gullycore swap quote --in ETH --out 0x3De9Cbf8E013897c4CAc6C0dc523abf965372358 --amount 0.001 --chain gully-testnet", "gullycore swap quote --in 0xA… --out 0xB… --amount 10 --pool 0x… --chain 485590 --json"],
+  examples: ["gullycore swap quote --in ETH --out 0x3De9Cbf8E013897c4CAc6C0dc523abf965372358 --amount 0.001 --chain base", "gullycore swap quote --in 0xA… --out 0xB… --amount 10 --pool 0x… --chain 8453 --json"],
 };
 
 export const SWAP_EXEC_SPEC: CommandSpec = {
@@ -66,8 +66,8 @@ export const SWAP_EXEC_SPEC: CommandSpec = {
     "min-out": { kind: "string", describe: "a floor of your own, in whole tokens; it must be no looser than --slippage", placeholder: "<n>" },
   },
   examples: [
-    "gullycore swap exec --in ETH --out 0x3De9Cbf8E013897c4CAc6C0dc523abf965372358 --amount 0.001 --chain gully-testnet --dry-run --from 0x…",
-    "gullycore swap exec --in ETH --out 0x3De9Cbf8E013897c4CAc6C0dc523abf965372358 --amount 0.001 --chain gully-testnet --keystore me.json",
+    "gullycore swap exec --in ETH --out 0x3De9Cbf8E013897c4CAc6C0dc523abf965372358 --amount 0.001 --chain base --dry-run --from 0x…",
+    "gullycore swap exec --in ETH --out 0x3De9Cbf8E013897c4CAc6C0dc523abf965372358 --amount 0.001 --chain base --keystore me.json",
   ],
 };
 
@@ -118,7 +118,7 @@ async function quotePool(ctx: ChainContext, pool: PoolRecord, tokenIn: ResolvedT
 }
 
 function fromRouter(q: RouterQuote, bps: number): Quoted {
-  const routed = q.protocolFee.exempt || q.protocolFee.bps === 0 ? "none on a Gully Core pool" : `${bpsPercent(q.protocolFee.bps)} (read from the fill router)`;
+  const routed = q.protocolFee.exempt || q.protocolFee.bps === 0 ? "0% on a Gully Core pool" : `${bpsPercent(q.protocolFee.bps)} on another venue (read from the fill router)`;
   return {
     via: "router",
     amountOut: q.amountOut,

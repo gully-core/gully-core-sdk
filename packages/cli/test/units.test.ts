@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { bpsPercent, decimalToRawFloor, formatSignificant, formatUnitsTrim, humanSeconds, parsePercentBps, parseUnitsExact, pipsPercent } from "../src/lib/amounts.js";
 import { mergeDeployment, parseChain, requireFeature, resolveChain } from "../src/lib/chain.js";
-import { getDeployment } from "@gullylabs/core-sdk";
+import { getDeployment } from "@gullycore/sdk";
 import { parsePayees } from "../src/commands/utilities.js";
 
 describe("amounts", () => {
@@ -58,7 +58,7 @@ describe("chains", () => {
 
   it("says plainly when a chain has no deployment, and fabricates nothing", () => {
     /* Only the chains in the address book have one. Every other target resolves with no deployment. */
-    expect(resolveChain({ chain: "gully-testnet", env: {} }).deployment).not.toBeNull();
+    expect(resolveChain({ chain: "gully-testnet", rpc: "http://127.0.0.1:1", env: {} }).deployment).not.toBeNull();
     expect(resolveChain({ chain: "anubis", env: {} }).deployment).not.toBeNull();
     for (const chain of ["hyperevm", "sepolia"]) {
       const ctx = resolveChain({ chain, env: {} });

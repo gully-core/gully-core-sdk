@@ -194,6 +194,23 @@ describe("verifyBuiltRoutedSwap: the calldata is the trade the user saw", () => 
     await expect(buildRoutedSwap(answer(approve(USER, 10n ** 18n)), SWAP_REQ, 15)).rejects.toMatchObject({ code: "BAD_RESPONSE" }); // another spender
     await expect(buildRoutedSwap(answer(approve(FILL, 10n ** 18n), U), SWAP_REQ, 15)).rejects.toMatchObject({ code: "BAD_RESPONSE" }); // another token
   });
+
+  it("batch (a wallet that confirms several calls at once): the exact approval comes WITH the fill, and only when asked for", async () => {
+    const approve = (spender: Address, amount: bigint) =>
+      encodeFunctionData({ abi: [{ type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ type: "address" }, { type: "uint256" }], outputs: [{ type: "bool" }] }], functionName: "approve", args: [spender, amount] });
+    const bodies: unknown[] = [];
+    const answer = (data: Hex, to: Address = W) => {
+      const inner = fakeFetch({ "/swap": { status: 200, json: { data: { ...built(fillData()), batch: { atomicRequired: true, approvals: [{ kind: "erc20-approve", to, data }], gasEstimated: true } } } } });
+      return { ...CFG, fetch: ((url: string, init?: { body?: string }) => (bodies.push(init?.body ? JSON.parse(init.body) : null), inner(url, init as never))) as typeof inner };
+    };
+    const out = await buildRoutedSwap(answer(approve(FILL, 10n ** 18n)), { ...SWAP_REQ, batch: true }, 15);
+    expect(out).toMatchObject({ kind: "batch", approval: { to: W, amount: 10n ** 18n } });
+    expect((bodies[0] as { batch?: boolean }).batch).toBe(true);
+    if (out.kind === "batch") expect(out.swap.minAmountOut).toBe(2_636_375_666n);
+    await expect(buildRoutedSwap(answer(approve(FILL, (1n << 256n) - 1n)), { ...SWAP_REQ, batch: true }, 15)).rejects.toMatchObject({ code: "BAD_RESPONSE" }); // unlimited
+    await expect(buildRoutedSwap(answer(approve(USER, 10n ** 18n)), { ...SWAP_REQ, batch: true }, 15)).rejects.toMatchObject({ code: "BAD_RESPONSE" }); // another spender
+    await expect(buildRoutedSwap(answer(approve(FILL, 10n ** 18n)), SWAP_REQ, 15)).rejects.toMatchObject({ code: "BAD_RESPONSE" }); // a batch nobody asked for
+  });
 });
 
 describe("SwapWidget with `router`: the first frame is the Gully Core path, and the mock adapter never routes", () => {

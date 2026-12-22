@@ -1,5 +1,5 @@
 /* ============================================================================
-   @gullylabs/core-connect — public surface.
+   @gullycore/connect — public surface.
 
    Everything an integrator may import from the package root is listed here by
    name. Nothing is `export *`-ed: the surface of an MIT package that sits on
@@ -52,7 +52,6 @@ export {
   GULLYCORE_CHAINS,
   GULLYCORE_MAINNET_CHAINS,
   GULLYCORE_TESTNET_CHAINS,
-  gullyChainTestnet,
   GULLYCORE_UNLISTED_CHAINS,
   GULLYCORE_DEPLOYED_CHAIN_IDS,
   GULLYCORE_DEFAULT_CHAIN,

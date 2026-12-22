@@ -13,7 +13,7 @@
  *   useSwapQuote,
  *   useSwapExecute,
  *   validateIntegratorConfig,
- * } from "@gullylabs/core-widgets/headless";
+ * } from "@gullycore/widgets/headless";
  * ```
  *
  * The one thing you do not get to skip by going headless is fee validation:
@@ -28,6 +28,7 @@ export * from "./config/chain.js";
 
 export * from "./core/math.js";
 export * from "./core/routed.js";
+export * from "./core/sponsoredGas.js";
 export * from "./core/format.js";
 export * from "./core/clMath.js";
 export * from "./core/errors.js";

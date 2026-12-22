@@ -28,6 +28,7 @@ import { formatUnits } from "viem";
 import { formatPercentFromPips } from "../../core/format.js";
 import { feeLine } from "../../core/launchCharges.js";
 import type { PriceImpactSeverity, QuoteBreakdown } from "../../core/math.js";
+import type { RouteComparison } from "../../core/routed.js";
 import type { AsyncStatus } from "../../hooks/useAsyncResource.js";
 
 /** Which way a pinned pair is traded: `buy` pays the quote for the token. */
@@ -121,7 +122,7 @@ export function normalizePortions(portions: readonly number[] | undefined): read
   if (portions === undefined) return DEFAULT_PORTIONS;
   for (const fraction of portions) {
     if (typeof fraction !== "number" || !Number.isFinite(fraction) || fraction <= 0 || fraction > 1) {
-      throw new RangeError(`[@gullylabs/core-widgets] portions must be fractions in (0, 1]: ${String(fraction)}`);
+      throw new RangeError(`[@gullycore/widgets] portions must be fractions in (0, 1]: ${String(fraction)}`);
     }
   }
   return portions;
@@ -298,6 +299,11 @@ export interface SwapQuoteView {
   readonly isMock: boolean;
   readonly updatedAt: number | null;
   /**
+   * The router's venue comparison read off the same `/quote` answer (display only; `null` when the router was not
+   * asked or answered nothing). The route in use is `routing` (or a Gully Core pool when `routing` is `null`).
+   */
+  readonly comparison?: RouteComparison | null;
+  /**
    * Set when the widget will fill this trade on a third-party venue through `GullyCoreFillRouter`
    * (it beat every Gully Core pool for the user). `null` on a Gully Core pool, which pays no routing fee.
    * The fee is its own number, never part of `priceImpactBps`; `amountOut` is already net of it.
@@ -373,10 +379,10 @@ export const DEFAULT_SLIPPAGE_OPTIONS: readonly number[] = [10, 50, 100];
  */
 export function normalizeSlippageOptions(options: readonly number[] | undefined, maxBps: number): readonly number[] {
   if (options === undefined) return DEFAULT_SLIPPAGE_OPTIONS;
-  if (options.length === 0) throw new RangeError("[@gullylabs/core-widgets] slippageOptions must name at least one value");
+  if (options.length === 0) throw new RangeError("[@gullycore/widgets] slippageOptions must name at least one value");
   for (const bps of options) {
     if (typeof bps !== "number" || !Number.isInteger(bps) || bps < 0 || bps > maxBps) {
-      throw new RangeError(`[@gullylabs/core-widgets] slippageOptions must be integer bps in [0, ${maxBps}]: ${String(bps)}`);
+      throw new RangeError(`[@gullycore/widgets] slippageOptions must be integer bps in [0, ${maxBps}]: ${String(bps)}`);
     }
   }
   return options;

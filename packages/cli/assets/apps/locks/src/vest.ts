@@ -18,8 +18,8 @@ import {
   validateTokenLock,
   vestedAt,
   type VestingSchedule,
-} from "@gullylabs/core-sdk/lock";
-import { parseAmountExact } from "@gullylabs/core-sdk/drop";
+} from "@gullycore/sdk/lock";
+import { parseAmountExact } from "@gullycore/sdk/drop";
 import { erc20Abi } from "viem";
 
 import { address, args, currency, days, need, str, utc, when } from "./lib/args.js";

@@ -19,7 +19,7 @@ project and nothing else needs touching to go to market.
 You are not deploying an AMM. `Vault`, both pool managers, the Universal Router,
 the position managers and the quoter are Gully Core's, deployed and verified once on chain
 `__GULLYCORE_CHAIN_ID__`; this app points at them. Your pools live in Gully Core's Vault.
-The addresses come from the `@gullylabs/core-sdk` address book (HyperEVM, BNB Smart
+The addresses come from the `@gullycore/sdk` address book (HyperEVM, BNB Smart
 Chain, Robinhood Chain and Base as this app was generated); a Gully Core redeploy reaches
 you by bumping the dependency, with no change to this project.
 
@@ -71,7 +71,7 @@ the lockers, the registry and the utilities are unchanged, and your `fee.bps`
 still lands — it is an action inside the swap plan your router executes, so it
 is yours through either router.
 
-**It has to be that router's ABI.** `@gullylabs/core-widgets` encodes
+**It has to be that router's ABI.** `@gullycore/widgets` encodes
 `execute(bytes commands, bytes[] inputs, uint256 deadline)` with the Infinity
 command set, and it grants the input token's Permit2 allowance to this address.
 So this must be a deployment of Gully Core's `UniversalRouter` — forking it is
@@ -148,7 +148,7 @@ routing: {
 | Layer | Licence | Yours to close-source? |
 |---|---|---|
 | **This project** — everything in this repository | **MIT** | **Yes.** Fork it, restyle it, sell it, keep it private. |
-| `@gullylabs/core-sdk`, `@gullylabs/core-widgets`, `@gullylabs/core-connect` | MIT | Dependencies, not derivative works of the contracts. |
+| `@gullycore/sdk`, `@gullycore/widgets`, `@gullycore/connect` | MIT | Dependencies, not derivative works of the contracts. |
 | Gully Core core, periphery, router, and Gully Core's own hooks | **GPL-2.0-or-later** | No. Derivatives of `infinity-core`. If you fork them, your fork is GPL. |
 
 The reason this app can be MIT while it talks to GPL contracts is that **it talks
@@ -179,7 +179,7 @@ fee: {
 ```
 
 The fee is a `TAKE_PORTION` action inside the swap's own call path, built by
-`@gullylabs/core-widgets`. It is paid in the same transaction as the swap, from
+`@gullycore/widgets`. It is paid in the same transaction as the swap, from
 the output currency, before anything leaves the singleton — so nothing is
 escrowed, owed, or reconciled later. Either the fee lands atomically with the
 swap or the whole transaction reverts.
@@ -287,7 +287,7 @@ Three protocol tools ship switched on, each behind a flag in `features`:
 | `locks` | `/locks` (every locked pool and token, and the connected wallet's own locks with claim / collect fees / withdraw), `/locks/new` (lock tokens with a time-lock or cliff + linear vesting, or lock a liquidity position NFT), `/locks/pool/:poolId`, `/locks/token/:address`. Lock badges beside every pool on **Pools** and every launched token on **Launch**. | `GullyCorePositionLock`, `GullyCoreTokenLock`, and the protocol's LP locker (Kit v2 launch liquidity, locked permanently) |
 | `airdrops` | `/airdrops` (every drop), `/airdrops/send` (send to a CSV list, batched 1,000 per transaction), `/airdrops/new` (a claimable Merkle drop from a CSV, with its claims file to download and publish), `/airdrops/claim` (load the claims file by URL or upload, **verify it rebuilds the drop's root**, then claim). | `GullyCoreMultisend`, `GullyCoreDropFactory`, `GullyCoreMerkleDrop` |
 
-**Nothing to configure but the flag.** The addresses come from `@gullylabs/core-sdk` for
+**Nothing to configure but the flag.** The addresses come from `@gullycore/sdk` for
 `chain.id`. Where the address book records `null`, the contract is not deployed on that
 chain and the page says "coming soon on <chain>" instead of
 failing; `npm run gullycore:verify` lists which are deployed. A full fork or a local devnet
@@ -315,7 +315,7 @@ decimals than the token has is an error on its line, never a rounding.
 announced but not yet deployed to, the app renders one "Coming soon" page,
 feature by feature, and checks that the chain itself answers; it reads nothing
 else. When the SDK address book records that chain, updating
-`@gullylabs/core-sdk` turns the app on with no edit here. As this template
+`@gullycore/sdk` turns the app on with no edit here. As this template
 ships, every chain it accepts is deployed.
 
 ---
@@ -396,7 +396,7 @@ chart kit (rendered with `renderToStaticMarkup`). `npm run typecheck` and
 
 `npm run build` produces a static `dist/`. Host it anywhere. There is no server,
 no API key and no backend: the app talks to public RPC endpoints probed by
-`@gullylabs/core-sdk`, and you can put your own dedicated endpoint in front of
+`@gullycore/sdk`, and you can put your own dedicated endpoint in front of
 them with `VITE_RPC_URL`.
 
 Set `VITE_WALLETCONNECT_PROJECT_ID` if you want WalletConnect wallets in the

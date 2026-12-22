@@ -9,7 +9,7 @@
  * tell "the chain is up, Gully Core is not on it" apart from "the chain is down".
  */
 
-import { gullycoreTransport } from "@gullylabs/core-sdk";
+import { gullycoreTransport } from "@gullycore/sdk";
 import type { ReactElement } from "react";
 import { createPublicClient } from "viem";
 
@@ -59,7 +59,7 @@ export function ChainNotDeployed({ chainId, chainName }: { chainId: number; chai
             : "Checking that the chain itself answers…"}
       </p>
       <p className="state-hint">
-        When Gully Core deploys on {chainName}, updating <code>@gullylabs/core-sdk</code> brings its addresses in and this app
+        When Gully Core deploys on {chainName}, updating <code>@gullycore/sdk</code> brings its addresses in and this app
         starts working with no edit here. Until then, set <code>chain.id</code> to a chain Gully Core is deployed on to ship
         today.
       </p>

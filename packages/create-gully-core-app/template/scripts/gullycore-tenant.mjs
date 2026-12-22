@@ -131,7 +131,7 @@ async function main() {
     throw new Error("launch.* takes a share but fee.wallet is not set; a tenant config paying the zero address is refused by the kit.");
   }
 
-  const { CHAIN_RPCS, GULLYCORE_PAD_ABI } = await import("@gullylabs/core-sdk");
+  const { CHAIN_RPCS, GULLYCORE_PAD_ABI } = await import("@gullycore/sdk");
   const urls = [
     ...(config.chain.rpcUrls ?? []),
     ...(Object.values(CHAIN_RPCS).find((c) => c.chainId === chainId)?.endpoints.map((e) => e.url) ?? []),

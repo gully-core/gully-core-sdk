@@ -5,7 +5,7 @@
  * One `<script>` tag registers `<gully-buys>` (see `./buys/element.ts`) on any
  * page: no React, no bundler, no wallet, no key. Everything it needs (viem's
  * log reader, the MIT SDK's market reader and address book) is inside, so it
- * reads the chain through Gully RPC's keyless project and the Gully Core API's
+ * reads the chain through Railhaus's keyless project and the Gully Core API's
  * public reads.
  *
  * ```html

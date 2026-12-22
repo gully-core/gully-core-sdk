@@ -31,7 +31,7 @@ import {
   createCLPoolKey,
   poolKeyToId,
   type PoolKey,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 
 import { createViemAdapter } from "../src/adapters/viem.js";
 import { SwapTooLargeError, UnsupportedOperationError, type LaunchCharges, type LaunchFeeParts, type PoolInfo, type TokenInfo } from "../src/adapters/protocol.js";

@@ -26,14 +26,18 @@
 
 import { createClient, http, isAddress, type Address, type Hex, type PublicClient } from "viem";
 import { getBlock, getBlockNumber, getLogs, readContract } from "viem/actions";
-import { getDeployment } from "@gullylabs/core-sdk/deployments";
-import { gullycoreTransport } from "@gullylabs/core-sdk";
+import { getDeployment } from "@gullycore/sdk/deployments";
+import { gullycoreTransport } from "@gullycore/sdk";
 
 import { fetchPoolLocks, fetchTokenLocks, type PoolLocksData, type TokenLocksData } from "../locks/fetch.js";
 import { poolEmbedView, tokenEmbedView } from "../locks/embedModel.js";
 import { advanceChainNow, formatCountdown, lockPageUrl, type LocksBadgeView } from "../locks/model.js";
 import { scanClLpLockerTokenIds } from "../locks/scan.js";
 import { WIDGET_CSS } from "../styles/css.js";
+
+/** Where a Gully Core site serves the kit icon (02-icon/gully-core-icon-orange.svg, sha256 a70e6271…34e6a8). Answers 200
+ *  on gullycore.xyz and docs.gullycore.xyz (checked 2026-12-20); the older kit path under /kit/ answered 404. */
+export const CORE_MARK_PATH = "/brand/02-icon/gully-core-icon-orange.svg";
 
 export const LOCK_BADGE_TAG = "gullycore-lock-badge";
 
@@ -286,7 +290,7 @@ export class GullyCoreLockBadgeElement extends ElementBase {
          big it draws. */
       const mark = document.createElement("img");
       mark.className = "gullycore-brand__mark";
-      mark.src = `${site.trim().replace(/\/+$/, "")}/kit/gully-core-kit/02-icon/gully-core-icon-orange.svg`;
+      mark.src = `${site.trim().replace(/\/+$/, "")}${CORE_MARK_PATH}`;
       mark.width = 220;
       mark.height = 220;
       mark.alt = "Gully Core";

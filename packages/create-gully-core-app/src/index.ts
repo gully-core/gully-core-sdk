@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 /**
- * @gullylabs/create-core-app — the Gully Core app template: scaffold a DEX, a Launchpad or both
+ * @gullycore/create-app — the Gully Core app template: scaffold a DEX, a Launchpad or both
  * on Gully Core's shared core.
  *
  * ## What this produces, and what it deliberately does not
@@ -23,7 +23,7 @@
  *
  * This package and everything it emits are MIT. That holds only because the
  * emitted app's dependency on the protocol runs through the MIT
- * `@gullylabs/core-sdk` and ABIs rather than through GPL Solidity: an ABI call
+ * `@gullycore/sdk` and ABIs rather than through GPL Solidity: an ABI call
  * is not linking, so the front end is not a derivative work of the contracts.
  * Import GPL Solidity, or code generated from it, into the template and that
  * analysis stops holding.

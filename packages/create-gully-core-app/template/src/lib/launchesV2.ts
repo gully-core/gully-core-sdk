@@ -39,7 +39,7 @@
  * ONE IMPLEMENTATION
  * ---------------------------------------------------------------------------
  *
- * Every read here is `@gullylabs/core-sdk`'s (`readKitV2Env`, `readKitV2Limits`,
+ * Every read here is `@gullycore/sdk`'s (`readKitV2Env`, `readKitV2Limits`,
  * `readKitV2Launches`, `readKitV2Earnings`), the same code the Gully Core dapp's
  * hosted pad sites and the widgets use. This module only supplies what the SDK
  * cannot know: which kit and tenant `gullycore.config.ts` names, the app's direct
@@ -60,13 +60,13 @@ import {
   type KitV2Env,
   type KitV2Limits,
   type LaunchScanV2,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import type { Address } from "viem";
 
 import { resolveConfig } from "../config/resolve";
 import { publicClient } from "./client";
 
-export { NATIVE_ADDRESS, KitV2ClockError, launchPhase } from "@gullylabs/core-sdk";
+export { NATIVE_ADDRESS, KitV2ClockError, launchPhase } from "@gullycore/sdk";
 export type {
   EarningsV2,
   KitV2Env,
@@ -76,7 +76,7 @@ export type {
   LaunchScanV2,
   LegKindWord as LegKindName,
   TokenMeta,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 
 /**
  * Every number a launch is validated against, read off the deployed contracts.

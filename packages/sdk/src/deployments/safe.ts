@@ -116,7 +116,7 @@ const CANONICAL_1_5_0: SafeContracts = {
  * THIS IS THE BATCH-TARGET SET (`GullyCoreDeployment.safe`): see the header.
  */
 /**
- * Gully Chain Testnet's Safe v1.4.1 set. The canonical creation code and salts, deployed through the
+ * Testnet 485590's Safe v1.4.1 set. The canonical creation code and salts, deployed through the
  * Arachnid deterministic deployer on 2026-10-26 (the public deployment record); the addresses differ
  * from `CANONICAL_1_4_1` because the chain's deployer is not the canonical Safe singleton factory. The
  * governance Safe of record (`0xC552...b240`) is a proxy of `l2Singleton`: read on chain 2026-11-05
@@ -136,9 +136,8 @@ const GULLY_TESTNET_1_4_1: SafeContracts = {
 };
 
 export const SAFE_CONTRACTS: Readonly<Record<number, SafeContracts>> = {
-  485590: GULLY_TESTNET_1_4_1,
-  /* Kinetiq Elysium (99901): the Gully-route set, 1.4.1 + passkey 0.2.1, the same nine addresses as Gully Chain testnet (the Gully Core contracts repo PR #402
-     l3/safe/chains/99901.json); all 15 exact-match verified on verify.gullychain.xyz, 2026-11-09 (Multisig lane). */
+  /* Kinetiq Elysium (99901): the Gully-route set, 1.4.1 + passkey 0.2.1, the same nine addresses as testnet 485590 (the Gully Core contracts repo PR #402
+     l3/safe/chains/99901.json); all 15 exact-match verified on our Sourcify verifier, 2026-11-09 (Multisig lane). */
   99901: GULLY_TESTNET_1_4_1,
   /* Anubis (6714): all nine read with code on 2026-11-07 (rpc.anubispace.org; sizes as the Base Sepolia note below).
      Reached through the Safe singleton factory, so the addresses are Safe's canonical ones. Governance Safe VERSION 1.4.1. */

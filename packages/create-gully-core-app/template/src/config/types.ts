@@ -24,15 +24,15 @@
  */
 
 import type { Address } from "viem";
-import type { GullyCoreChainId } from "@gullylabs/core-sdk";
+import type { GullyCoreChainId } from "@gullycore/sdk";
 
 /**
  * Chains where Gully Core's shared core is deployed.
  *
  * Aliased from the SDK rather than written out, so this union cannot fall
  * behind the address book it indexes: Base (8453), BNB Chain (56), Robinhood
- * Chain (4663), Kinetiq Elysium (99901), Anubis Network (6714) and Gully Chain
- * Testnet (485590) as this template ships.
+ * Chain (4663), Kinetiq Elysium (99901) and Anubis Network (6714) as this
+ * template ships.
  */
 export type SupportedChainId = GullyCoreChainId;
 
@@ -182,7 +182,7 @@ export interface ChainConfigInput {
    * `TAKE_PORTION` action inside the plan your router executes, so it is yours
    * either way.
    *
-   * WHAT IT HAS TO BE. `@gullylabs/core-widgets` encodes calldata for Gully Core's
+   * WHAT IT HAS TO BE. `@gullycore/widgets` encodes calldata for Gully Core's
    * `UniversalRouter` ABI: `execute(bytes commands, bytes[] inputs, uint256
    * deadline)`, the Infinity command set, the fee action — and it grants the
    * input token's Permit2 allowance to THIS address. So this must be a
@@ -256,7 +256,7 @@ export interface ChainConfigInput {
  * Where the front end's revenue comes from.
  *
  * This is a fee on the swap OUTPUT, taken inside the same transaction as the
- * swap by `@gullylabs/core-widgets` — a `TAKE_PORTION` action in the swap plan,
+ * swap by `@gullycore/widgets` — a `TAKE_PORTION` action in the swap plan,
  * not an accounting entry settled later. It either happens atomically or the
  * whole transaction reverts.
  *
@@ -267,7 +267,7 @@ export interface FeeConfig {
   /** Address the fee is paid to. Required whenever `bps > 0`. */
   readonly wallet: Address | null;
   /**
-   * Fee in basis points of the swap output. `@gullylabs/core-widgets` refuses
+   * Fee in basis points of the swap output. `@gullycore/widgets` refuses
    * anything above 100 bps (1%), so a value above that is a build-time error
    * rather than a business decision.
    */
@@ -306,7 +306,7 @@ export interface FeeConfig {
  * router — to the protocol. It is not an integrator share: you do not earn it.
  *
  * AND THE RULE THAT DECIDES WHETHER IT RUNS AT ALL: a routed fill has no
- * integrator step, so `@gullylabs/core-widgets` IGNORES the router while your
+ * integrator step, so `@gullycore/widgets` IGNORES the router while your
  * `fee.bps` is above zero rather than silently drop your fee. Routing is
  * therefore only live with `fee.bps: 0`; `resolveConfig` names that as a
  * warning so it is a decision rather than a surprise. (A launch's integrator

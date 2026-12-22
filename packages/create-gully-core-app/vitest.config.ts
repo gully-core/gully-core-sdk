@@ -12,7 +12,7 @@ import { defineConfig } from "vitest/config";
  * while verifying the `chain.router` work: eight new tests were green in a scratch install and
  * invisible to every command anyone actually runs.)
  *
- * The objection is answered rather than ignored: `viem` and `@gullylabs/core-sdk` are now
+ * The objection is answered rather than ignored: `viem` and `@gullycore/sdk` are now
  * devDependencies of THIS package, pinned to exactly what `template/package.json` declares, so
  * "whatever this package happens to have installed" is the template's own stack. Keep them in step
  * — if the template bumps `viem`, bump it here in the same commit or this stops testing the thing

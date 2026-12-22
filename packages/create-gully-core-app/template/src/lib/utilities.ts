@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
 /**
  * Reads for the Gully Core utilities (Team splits, locks, airdrops), through the MIT
- * SDK (`@gullylabs/core-sdk/split`, `/lock`, `/drop`). This module only adds
+ * SDK (`@gullycore/sdk/split`, `/lock`, `/drop`). This module only adds
  * what the SDK cannot know: which addresses `gullycore.config.ts` and the address
  * book resolve to, the configured token list, the configured launch kit (whose
  * lockers, guards and fee credits pay a split), and the log-scan start block.
  */
 
-import { NATIVE_ADDRESS, readTokenMeta, type TokenMeta } from "@gullylabs/core-sdk";
+import { NATIVE_ADDRESS, readTokenMeta, type TokenMeta } from "@gullycore/sdk";
 import {
   findClLpLockerTokenIds,
   readCLPoolState,
@@ -18,8 +18,8 @@ import {
   summarizePoolLocks,
   type FeeGateTerms,
   type PoolLockSummary,
-} from "@gullylabs/core-sdk/lock";
-import { GULLYCORE_SPLIT_FACTORY_ABI, type SplitSource } from "@gullylabs/core-sdk/split";
+} from "@gullycore/sdk/lock";
+import { GULLYCORE_SPLIT_FACTORY_ABI, type SplitSource } from "@gullycore/sdk/split";
 import { zeroAddress, type Address, type Hex } from "viem";
 
 import { resolveConfig } from "../config/resolve";

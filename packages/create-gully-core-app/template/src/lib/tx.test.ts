@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-import { GULLYCORE_MERKLE_DROP_ABI } from "@gullylabs/core-sdk/drop";
-import { GULLYCORE_TOKEN_LOCK_ABI } from "@gullylabs/core-sdk/lock";
+import { GULLYCORE_MERKLE_DROP_ABI } from "@gullycore/sdk/drop";
+import { GULLYCORE_TOKEN_LOCK_ABI } from "@gullycore/sdk/lock";
 import { encodeErrorResult, UserRejectedRequestError, type Abi } from "viem";
 import { describe, expect, it } from "vitest";
 

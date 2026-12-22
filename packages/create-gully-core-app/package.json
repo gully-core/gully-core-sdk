@@ -1,7 +1,7 @@
 {
-  "name": "@gullylabs/create-core-app",
-  "version": "0.5.0",
-  "description": "The Gully Core app template: scaffold a DEX, a Launchpad or both on Gully Core's shared core. npm create @gullylabs/core-app. MIT, one config file, no core deployment.",
+  "name": "@gullycore/create-app",
+  "version": "0.6.3",
+  "description": "The Gully Core app template: scaffold a DEX, a Launchpad or both on Gully Core's shared core. npm create @gullycore/app. MIT, one config file, no core deployment.",
   "license": "MIT",
   "homepage": "https://docs.gullycore.xyz",
   "publishConfig": {
@@ -37,7 +37,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
-    "test:template": "node scripts/test-template.mjs"
+    "test:template": "node scripts/test-template.mjs",
+    "prepack": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
+    "domain-sweep": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
   },
   "keywords": [
     "gullycore",
@@ -54,7 +56,7 @@
     "vite"
   ],
   "devDependencies": {
-    "@gullylabs/core-sdk": "workspace:*",
+    "@gullycore/sdk": "workspace:*",
     "@types/node": "^22.7.0",
     "typescript": "^5.6.0",
     "viem": "^2.56.3",
@@ -62,11 +64,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gully-labs/gully-core-sdk.git",
+    "url": "git+https://github.com/gully-core/gully-core-sdk.git",
     "directory": "packages/create-gully-core-app"
   },
   "bugs": {
-    "url": "https://github.com/gully-labs/gully-core-sdk/issues"
+    "url": "https://github.com/gully-core/gully-core-sdk/issues"
   },
   "author": "Gully Labs (https://gullylabs.xyz)"
 }

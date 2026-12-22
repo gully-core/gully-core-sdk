@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { erc20Abi } from "viem";
-import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI } from "@gullylabs/core-sdk/trading";
-import { LAUNCHPAD_KIT_V2_RULES_ABI } from "@gullylabs/core-sdk";
-import { GULLYCORE_TOKEN_LOCK_ABI } from "@gullylabs/core-sdk/launchpad";
+import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI } from "@gullycore/sdk/trading";
+import { LAUNCHPAD_KIT_V2_RULES_ABI } from "@gullycore/sdk";
+import { GULLYCORE_TOKEN_LOCK_ABI } from "@gullycore/sdk/launchpad";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { bashScript, commandTree, fishScript, powershellScript, runCompletion, zshScript } from "../src/commands/completion.js";
@@ -69,20 +69,20 @@ const QUOTE = {
 describe("gullycore chain", () => {
   it("list: only the book's chains are deployed; every target is listed and none is invented", () => {
     const rows = chainRows();
-    expect(rows.map((r) => r.chainId).slice(0, 7)).toEqual([485590, 6714, 4663, 8453, 56, 99901, 999]);
-    expect(rows.filter((r) => r.deployed).map((r) => r.chainId)).toEqual([485590, 6714, 4663, 8453, 56, 99901]);
+    expect(rows.map((r) => r.chainId).slice(0, 6)).toEqual([6714, 4663, 8453, 56, 99901, 999]);
+    expect(rows.filter((r) => r.deployed).map((r) => r.chainId)).toEqual([6714, 4663, 8453, 56, 99901]);
     expect(rows.find((r) => r.chainId === 6714)?.network).toBe("mainnet");
     expect(rows.find((r) => r.chainId === 999)?.status).toBe("no deployment yet");
     expect(rows.find((r) => r.chainId === 6714)?.note).toMatch(/gasDAI/);
   });
   it("list --json is one document", async () => {
     const r = await capture(() => runChain(["list", "--json"]));
-    expect(parse(r.stdout).result.chains).toHaveLength(7);
+    expect(parse(r.stdout).result.chains).toHaveLength(6);
     expect(r.stdout).not.toContain("audited");
   });
-  it("human output opens with the brand line, with the exact audit wording", async () => {
+  it("human output opens with the brand line, and claims no audit", async () => {
     const r = await capture(() => runChain(["list"]));
-    expect(r.stdout.split("\n")[0]).toBe("Gully Core by Gully Labs · built on PancakeSwap Infinity's audited core");
+    expect(r.stdout.split("\n")[0]).toBe("Gully Core by Gully Labs · a fork of PancakeSwap Infinity");
   });
   it("status reads the chain live", async () => {
     rpc.on(BOOK.launchpadV2.launchpadKitV2 as `0x${string}`, LAUNCHPAD_KIT_V2_RULES_ABI, "MIN_TRADE_FEE_PIPS", 10_000);
@@ -201,7 +201,7 @@ describe("gullycore fees", () => {
     expect(d.sentence).toMatch(/starts with release 3/);
   });
   it("reports the controller's builder fee when it has one, and whether it is the rule for a pool created today", async () => {
-    const { BUILDER_FEE_ABI, builderFeePipsNow } = await import("@gullylabs/core-sdk");
+    const { BUILDER_FEE_ABI, builderFeePipsNow } = await import("@gullycore/sdk");
     const rule = builderFeePipsNow();
     rpc.on(BOOK.feeController, BUILDER_FEE_ABI, "builderFee", rule);
     const d = parse((await capture(() => runFees([...chain(), "--json"]))).stdout).result;
@@ -339,7 +339,7 @@ describe("gullycore swap", () => {
     await expect(capture(() => runSwapExec([...swapArgs(), "--pool", POOL_ID, "--from", SENDER, "--min-out", "0.5"]))).rejects.toMatchObject({ exitCode: EXIT.REFUSED });
   });
   it("exec through the router builds approvals locally and refuses an unknown spender", () => {
-    const ctx = resolveChain({ chain: "485590", env: {} });
+    const ctx = resolveChain({ chain: "485590", rpc: "http://127.0.0.1:1", env: {} });
     const t = { token: TOKEN_A, amount: 5n, permit2: BOOK.permit2, targets: [BOOK.universalRouter], expiry: 10n, symbol: "AAA" };
     const steps = approvalsFrom(ctx, SENDER, [{ kind: "erc20-approve", token: TOKEN_A, spender: BOOK.permit2, to: TOKEN_A, data: "0xdead", amount: 2n ** 200n }], t);
     expect(steps[0]?.tx.data).not.toBe("0xdead");
@@ -422,7 +422,7 @@ describe("gullycore liquidity", () => {
   });
   it("remove from bins needs what the sender holds", async () => {
     const bin = { ...KEY, poolManager: BOOK.binPoolManager };
-    const { poolKeyToId, encodeBinPoolParameters } = await import("@gullylabs/core-sdk");
+    const { poolKeyToId, encodeBinPoolParameters } = await import("@gullycore/sdk");
     const key = { ...bin, parameters: encodeBinPoolParameters(0, 10) };
     const id = poolKeyToId(key);
     rpc.api(`/v1/chains/485590/pools/${id}`, { ...apiPool(key, id), poolType: "Bin" });

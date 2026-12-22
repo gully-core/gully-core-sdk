@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 /** What the pool managers charge, read from the chain. Rules come from the SDK; the numbers come from here. */
 
-import { decodeProtocolFee, poolKeyToTuple, type PoolKey } from "@gullylabs/core-sdk";
+import { decodeProtocolFee, poolKeyToTuple, type PoolKey } from "@gullycore/sdk";
 import { parseAbi, type Address, type Hex } from "viem";
 
 import { pipsPercent } from "./amounts.js";

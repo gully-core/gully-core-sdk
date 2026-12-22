@@ -1,0 +1,52 @@
+{
+  "name": "@gullycore/create-hook",
+  "version": "0.3.0",
+  "description": "Scaffold a hook contract for Gully Core pools in one command: npm create @gullycore/hook. A Foundry project with the hook, a test and a deploy script. Runs the create-gully-core-hook scaffolder from @gullycore/cli.",
+  "license": "MIT",
+  "homepage": "https://docs.gullycore.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gully-core/gully-core-sdk.git",
+    "directory": "packages/create-gully-core-hook"
+  },
+  "bugs": {
+    "url": "https://github.com/gully-core/gully-core-sdk/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "bin": {
+    "create-hook": "./bin/create-hook.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/smoke.test.js",
+    "prepack": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
+    "domain-sweep": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
+  },
+  "keywords": [
+    "gullycore",
+    "hooks",
+    "hook",
+    "amm",
+    "foundry",
+    "solidity",
+    "scaffold",
+    "create",
+    "defi"
+  ],
+  "dependencies": {
+    "@gullycore/cli": "workspace:*"
+  },
+  "author": "Gully Labs (https://gullylabs.xyz)"
+}

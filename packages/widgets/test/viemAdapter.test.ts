@@ -49,7 +49,7 @@ import {
   poolKeyToId,
   type PoolId,
   type PoolKey,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import { createViemAdapter } from "../src/adapters/viem.js";
 import { UnsupportedOperationError, type PoolInfo, type TokenInfo } from "../src/adapters/protocol.js";
 import { ChainConfigError, type ChainConfig, type ContractAddresses } from "../src/config/chain.js";

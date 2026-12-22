@@ -124,7 +124,7 @@ export class ChainConfigError extends Error {
   readonly contract: ContractName | null;
 
   constructor(message: string, chainId: number, contract: ContractName | null = null) {
-    super(`[@gullylabs/core-widgets] ${message}`);
+    super(`[@gullycore/widgets] ${message}`);
     this.name = "ChainConfigError";
     this.chainId = chainId;
     this.contract = contract;

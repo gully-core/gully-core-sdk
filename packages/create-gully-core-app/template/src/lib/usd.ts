@@ -20,7 +20,7 @@
  * but derives a PERMANENT figure from it, and says which source it used.
  */
 
-import { isNativeUsdQuote, resolveNativeUsd, type NativeUsdQuote, type NativeUsdResult } from "@gullylabs/core-sdk";
+import { isNativeUsdQuote, resolveNativeUsd, type NativeUsdQuote, type NativeUsdResult } from "@gullycore/sdk";
 
 import { resolveConfig } from "../config/resolve";
 import { publicClient } from "./client";

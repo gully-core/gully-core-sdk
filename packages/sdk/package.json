@@ -1,16 +1,16 @@
 {
-  "name": "@gullylabs/core-sdk",
-  "version": "0.5.0",
-  "description": "MIT TypeScript SDK for Gully Core on Anubis, Robinhood Chain, Base, BNB Chain, Kinetiq Elysium and Gully Chain Testnet: the deployed contract address book, pool key/id derivation, hook permission bitmaps, typed events, quotes and the Gully Core registry. Build hooks without importing GPL Solidity.",
+  "name": "@gullycore/sdk",
+  "version": "0.7.0",
+  "description": "MIT TypeScript SDK for Gully Core on Anubis, Robinhood Chain, Base, BNB Chain and Kinetiq Elysium: the deployed contract address book, pool key/id derivation, hook permission bitmaps, typed events, quotes and the Gully Core registry. Build hooks without importing GPL Solidity.",
   "license": "MIT",
   "homepage": "https://docs.gullycore.xyz",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gully-labs/gully-core-sdk.git",
+    "url": "git+https://github.com/gully-core/gully-core-sdk.git",
     "directory": "packages/sdk"
   },
   "bugs": {
-    "url": "https://github.com/gully-labs/gully-core-sdk/issues"
+    "url": "https://github.com/gully-core/gully-core-sdk/issues"
   },
   "publishConfig": {
     "access": "public",
@@ -181,6 +181,16 @@
         "default": "./dist/cjs/router/index.js"
       }
     },
+    "./api": {
+      "import": {
+        "types": "./dist/api/index.d.ts",
+        "default": "./dist/api/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/api/index.d.ts",
+        "default": "./dist/cjs/api/index.js"
+      }
+    },
     "./solana": {
       "import": {
         "types": "./dist/solana/index.d.ts",
@@ -223,19 +233,21 @@
     "generate:registry": "node scripts/generate-registry-abi.mjs",
     "generate:trading": "node scripts/generate-trading-abi.mjs",
     "generate:stockfeeds": "node scripts/generate-stock-feeds.mjs",
+    "generate:api": "node scripts/generate-api.mjs",
     "generate:deployments": "node scripts/generate-deployments.mjs",
     "generate:check": "node scripts/generate-deployments.mjs --check && node scripts/generate-events.mjs --check && node scripts/generate-launchpad-abi.mjs --check && node scripts/generate-registry-abi.mjs --check && node scripts/generate-trading-abi.mjs --check",
     "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"require('node:fs').writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }) + String.fromCharCode(10))\"",
     "build:generate": "npm run generate && npm run build:ci",
     "build:ci": "tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"require('node:fs').writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }) + String.fromCharCode(10))\"",
-    "prepack": "npm run clean && npm run build:ci",
+    "prepack": "npm run clean && npm run build:ci && node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
     "prepublishOnly": "npm run generate:check && npm run build && npm test",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "generate:nativefeeds": "node scripts/generate-native-feeds.mjs",
-    "sync-check": "node scripts/sync-check.mjs"
+    "sync-check": "node scripts/sync-check.mjs",
+    "domain-sweep": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
   },
   "keywords": [
     "gullycore",

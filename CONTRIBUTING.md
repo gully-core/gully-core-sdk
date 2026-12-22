@@ -12,5 +12,5 @@ pnpm build && pnpm typecheck && pnpm test
 ```
 
 Addresses are never edited by hand. They are generated from the public deployment records in
-https://github.com/gully-labs/gully-core/tree/main/deployments (`packages/sdk/records`), and `pnpm sync-check`
+https://github.com/gully-core/gully-core/tree/main/deployments (`packages/sdk/records`), and `pnpm sync-check`
 fails when they differ.

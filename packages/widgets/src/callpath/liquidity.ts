@@ -22,7 +22,7 @@
  */
 
 import { encodeAbiParameters, encodeFunctionData, type Address, type Hex } from "viem";
-import { NATIVE_CURRENCY, type PoolKey } from "@gullylabs/core-sdk";
+import { NATIVE_CURRENCY, type PoolKey } from "@gullycore/sdk";
 import { ACTIONS, MSG_SENDER, POSITION_MANAGER_ABI } from "./constants.js";
 import { plan } from "./plan.js";
 import { POOL_KEY_COMPONENTS } from "./swap.js";
@@ -162,7 +162,7 @@ export interface BuildCLMintArgs {
 export function buildCLMintCall(args: BuildCLMintArgs): EncodedLiquidityCall {
   assertTickRange(args.tickLower, args.tickUpper);
   if (args.liquidity <= 0n) {
-    throw new RangeError(`[@gullylabs/core-widgets] liquidity must be positive: ${args.liquidity}`);
+    throw new RangeError(`[@gullycore/widgets] liquidity must be positive: ${args.liquidity}`);
   }
   const p = plan()
     .add(
@@ -216,7 +216,7 @@ export interface BuildCLDecreaseArgs {
 export function buildCLDecreaseCall(args: BuildCLDecreaseArgs): EncodedLiquidityCall {
   if (args.liquidity <= 0n) {
     throw new RangeError(
-      `[@gullylabs/core-widgets] liquidity to remove must be positive: ${args.liquidity}`,
+      `[@gullycore/widgets] liquidity to remove must be positive: ${args.liquidity}`,
     );
   }
   const recipient = args.recipient === args.owner ? MSG_SENDER : args.recipient;
@@ -280,16 +280,16 @@ export interface BuildBinAddArgs {
 export function buildBinAddCall(args: BuildBinAddArgs): EncodedLiquidityCall {
   const binCount = args.deltaIds.length;
   if (binCount === 0) {
-    throw new RangeError("[@gullylabs/core-widgets] a bin mint must target at least one bin");
+    throw new RangeError("[@gullycore/widgets] a bin mint must target at least one bin");
   }
   if (args.distributionX.length !== binCount || args.distributionY.length !== binCount) {
     throw new RangeError(
-      "[@gullylabs/core-widgets] deltaIds, distributionX and distributionY must be the same length",
+      "[@gullycore/widgets] deltaIds, distributionX and distributionY must be the same length",
     );
   }
   if (!Number.isInteger(args.activeIdDesired) || args.activeIdDesired < 0) {
     throw new RangeError(
-      `[@gullylabs/core-widgets] activeIdDesired must be a non-negative integer: ${args.activeIdDesired}`,
+      `[@gullycore/widgets] activeIdDesired must be a non-negative integer: ${args.activeIdDesired}`,
     );
   }
 
@@ -355,10 +355,10 @@ export interface BuildBinRemoveArgs {
 /** Encodes `BIN_REMOVE_LIQUIDITY` followed by `TAKE_PAIR`. */
 export function buildBinRemoveCall(args: BuildBinRemoveArgs): EncodedLiquidityCall {
   if (args.ids.length === 0) {
-    throw new RangeError("[@gullylabs/core-widgets] a bin burn must target at least one bin");
+    throw new RangeError("[@gullycore/widgets] a bin burn must target at least one bin");
   }
   if (args.ids.length !== args.amounts.length) {
-    throw new RangeError("[@gullylabs/core-widgets] ids and amounts must be the same length");
+    throw new RangeError("[@gullycore/widgets] ids and amounts must be the same length");
   }
   const recipient = args.recipient === args.from ? MSG_SENDER : args.recipient;
   const p = plan()
@@ -402,12 +402,12 @@ export function buildBinRemoveCall(args: BuildBinRemoveArgs): EncodedLiquidityCa
 function assertTickRange(tickLower: number, tickUpper: number): void {
   if (!Number.isInteger(tickLower) || !Number.isInteger(tickUpper)) {
     throw new RangeError(
-      `[@gullylabs/core-widgets] ticks must be integers: [${tickLower}, ${tickUpper}]`,
+      `[@gullycore/widgets] ticks must be integers: [${tickLower}, ${tickUpper}]`,
     );
   }
   if (tickLower >= tickUpper) {
     throw new RangeError(
-      `[@gullylabs/core-widgets] tickLower must be below tickUpper: [${tickLower}, ${tickUpper}]`,
+      `[@gullycore/widgets] tickLower must be below tickUpper: [${tickLower}, ${tickUpper}]`,
     );
   }
 }

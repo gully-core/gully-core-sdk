@@ -40,7 +40,7 @@ chain and does the whole launch in one call. I am NOT deploying the kit, the gua
 
 ## My setup
 
-- Chain: Anubis (6714)                   <-- or Gully Chain Testnet 485590
+- Chain: Anubis (6714)                   <-- or Base 8453, BNB Chain 56, Robinhood 4663, Elysium 99901
 - Quote token: <symbol>                   <-- what launches trade against (native or an ERC-20 from the token list)
 - My fee wallet: 0x0000000000000000000000000000000000000000   <-- REPLACE. Not optional: a zero
   recipient does not revert, it forfeits the revenue. Refuse to wire it and ask me for a real address.
@@ -50,10 +50,10 @@ chain and does the whole launch in one call. I am NOT deploying the kit, the gua
 
 1. ADDRESSES AND LAUNCH MATHS COME FROM THE SDK. NEVER HAND-ROLL EITHER.
 
-   NOTHING IS PUBLISHED ON NPM YET: `@gullylabs/core-sdk` does not resolve from the registry
+   NOTHING IS PUBLISHED ON NPM YET: `@gullycore/sdk` does not resolve from the registry
    today. Until it does, install the SDK from a tarball Gully Core gives you, or vendor it the way
    the public DEX template does (`npm install ./vendor/gullycore-sdk-<version>.tgz viem`).
-   When it is published, the line is `npm install @gullylabs/core-sdk viem`.
+   When it is published, the line is `npm install @gullycore/sdk viem`.
 
    import {
      getDeployment, requireContract, GULLYCORE_CHAIN_IDS,
@@ -63,7 +63,7 @@ chain and does the whole launch in one call. I am NOT deploying the kit, the gua
      readGuardFeeParts, guardBuyCharges, largestExactInputFor, decodeSwapNotFilled,
      readGuardGeneration, readGuardLpShareBps, PRESET, NO_TAX, LAUNCH_TAX_LIMITS,
      buildLaunchAndBuyV2, decodeLaunchAndBuyResult,
-   } from "@gullylabs/core-sdk"
+   } from "@gullycore/sdk"
 
    const d = getDeployment(6714)       // undefined on a chain Gully Core has no record for: say so in the UI
    if (!d) throw new Error("Gully Core is not on this chain yet")
@@ -159,8 +159,8 @@ chain and does the whole launch in one call. I am NOT deploying the kit, the gua
 
 9. TRADES GO THROUGH GULLY CORE'S ROUTER, AND EVERY ROUTER TRANSACTION IS VERIFIED.
 
-   import { GullyCoreRouterClient, verifySwapCalldata } from "@gullylabs/core-sdk/router"
-   const router = new GullyCoreRouterClient({ baseUrl: "https://gullychain.xyz/core" })
+   import { GullyCoreRouterClient, verifySwapCalldata } from "@gullycore/sdk/router"
+   const router = new GullyCoreRouterClient({ baseUrl: "https://app.gullycore.xyz" })
 
    `router.swap(...)` checks the transaction's target against the SDK's own address book and
    decodes the calldata. If you build a transaction any other way from the API's answer, call
@@ -183,7 +183,7 @@ chain and does the whole launch in one call. I am NOT deploying the kit, the gua
 11. NEVER RENDER A NUMBER YOU DID NOT READ.
 
    Every figure comes from the chain, the SDK's address book and token list, or the public API
-   (`https://gullychain.xyz/core/v1/...`, e.g. `/v1/launches`, `/v1/chains/:chainId/pools/:poolId`).
+   (`https://app.gullycore.xyz/v1/...`, e.g. `/v1/launches`, `/v1/chains/:chainId/pools/:poolId`).
    No mock data, no sample series. Four distinct states per panel: loading, error, empty,
    not available on this chain. Two trades are not a chart: say the count.
 

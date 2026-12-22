@@ -49,7 +49,7 @@ export class ActionPlan {
   /** `abi.encode(bytes actions, bytes[] params)`. */
   encode(): Hex {
     if (this.#steps.length === 0) {
-      throw new Error("[@gullylabs/core-widgets] cannot encode an empty action plan");
+      throw new Error("[@gullycore/widgets] cannot encode an empty action plan");
     }
     const actions = concatHex(
       this.#steps.map((step) => `0x${step.action.toString(16).padStart(2, "0")}` as Hex),

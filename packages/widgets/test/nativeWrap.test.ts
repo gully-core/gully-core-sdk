@@ -8,8 +8,8 @@
 
 import { describe, expect, it } from "vitest";
 import { decodeAbiParameters, decodeFunctionData, type Address, type Hex, type PublicClient } from "viem";
-import { createCLPoolKey, poolKeyToId, type PoolKey } from "@gullylabs/core-sdk";
-import { UnverifiedSwapCalldata, verifySwapCalldata } from "@gullylabs/core-sdk/router";
+import { createCLPoolKey, poolKeyToId, type PoolKey } from "@gullycore/sdk";
+import { UnverifiedSwapCalldata, verifySwapCalldata } from "@gullycore/sdk/router";
 import { ACTIONS, ADDRESS_THIS, COMMANDS, MSG_SENDER, UNIVERSAL_ROUTER_ABI } from "../src/callpath/constants.js";
 import { buildSwapCall, type SwapHop } from "../src/callpath/swap.js";
 import { NO_INTEGRATOR_FEE } from "../src/config/integrator.js";

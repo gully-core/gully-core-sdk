@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { GULLYCORE_DEPLOYMENTS, IPFS_GATEWAYS } from "@gullylabs/core-sdk";
+import { GULLYCORE_DEPLOYMENTS, IPFS_GATEWAYS } from "@gullycore/sdk";
 import { describe, expect, it } from "vitest";
 
 import config from "../../gullycore.config";

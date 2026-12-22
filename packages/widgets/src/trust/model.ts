@@ -3,7 +3,7 @@
  * Token trust: the pure half of `TokenTrustPanel`.
  *
  * Turns the SDK's `readTokenTrust` result into labelled rows, each carrying
- * the words (from `@gullylabs/core-sdk/trust`'s formatters, so every surface
+ * the words (from `@gullycore/sdk/trust`'s formatters, so every surface
  * says the same thing) and the contract each figure came from (name and
  * address, linkable; no view names or block numbers in user copy — owner rule
  * 2026-09-27). Nothing is added that was not read; nothing says "safe".
@@ -26,7 +26,7 @@ import {
   type TrustLine,
   type TrustSource,
   type TrustTone,
-} from "@gullylabs/core-sdk/trust";
+} from "@gullycore/sdk/trust";
 import { shareBarFromBps, tokenShareBar, type ShareBarView } from "../locks/model.js";
 
 export interface TrustRowView {

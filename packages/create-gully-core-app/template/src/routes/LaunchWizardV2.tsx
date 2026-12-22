@@ -47,7 +47,7 @@ import {
   kitV2LegSupplies,
   launchSplitBounds,
   type BinShapeName,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { formatEther, getAddress, isAddress, parseUnits, type Address, type Hex } from "viem";
@@ -75,9 +75,9 @@ import { readTokenMeta } from "../lib/tokens";
 import { usdNote, usdQuoteOf, useNativeUsd } from "../lib/usd";
 import { useDraft } from "../lib/useDraft";
 import { isFactorySplit } from "../lib/utilities";
-import { readSplit } from "@gullylabs/core-sdk/split";
+import { readSplit } from "@gullycore/sdk/split";
 import { useAsync, type AsyncState } from "../lib/useAsync";
-import type { NativeUsdResult } from "@gullylabs/core-sdk";
+import type { NativeUsdResult } from "@gullycore/sdk";
 
 const CUSTOM_QUOTE = "custom";
 

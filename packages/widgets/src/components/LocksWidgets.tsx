@@ -77,7 +77,7 @@ export interface LocksWidgetProps {
   readonly wording?: "default" | "embed";
   /**
    * The Gully Core icon (kit 02-icon, e.g.
-   * `<gullycore site>/kit/gully-core-kit/02-icon/gully-core-icon-orange.svg`: one file for both grounds), shown at
+   * `<gullycore site>/brand/02-icon/gully-core-icon-orange.svg`: one file for both grounds), shown at
    * the kit's 24 px minimum beside "Read from chain". Omit for no mark.
    */
   readonly brandMarkUrl?: string;

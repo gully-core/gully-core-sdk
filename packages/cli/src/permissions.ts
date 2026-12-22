@@ -15,7 +15,7 @@
  * second source for it to drift from.
  *
  * The bit offsets, dependency rules and encoding are reused from
- * `@gullylabs/core-sdk` (`src/hooks/bitmap.ts` and `src/types/parameters.ts`)
+ * `@gullycore/sdk` (`src/hooks/bitmap.ts` and `src/types/parameters.ts`)
  * rather than re-derived. `test/parity.test.ts` reads the offsets straight out
  * of `packages/core/src/pool-cl/interfaces/ICLHooks.sol` and the constants out
  * of `packages/hooks/src/base/BaseCLHook.sol` and asserts all three agree.
@@ -29,7 +29,7 @@ import {
   HOOK_PERMISSION_DEPENDENCIES,
   validateHookRegistrationBitmap,
   type CLHookFlagName,
-} from "@gullylabs/core-sdk";
+} from "@gullycore/sdk";
 import { UserError } from "./util/log.js";
 
 export type PermissionName = CLHookFlagName;

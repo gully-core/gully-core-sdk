@@ -2,8 +2,8 @@
 /** Entry point. Applies the brand tokens, then mounts. */
 
 import "@rainbow-me/rainbowkit/styles.css";
-import "@gullylabs/core-connect/styles.css";
-import "@gullylabs/core-widgets/styles.css";
+import "@gullycore/connect/styles.css";
+import "@gullycore/widgets/styles.css";
 import "./styles.css";
 
 import { StrictMode } from "react";

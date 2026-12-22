@@ -21,7 +21,7 @@ import { applyTokens, findUnresolvedTokens, tokensFor } from "../src/template.js
 import { scaffold, templateRoot } from "../src/scaffold.js";
 import { copyTree, listFiles } from "../src/util/fsx.js";
 import { parseArgs } from "../src/util/args.js";
-import { GULLYCORE_CHAIN_IDS, GULLYCORE_DEPLOYMENTS, isGullyCoreChainId, type GullyCoreChainId } from "@gullylabs/core-sdk";
+import { GULLYCORE_CHAIN_IDS, GULLYCORE_DEPLOYMENTS, isGullyCoreChainId, type GullyCoreChainId } from "@gullycore/sdk";
 
 /* Obviously synthetic: a fixture, never anybody's wallet. */
 const FEE_WALLET = "0x00000000000000000000000000000000000dC0dE";
@@ -64,10 +64,9 @@ describe("options", () => {
     expect(normalizeChain("elysium")).toBe(99901);
     expect(normalizeChain("Anubis")).toBe(6714);
     // every display name --help prints is accepted, any case and spacing
-    expect(normalizeChain("gully chain testnet")).toBe(485590);
+    expect(normalizeChain("anubis network")).toBe(6714);
     expect(normalizeChain("BNB Chain")).toBe(56);
     expect(normalizeChain("kinetiq elysium")).toBe(99901);
-    expect(normalizeChain("gully-testnet")).toBe(485590);
     expect(normalizeChain("bnb")).toBe(56);
     expect(normalizeChain("bsc")).toBe(56);
     expect(normalizeChain("robinhood")).toBe(4663);
@@ -79,14 +78,14 @@ describe("options", () => {
     /* `polygon` is one the SDK does not target at all; Sepolia and the chains the owner
        took off the rollout (Monad, Ink, Cronos, Arc) are refused the same way: nothing is
        deployed there and nothing is announced, so they are not "coming soon". */
-    for (const chain of ["polygon", "sepolia", "11155111", "hyperevm", "999", "monad", "143", "ink", "57073", "cronos", "25", "arc", "5042"]) {
-      expect(() => normalizeChain(chain)).toThrow(/Gully Core's shared core is deployed on: Base \(8453\), BNB Chain \(56\), Robinhood Chain \(4663\), Kinetiq Elysium \(99901\), Anubis Network \(6714\), Gully Chain Testnet \(485590\)/);
+    for (const chain of ["polygon", "485590", "gully-testnet", "sepolia", "11155111", "hyperevm", "999", "monad", "143", "ink", "57073", "cronos", "25", "arc", "5042"]) {
+      expect(() => normalizeChain(chain)).toThrow(/Gully Core's shared core is deployed on: Base \(8453\), BNB Chain \(56\), Robinhood Chain \(4663\), Kinetiq Elysium \(99901\), Anubis Network \(6714\)\. /);
       expect(() => normalizeChain(chain)).not.toThrow(/Coming soon/);
     }
   });
 
-  it("accepts the six deployed chains, marked deployed", () => {
-    for (const [chain, id, name] of [["8453", 8453, "Base"], ["bnb", 56, "BNB Chain"], ["robinhood", 4663, "Robinhood Chain"], ["elysium", 99901, "Kinetiq Elysium"], ["anubis", 6714, "Anubis Network"], ["485590", 485590, "Gully Chain Testnet"]] as const) {
+  it("accepts the five deployed chains, marked deployed", () => {
+    for (const [chain, id, name] of [["8453", 8453, "Base"], ["bnb", 56, "BNB Chain"], ["robinhood", 4663, "Robinhood Chain"], ["elysium", 99901, "Kinetiq Elysium"], ["anubis", 6714, "Anubis Network"]] as const) {
       expect(normalizeChain(chain)).toBe(id);
       const options = resolveOptions({ directory: "x", chain });
       expect(options.chainName).toBe(name);
@@ -252,21 +251,22 @@ describe("the template itself", () => {
     }
   });
 
-  it("only asks for @gullylabs versions that are on npm or published before this package", async () => {
+  it("only asks for @gullycore versions that are on npm or published before this package", async () => {
     // A range that no published version satisfies makes `npm install` fail in
     // every fresh app. Allowed: a version on npm (list below; add it once it is
     // published), or the version of the package in this workspace, because
-    // scripts/publish.sh publishes core-sdk, core-connect and core-widgets
-    // BEFORE create-core-app and stops at the first failure, so create-core-app
-    // never reaches npm ahead of what its template installs.
+    // scripts/publish.sh publishes sdk, connect and widgets BEFORE create-app
+    // and stops at the first failure, so create-app never reaches npm ahead of
+    // what its template installs. Nothing is on npm under @gullycore yet (the
+    // older versions are under the old @gullylabs/core-* names).
     const ON_NPM: Record<string, string[]> = {
-      "@gullylabs/core-sdk": ["0.3.0", "0.3.1"],
-      "@gullylabs/core-connect": ["0.2.0"],
-      "@gullylabs/core-widgets": ["0.3.0"],
+      "@gullycore/sdk": [],
+      "@gullycore/connect": [],
+      "@gullycore/widgets": [],
     };
     let workspace = templateRoot();
     for (let i = 0; i < 5 && !existsSync(join(workspace, "pnpm-workspace.yaml")); i++) workspace = join(workspace, "..");
-    const dirs: Record<string, string> = { "@gullylabs/core-sdk": "sdk", "@gullylabs/core-connect": "connect", "@gullylabs/core-widgets": "widgets" };
+    const dirs: Record<string, string> = { "@gullycore/sdk": "sdk", "@gullycore/connect": "connect", "@gullycore/widgets": "widgets" };
     const PUBLISHED: Record<string, string[]> = {};
     for (const [name, list] of Object.entries(ON_NPM)) {
       const dir = dirs[name]!;
@@ -280,7 +280,7 @@ describe("the template itself", () => {
       devDependencies: Record<string, string>;
     };
     const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-    const own = Object.entries(deps).filter(([name]) => name.startsWith("@gullylabs/"));
+    const own = Object.entries(deps).filter(([name]) => name.startsWith("@gullycore/"));
     expect(own.length).toBeGreaterThan(0);
     for (const [name, range] of own) {
       const published = PUBLISHED[name];
@@ -353,7 +353,7 @@ describe("scaffold", () => {
   /**
    * Regression. The copy filter used to test ABSOLUTE paths against a list of
    * directory names that includes `dist` and `node_modules`. The published
-   * template lives at `node_modules/@gullylabs/create-core-app/dist/template`, so every file in it was
+   * template lives at `node_modules/@gullycore/create-app/dist/template`, so every file in it was
    * filtered out and the published scaffolder produced an empty directory while
    * reporting success. Tests passed throughout, because they ran against
    * `src/../template`, which has no excluded ancestor.

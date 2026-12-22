@@ -36,7 +36,7 @@ export const ROUTED_FEE_CAP_BPS = 50;
 export interface RouterEndpointConfig {
   /**
    * Base URL of the chain-scoped router routes, WITHOUT the chain id, e.g.
-   * `https://gullychain.xyz/core/v1/chains`. The widget calls `<base>/<chainId>/quote` and friends.
+   * `https://app.gullycore.xyz/v1/chains`. The widget calls `<base>/<chainId>/quote` and friends.
    */
   readonly baseUrl: string;
   /** `GullyCoreFillRouter` on this chain, from the SDK address book. A built transaction must be addressed to it. */
@@ -177,15 +177,181 @@ export async function fetchRoutedQuote(
   venueNames: ReadonlyMap<string, string>,
   signal?: AbortSignal,
 ): Promise<RoutedQuote | null> {
+  return (await fetchRoutedQuoteDetailed(cfg, req, venueNames, signal)).quote;
+}
+
+/**
+ * `fetchRoutedQuote` plus the venue comparison read off the SAME answer (no second request): every venue the router
+ * quoted for the request, whichever route won. The comparison is display only; `quote` follows `fetchRoutedQuote`'s
+ * rules exactly (`null` on a Gully Core route or no route, a throw when the answer cannot be trusted).
+ */
+export async function fetchRoutedQuoteDetailed(
+  cfg: RouterEndpointConfig,
+  req: RoutedQuoteRequest,
+  venueNames: ReadonlyMap<string, string>,
+  signal?: AbortSignal,
+): Promise<{ readonly quote: RoutedQuote | null; readonly comparison: RouteComparison | null }> {
   const q = new URLSearchParams({ tokenIn: req.tokenIn, tokenOut: req.tokenOut, amount: req.amountIn.toString(), slippageBps: String(req.slippageBps) });
   let data: Record<string, unknown>;
   try {
     data = (await call(cfg, `${base(cfg, req.chainId)}/quote?${q}`, { headers: headers(cfg, false), ...(signal ? { signal } : {}) })) as Record<string, unknown>;
   } catch (err) {
-    if (err instanceof RoutedQuoteError && err.code === "NO_ROUTE") return null;
+    if (err instanceof RoutedQuoteError && err.code === "NO_ROUTE") return { quote: null, comparison: null };
     throw err;
   }
-  return parseRoutedQuote(cfg, req, data, venueNames);
+  const comparison = parseRouteComparison(req, data, venueNames);
+  return { quote: parseRoutedQuote(cfg, req, data, venueNames), comparison };
+}
+
+/* ----------------------------------------------------------------------------
+   The comparison: every venue the router quoted for the request, side by side
+   ---------------------------------------------------------------------------- */
+
+/** One venue's answer for the request. `amountOut` is what the user would receive there, net of any routing fee. */
+export interface RouteComparisonRow {
+  /** Stable source id, e.g. `UNISWAP_V3`, `GULLYCORE_INFINITY_CL`. */
+  readonly venueId: string;
+  /** The API's own name for it; several sources of one venue share a name. */
+  readonly venueName: string;
+  /** True for a Gully Core pool (0 routing fee), false for a fill at another venue through the fill router. */
+  readonly core: boolean;
+  readonly amountOut: bigint;
+  /** Gas for this route priced in `tokenOut` units, `null` when the API did not price it. */
+  readonly gasCostInTokenOut: bigint | null;
+  /**
+   * The routing fee this route pays, in bps: 0 on a Gully Core pool. `null` on a routed row of an answer whose chosen
+   * route is a Gully Core pool: that answer carries no routed rate (the row's `amountOut` is net of it all the same).
+   */
+  readonly feeBps: number | null;
+  /** The route the router chose. Exactly one row. */
+  readonly chosen: boolean;
+  /** Share of the trade per source when the chosen route is split (bps, sums to 10 000); one entry otherwise. */
+  readonly legs: readonly { readonly venueName: string; readonly shareBps: number }[];
+  /** `amountOut` below the chosen route's, in bps of the chosen output (0 for the chosen row). */
+  readonly behindBps: number;
+}
+
+export interface RouteComparison {
+  readonly chainId: number;
+  readonly tokenIn: Address;
+  readonly tokenOut: Address;
+  readonly amountIn: bigint;
+  /** Chosen route first, then the rest, best output first. */
+  readonly rows: readonly RouteComparisonRow[];
+  /** Sources the router asked that had nothing for the pair (no pool, or unreadable), by name. */
+  readonly notQuoted: readonly { readonly venueName: string; readonly outcome: string }[];
+  readonly priceImpactBps: number | null;
+  readonly blockNumber: bigint | null;
+}
+
+const CORE_EXECUTION = "gullycore-universal-router";
+
+function comparisonRow(r: Record<string, unknown>, feeBps: number | null, venueNames: ReadonlyMap<string, string>, chosen: boolean): Omit<RouteComparisonRow, "behindBps"> | null {
+  const venueId = typeof r["source"] === "string" ? r["source"] : "";
+  const out = r["amountOut"];
+  if (typeof out !== "string" || !/^[0-9]{1,78}$/.test(out)) return null;
+  const core = r["execution"] === CORE_EXECUTION;
+  if (!core && r["execution"] !== "gullycore-fill-router") return null;
+  const legsRaw = Array.isArray(r["legs"]) ? (r["legs"] as Record<string, unknown>[]) : [];
+  const legs = legsRaw.flatMap((l) => {
+    const id = typeof l["source"] === "string" ? l["source"] : "";
+    const share = l["shareBps"];
+    const name = venueNames.get(id);
+    return name !== undefined && typeof share === "number" && Number.isInteger(share) && share > 0 && share <= 10_000 ? [{ venueName: name, shareBps: share }] : [];
+  });
+  /* A split route's own id is not a source; it is named by its legs. A single route must be a listed source. */
+  const venueName = venueNames.get(venueId) ?? (legs.length > 1 ? legs.map((l) => l.venueName).join(" + ") : undefined);
+  if (venueName === undefined) return null;
+  const gas = r["gasCostInTokenOut"];
+  return {
+    venueId,
+    venueName,
+    core,
+    amountOut: BigInt(out),
+    gasCostInTokenOut: typeof gas === "string" && /^[0-9]{1,78}$/.test(gas) ? BigInt(gas) : null,
+    feeBps: core ? 0 : feeBps,
+    chosen,
+    legs: legs.length > 0 ? legs : [{ venueName, shareBps: 10_000 }],
+  };
+}
+
+/**
+ * Reads the venue comparison off a `/quote` response body's `data`: the chosen route and every alternative the
+ * router scored. Display only: it never throws and never feeds a choice or a transaction. Anything that does not
+ * read cleanly is `null` (no table), never a guessed row.
+ */
+export function parseRouteComparison(req: RoutedQuoteRequest, data: Record<string, unknown>, venueNames: ReadonlyMap<string, string>): RouteComparison | null {
+  try {
+    if (data["chainId"] !== req.chainId) return null;
+    const tIn = data["tokenIn"];
+    const tOut = data["tokenOut"];
+    if (typeof tIn !== "string" || typeof tOut !== "string" || !same(tIn, req.tokenIn) || !same(tOut, req.tokenOut)) return null;
+    if (data["amountIn"] !== req.amountIn.toString()) return null;
+    const route = data["route"] as Record<string, unknown> | undefined;
+    if (!route) return null;
+    const fee = data["protocolFee"] as Record<string, unknown> | undefined;
+    const bps = fee?.["bps"];
+    const routedCore = route["execution"] === CORE_EXECUTION;
+    /* The routed rate is on the answer when the chosen route is routed. When a Gully Core pool is chosen the answer's
+       fee line is that route's (0), so the rate another venue would pay is not on it: `null` on those rows. */
+    const answered = typeof bps === "number" && Number.isInteger(bps) && bps >= 0 && bps <= ROUTED_FEE_CAP_BPS ? bps : null;
+    const feeBps = routedCore ? null : answered;
+    const chosen = comparisonRow(route, feeBps, venueNames, true);
+    if (chosen === null || chosen.amountOut === 0n) return null;
+    if (!chosen.core && feeBps === null) return null;
+    const rest: Omit<RouteComparisonRow, "behindBps">[] = [];
+    for (const a of Array.isArray(data["alternatives"]) ? (data["alternatives"] as Record<string, unknown>[]) : []) {
+      const row = comparisonRow(a, feeBps, venueNames, false);
+      if (row !== null && row.amountOut !== 0n) rest.push(row);
+    }
+    rest.sort((a, b) => (b.amountOut > a.amountOut ? 1 : b.amountOut < a.amountOut ? -1 : 0));
+    const behind = (out: bigint) => (out >= chosen.amountOut ? 0 : Number(((chosen.amountOut - out) * 10_000n) / chosen.amountOut));
+    const rows: RouteComparisonRow[] = [{ ...chosen, behindBps: 0 }, ...rest.map((r) => ({ ...r, behindBps: behind(r.amountOut) }))];
+    const seen = new Set(rows.flatMap((r) => [r.venueName, ...r.legs.map((l) => l.venueName)]));
+    const notQuoted: { venueName: string; outcome: string }[] = [];
+    for (const d of Array.isArray(data["diagnostics"]) ? (data["diagnostics"] as Record<string, unknown>[]) : []) {
+      const name = typeof d["sourceId"] === "string" ? venueNames.get(d["sourceId"]) : undefined;
+      const outcome = typeof d["outcome"] === "string" ? d["outcome"] : "";
+      if (name === undefined || outcome === "quoted" || seen.has(name) || notQuoted.some((n) => n.venueName === name)) continue;
+      notQuoted.push({ venueName: name, outcome });
+    }
+    const impact = data["priceImpactBps"];
+    const block = data["blockNumber"];
+    return {
+      chainId: req.chainId,
+      tokenIn: req.tokenIn,
+      tokenOut: req.tokenOut,
+      amountIn: req.amountIn,
+      rows,
+      notQuoted,
+      priceImpactBps: typeof impact === "number" && Number.isFinite(impact) ? impact : null,
+      blockNumber: typeof block === "string" && /^[0-9]{1,78}$/.test(block) ? BigInt(block) : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** A row's routing fee as text: "0%" on a Gully Core pool, "0.15%" at another venue, "included" when the answer carries no routed rate for the row. */
+export function compareFeeText(r: Pick<RouteComparisonRow, "core" | "feeBps">): string {
+  if (r.core) return "0%";
+  if (r.feeBps === null) return "included";
+  return `${(r.feeBps / 100).toFixed(2).replace(/0$/, "")}%`;
+}
+
+/** "Best" for the top output, else how far behind it the row is ("0.02% less"; "<0.01% less" under one basis point). */
+export function compareGapText(r: Pick<RouteComparisonRow, "amountOut">, best: bigint): string {
+  if (best <= 0n || r.amountOut >= best) return "Best";
+  const bps = Number(((best - r.amountOut) * 1_000_000n) / best) / 100;
+  return bps < 1 ? "<0.01% less" : `${(bps / 100).toFixed(2)}% less`;
+}
+
+/** How many distinct venues the comparison covers: every quoted venue plus those asked that had nothing. */
+export function comparedVenueCount(c: RouteComparison): number {
+  const names = new Set<string>();
+  for (const r of c.rows) for (const l of r.legs) names.add(l.venueName);
+  for (const n of c.notQuoted) names.add(n.venueName);
+  return names.size;
 }
 
 /** Parses and verifies a `/quote` response body's `data`. Exported for tests. */
@@ -338,6 +504,11 @@ export interface RoutedSwapRequest extends RoutedQuoteRequest {
   readonly recipient: Address;
   /** The floor the user was shown. The API refuses to build below the fresh quote, never silently lower. */
   readonly amountOutMinimum: bigint;
+  /**
+   * `true` when the wallet confirms several calls as ONE atomic batch (EIP-5792): the API then returns the exact
+   * approval WITH the fill, after simulating both together from the sender, instead of APPROVAL_REQUIRED.
+   */
+  readonly batch?: boolean;
 }
 
 export interface BuiltRoutedSwap {
@@ -349,7 +520,9 @@ export interface BuiltRoutedSwap {
 
 export type BuildOutcome =
   | { readonly kind: "built"; readonly swap: BuiltRoutedSwap }
-  | { readonly kind: "approval"; readonly to: Address; readonly data: Hex; readonly amount: bigint };
+  | { readonly kind: "approval"; readonly to: Address; readonly data: Hex; readonly amount: bigint }
+  /** The exact approval and the fill, to be sent as ONE atomic batch (the fill alone would revert). */
+  | { readonly kind: "batch"; readonly approval: { readonly to: Address; readonly data: Hex; readonly amount: bigint }; readonly swap: BuiltRoutedSwap };
 
 /**
  * `POST /:chainId/swap`. The API returns calldata only after the exact bytes simulated from the
@@ -370,23 +543,41 @@ export async function buildRoutedSwap(cfg: RouterEndpointConfig, req: RoutedSwap
         recipient: req.recipient,
         slippageBps: req.slippageBps,
         amountOutMinimum: req.amountOutMinimum.toString(),
+        ...(req.batch === true ? { batch: true } : {}),
       }),
     })) as Record<string, unknown>;
   } catch (err) {
     if (err instanceof RoutedQuoteError && err.code === "APPROVAL_REQUIRED") {
-      const steps = ((err.details as { approvals?: unknown[] } | undefined)?.approvals ?? []) as Record<string, unknown>[];
-      if (steps.length !== 1) throw new RoutedQuoteError("BAD_RESPONSE", "a routed fill needs exactly one approval step");
-      const s = steps[0]!;
-      const to = addr(s["to"], "approval.to");
-      const stepData = s["data"];
-      if (s["kind"] !== "erc20-approve" || !same(to, req.tokenIn) || typeof stepData !== "string") throw new RoutedQuoteError("BAD_RESPONSE", "unexpected approval step");
-      const d = decodeFunctionData({ abi: APPROVE_ABI, data: stepData as Hex });
-      if (!same(d.args[0], cfg.fillRouter) || d.args[1] !== req.amountIn) throw new RoutedQuoteError("BAD_RESPONSE", "approval is not an exact-amount approval of the fill router");
-      return { kind: "approval", to, data: stepData as Hex, amount: d.args[1] };
+      return { kind: "approval", ...exactApprovalStep(cfg, req, (err.details as { approvals?: unknown } | undefined)?.approvals) };
     }
     throw err;
   }
-  return { kind: "built", swap: verifyBuiltRoutedSwap(cfg, req, data, expectedFeeBps) };
+  const swap = verifyBuiltRoutedSwap(cfg, req, data, expectedFeeBps);
+  const batch = data["batch"] as Record<string, unknown> | undefined;
+  if (batch !== undefined) {
+    /* Asked for or not, a fill that comes with approvals is only ever sent WITH them, as one batch. */
+    if (req.batch !== true) throw new RoutedQuoteError("BAD_RESPONSE", "the router returned a batch that was not asked for");
+    return { kind: "batch", approval: exactApprovalStep(cfg, req, batch["approvals"]), swap };
+  }
+  return { kind: "built", swap };
+}
+
+/** The ONE approval a routed fill may ask for: an EXACT-amount `approve(fillRouter, amountIn)` on `tokenIn`. */
+function exactApprovalStep(cfg: RouterEndpointConfig, req: RoutedSwapRequest, raw: unknown): { to: Address; data: Hex; amount: bigint } {
+  const steps = (Array.isArray(raw) ? raw : []) as Record<string, unknown>[];
+  if (steps.length !== 1) throw new RoutedQuoteError("BAD_RESPONSE", "a routed fill needs exactly one approval step");
+  const s = steps[0]!;
+  const to = addr(s["to"], "approval.to");
+  const stepData = s["data"];
+  if (s["kind"] !== "erc20-approve" || !same(to, req.tokenIn) || typeof stepData !== "string") throw new RoutedQuoteError("BAD_RESPONSE", "unexpected approval step");
+  let d;
+  try {
+    d = decodeFunctionData({ abi: APPROVE_ABI, data: stepData as Hex });
+  } catch {
+    throw new RoutedQuoteError("BAD_RESPONSE", "approval step is not an ERC-20 approve");
+  }
+  if (!same(d.args[0], cfg.fillRouter) || d.args[1] !== req.amountIn) throw new RoutedQuoteError("BAD_RESPONSE", "approval is not an exact-amount approval of the fill router");
+  return { to, data: stepData as Hex, amount: d.args[1] };
 }
 
 /** Decodes the API's calldata and checks it is the trade the user saw. Exported for tests. */

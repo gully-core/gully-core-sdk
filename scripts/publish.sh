@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Publish @gullylabs/core-sdk, @gullylabs/core-connect, @gullylabs/core-widgets, @gullylabs/create-core-app and
-# @gullylabs/core-cli to npm, in that order (the app template installs connect and widgets, so they go before it).
+# Publish @gullycore/sdk, @gullycore/connect, @gullycore/widgets, @gullycore/create-app,
+# @gullycore/cli and @gullycore/create-hook to npm, in that order (the app template installs connect and widgets,
+# create-hook runs the CLI: each goes after what it installs).
 # Windows: run from Git Bash (forward-slash paths), e.g.  cd /c/Users/<you>/Desktop/PROJECTS/gully-core-sdk && bash scripts/publish.sh
 #
 #   bash scripts/publish.sh --dry-run     everything up to and including `npm publish --dry-run`
@@ -8,7 +9,7 @@
 #   bash scripts/publish.sh --yes         no question (CI)
 #
 # Runs from a clean checkout only: no uncommitted or untracked files, HEAD at a commit that is on origin.
-# Auth: NPM_TOKEN from the environment (an npm automation token for the @gullylabs scope) when set; otherwise
+# Auth: NPM_TOKEN from the environment (an npm automation token for the @gullycore scope) when set; otherwise
 # the npm login of this machine (`npm whoami`). The token is written to a temporary npmrc that is removed on
 # exit; it is never echoed. Provenance: on GitHub Actions (OIDC available) `--provenance` is added.
 #
@@ -105,7 +106,7 @@ publish_one() {
 }
 
 if [ "$DRY" = 0 ] && [ "$YES" = 0 ]; then
-  read -r -p "Publish the five packages above to npm? Type PUBLISH: " ans
+  read -r -p "Publish the six packages above to npm? Type PUBLISH: " ans
   [ "$ans" = "PUBLISH" ] || { echo "stopped"; exit 1; }
 fi
 
@@ -114,6 +115,7 @@ publish_one connect
 publish_one widgets
 publish_one create-gully-core-app
 publish_one cli
+publish_one create-gully-core-hook
 
 say "done"
 if [ "$DRY" = 0 ]; then

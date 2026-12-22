@@ -20,7 +20,7 @@
  * whether it is in force at all, so it is read here rather than assumed.
  */
 
-import { MAX_PROTOCOL_FEE } from "@gullylabs/core-sdk";
+import { MAX_PROTOCOL_FEE } from "@gullycore/sdk";
 import { parseAbi, type Address } from "viem";
 
 import { resolveConfig } from "../config/resolve";

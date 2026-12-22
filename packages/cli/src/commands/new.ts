@@ -602,7 +602,7 @@ ${targetDir} is not empty. Write into it anyway?`, false);
     table([
       ["template", template.id],
       ["scripts", template.scripts.map((s) => s.name).join(", ")],
-      ["@gullylabs/core-sdk", sdkDependency],
+      ["@gullycore/sdk", sdkDependency],
       ["contracts", template.contracts.map((c) => c.contract).join(", ")],
     ]),
   );

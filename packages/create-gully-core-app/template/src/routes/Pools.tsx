@@ -14,7 +14,7 @@
  * *able* to do, and nothing at all about what it will do.
  */
 
-import { LiquidityWidget } from "@gullylabs/core-widgets";
+import { LiquidityWidget } from "@gullycore/widgets";
 import { useState, type ReactElement } from "react";
 import type { Hex } from "viem";
 

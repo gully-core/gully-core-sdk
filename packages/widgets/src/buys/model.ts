@@ -15,7 +15,7 @@
  */
 
 import { isAddress, type Address, type Hex } from "viem";
-import { getDeployment, priceFromBinId, priceFromSqrt, type MarketPool, type Trade } from "@gullylabs/core-sdk";
+import { getDeployment, priceFromBinId, priceFromSqrt, type MarketPool, type Trade } from "@gullycore/sdk";
 
 export const BUYS_TAG = "gully-buys";
 
@@ -23,21 +23,21 @@ export type BuysLayout = "strip" | "feed" | "toast";
 export type BuysTheme = "dark" | "light" | "auto";
 
 /** Chains the widget serves: every chain in the SDK address book (Solana later). */
-export const BUYS_CHAIN_IDS: readonly number[] = [8453, 56, 4663, 99901, 6714, 485590];
+export const BUYS_CHAIN_IDS: readonly number[] = [8453, 56, 4663, 99901, 6714];
 
-/** The Gully Core API that indexes the chain's pools: the testnet host for the testnet, the app host for mainnets. */
-export function apiBaseFor(chainId: number): string {
-  return chainId === 485590 ? "https://testnet.gullycore.xyz/v1" : "https://app.gullycore.xyz/v1";
+/** The Gully Core API that indexes the chain's pools: the app host (every served chain is a mainnet). */
+export function apiBaseFor(_chainId: number): string {
+  return "https://app.gullycore.xyz/v1";
 }
 
 /** The Gully Core app that shows the token page, same split. */
-export function siteFor(chainId: number): string {
-  return chainId === 485590 ? "https://testnet.gullycore.xyz" : "https://app.gullycore.xyz";
+export function siteFor(_chainId: number): string {
+  return "https://app.gullycore.xyz";
 }
 
-/** Gully RPC's keyless project: every Gully Core chain, 25 req/s per visitor, no key. */
+/** Railhaus's keyless project: every Gully Core chain, 25 req/s per visitor, no key. */
 export function keylessRpcFor(chainId: number): string {
-  return `https://rpc.gullyrpc.xyz/gullychain/evm/${chainId}`;
+  return `https://rpc.railhaus.xyz/gullychain/evm/${chainId}`;
 }
 
 export interface BuysAttributes {

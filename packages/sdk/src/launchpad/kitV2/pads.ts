@@ -119,7 +119,7 @@ export const PAD_WIDGET_VARS = {
 } as const;
 export type PadWidgetVar = keyof typeof PAD_WIDGET_VARS;
 export const PAD_WIDGET_VAR_NAMES = Object.keys(PAD_WIDGET_VARS) as readonly PadWidgetVar[];
-/** The `--gullycore-*` custom property each key maps to (documented in @gullylabs/core-widgets). */
+/** The `--gullycore-*` custom property each key maps to (documented in @gullycore/widgets). */
 export const PAD_WIDGET_CSS_VARS: Readonly<Record<PadWidgetVar, string>> = {
   bg: "--gullycore-bg",
   bgElevated: "--gullycore-bg-elevated",

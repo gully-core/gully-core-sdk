@@ -30,7 +30,7 @@ import {
   type KitV2Limits,
   type LaunchDraftV2,
   type PresetName,
-} from "@gullylabs/core-sdk/launchpad";
+} from "@gullycore/sdk/launchpad";
 import {
   DEFAULT_OPENING_MARKET_CAP_USD,
   formatUsdAmount,
@@ -40,8 +40,9 @@ import {
   openingPriceFromNativeMarketCap,
   resolveNativeUsd,
   type NativeUsdResult,
-} from "@gullylabs/core-sdk/price";
-import { GULLY_LAUNCH_RULES } from "@gullylabs/core-sdk";
+} from "@gullycore/sdk/price";
+import { GULLY_LAUNCH_RULES } from "@gullycore/sdk";
+import { QUICK_LAUNCH, QuickLaunchError, planQuickLaunch } from "@gullycore/sdk/launchpad";
 import { erc20Abi, formatUnits, getAddress, isAddress, parseEventLogs, toHex, type Abi, type Address, type Hex } from "viem";
 import { randomBytes } from "node:crypto";
 
@@ -51,7 +52,7 @@ import { CHAIN_FLAGS, assertLiveChain, assertNativeValue, requireDeployment, req
 import { helpText, parseCommand, type CommandSpec } from "../lib/command.js";
 import type { Output } from "../lib/output.js";
 import { BACK, askSelect, askText, askTypedConfirmation, canPrompt, intro, outro, runSteps, type Step } from "../lib/prompt.js";
-import { assertMayWrite, mainnetPrefix } from "../lib/flow.js";
+import { assertMayWrite, mainnetPrefix, writeFlowSafeBatch, writesSafeBatch } from "../lib/flow.js";
 import { SIGNER_FLAGS, canSend, receiptJson, renderTx, resolveSigner, send, signModeOf, simulate, type PreparedTx } from "../lib/tx.js";
 import { EXIT, UserError } from "../util/log.js";
 
@@ -101,11 +102,14 @@ export const LAUNCH_SPEC: CommandSpec = {
     "metadata-uri": { kind: "string", describe: "token metadata URI", placeholder: "<uri>" },
     salt: { kind: "string", describe: "32-byte salt for the token address (default: random)", placeholder: "<0x…>" },
     "no-usd": { kind: "boolean", describe: "never read a USD price; price in quote units" },
+    quick: { kind: "boolean", describe: `the app's Quick launch: No tax, $${QUICK_LAUNCH.openingCapUsd.toLocaleString("en-US")} opening market cap, one locked pool, 1,000,000,000 supply. Needs --name and --symbol; --image is the icon` },
+    image: { kind: "string", describe: "with --quick: the icon, ipfs://<cid>", placeholder: "<ipfs://cid>" },
   },
   examples: [
-    "gullycore launch --chain gully-testnet",
-    "gullycore launch --chain gully-testnet --name Mochi --symbol MOCHI --market-cap 2 --from 0x… --json",
-    "gullycore launch --chain gully-testnet --name Mochi --symbol MOCHI --keystore ./me.json --yes",
+    "gullycore launch --quick --chain base --name Mochi --symbol MOCHI --image ipfs://<cid> --from 0x… --dry-run",
+    "gullycore launch --chain base",
+    "gullycore launch --chain base --name Mochi --symbol MOCHI --market-cap 2 --from 0x… --json",
+    "gullycore launch --chain base --name Mochi --symbol MOCHI --keystore ./me.json --yes",
   ],
 };
 
@@ -722,6 +726,105 @@ function inputsFromFlags(cmd: ReturnType<typeof parseCommand>): LaunchInputs {
   return i;
 }
 
+/* ------------------------------------------------------------ quick launch */
+
+interface QuickArgs {
+  readonly cmd: ReturnType<typeof parseCommand>;
+  readonly out: Output;
+  readonly ctx: ChainContext;
+  readonly signer: Awaited<ReturnType<typeof resolveSigner>>;
+  readonly mode: ReturnType<typeof signModeOf>;
+  readonly yes: boolean;
+  readonly prompting: boolean;
+  readonly salt: Hex;
+  readonly nativeSymbol: string;
+}
+
+/**
+ * `gullycore launch --quick`: the app's Quick launch from a terminal, written once in the SDK (`planQuickLaunch`).
+ * It states the cost in USD where a live price exists, simulates the exact transaction, and sends only after the
+ * creator confirms in words (`--dry-run` never signs; `--yes` skips the question).
+ */
+async function runQuickLaunch(a: QuickArgs): Promise<number> {
+  const { cmd, out, ctx, signer, mode, yes, prompting, salt, nativeSymbol } = a;
+  const name = cmd.str("name")?.trim() ?? "";
+  const symbol = cmd.str("symbol")?.trim() ?? "";
+  if (name === "" || symbol === "") throw new UserError("--quick needs --name and --symbol");
+  const capFlag = cmd.str("market-cap-usd");
+  const capUsd = capFlag === undefined ? undefined : Number(capFlag.replace(/[$,]/g, ""));
+  if (capUsd !== undefined && !(capUsd > 0)) throw new UserError("--market-cap-usd must be a positive number");
+  const quoteFlag = cmd.str("quote");
+  const image = cmd.str("image");
+  let plan;
+  try {
+    plan = await planQuickLaunch(ctx.client, {
+      name,
+      symbol,
+      launcher: signer.address,
+      userSalt: salt,
+      ...(image !== undefined ? { image } : {}),
+      ...(capUsd !== undefined ? { marketCapUsd: capUsd } : {}),
+      ...(cmd.str("market-cap") !== undefined ? { marketCapQuote: cmd.str("market-cap") } : {}),
+      ...(quoteFlag !== undefined && isAddress(quoteFlag) ? { quote: getAddress(quoteFlag) } : {}),
+      ...(cmd.str("description") !== undefined ? { description: cmd.str("description") } : {}),
+      ...(cmd.str("website") !== undefined ? { website: cmd.str("website") } : {}),
+      ...(cmd.str("x") !== undefined ? { x: cmd.str("x") } : {}),
+      ...(cmd.str("telegram") !== undefined ? { telegram: cmd.str("telegram") } : {}),
+    });
+  } catch (e) {
+    if (e instanceof QuickLaunchError || e instanceof RangeError) throw new UserError(e.message);
+    throw e;
+  }
+  out.line("");
+  out.line(ui.bold("Review"));
+  for (const l of plan.summary) out.line(`  ${ui.muted("·")} ${l}`);
+  out.line(`  ${ui.muted("·")} Token address: ${plan.token}`);
+  const tx: PreparedTx = { chainId: ctx.chainId, from: signer.address, to: plan.tx.to, data: plan.tx.data, value: plan.tx.value };
+  const costLine = plan.launchFeeWei === 0n ? "no launch fee" : `${plan.launchFeeUsd !== null ? `$${plan.launchFeeUsd} = ` : ""}${formatUnits(plan.launchFeeWei, ctx.deployment?.nativeCurrency.decimals ?? 18)} ${nativeSymbol}`;
+  const body = (extra: Record<string, unknown>): Record<string, unknown> => ({
+    chainId: ctx.chainId,
+    mode: mode.kind,
+    tx,
+    simulation: plan.simulation.ok ? { ok: true } : { ok: false, error: plan.simulation.error },
+    result: { quick: true, token: plan.token, poolId: plan.poolId, openingCap: plan.openingCap, launchFeeWei: plan.launchFeeWei, launchFeeUsd: plan.launchFeeUsd, issues: plan.issues, ...extra },
+  });
+  out.line("");
+  if (!plan.simulation.ok) {
+    out.line(`${ui.bold("✕ Simulation failed")}: ${plan.simulation.error ?? "unknown"}`);
+    out.result("launch", body({ hash: null, receipt: null }));
+    if (out.json) return EXIT.SIMULATION;
+    throw new UserError("the launch would revert; nothing was sent", undefined, EXIT.SIMULATION);
+  }
+  out.line(`${ui.success("✓")} Simulated: the exact transaction succeeds from ${signer.address}`);
+  out.line(`  Cost: ${costLine}, plus the network fee`);
+  if (writesSafeBatch(signer)) {
+    const safeBatch = await writeFlowSafeBatch(out, ctx, signer, [{ label: "launch", tx }]);
+    out.result("launch", body({ hash: null, receipt: null, sent: [], safeBatch }));
+    return 0;
+  }
+  if (!canSend(signer)) {
+    renderTx(out, ctx, tx, nativeSymbol);
+    out.result("launch", body({ hash: null, receipt: null }));
+    return 0;
+  }
+  if (!yes) {
+    if (!prompting) throw new UserError("sending needs --yes when there is no terminal to confirm in", undefined, EXIT.REFUSED);
+    const ok = await askTypedConfirmation(`${mainnetPrefix(ctx)}This creates ${symbol.toUpperCase()} on ${ctx.name} for ${costLine}. The liquidity is locked forever.`, symbol.toUpperCase());
+    if (!ok) {
+      outro("Stopped. Nothing was sent.");
+      return EXIT.CANCELLED;
+    }
+  }
+  const sent = await send(ctx, signer, tx);
+  out.line(`${sent.receipt.status === "success" ? ui.success("✓ Launched") : ui.bold("✕ Reverted")} in block ${sent.receipt.blockNumber}`);
+  out.rows([
+    ["tx", sent.hash],
+    ["token", plan.token],
+  ]);
+  out.result("launch", body({ hash: sent.hash, receipt: receiptJson(sent.receipt) }));
+  return sent.receipt.status === "success" ? 0 : EXIT.SIMULATION;
+}
+
 export async function runLaunch(argv: readonly string[]): Promise<number> {
   const cmd = parseCommand(argv, LAUNCH_SPEC);
   const out = cmd.out;
@@ -747,6 +850,8 @@ export async function runLaunch(argv: readonly string[]): Promise<number> {
   const saltFlag = cmd.str("salt");
   if (saltFlag !== undefined && !/^0x[0-9a-fA-F]{64}$/.test(saltFlag)) throw new UserError("--salt must be 32 bytes of hex");
   const salt = (saltFlag ?? toHex(randomBytes(32))) as Hex;
+
+  if (cmd.bool("quick")) return runQuickLaunch({ cmd, out, ctx, signer, mode, yes, prompting, salt, nativeSymbol: deployment?.nativeCurrency.symbol ?? ctx.chain.nativeCurrency.symbol });
 
   const input = inputsFromFlags(cmd);
   /* A gas-only chain (Anubis) has no native pools: the default quote is the chain's own ERC-20. */
@@ -837,6 +942,13 @@ export async function runLaunch(argv: readonly string[]): Promise<number> {
     throw new UserError("the launch would revert; nothing was sent", undefined, EXIT.SIMULATION);
   }
   out.line(`${ui.success("✓")} Simulated: the exact transaction succeeds from ${signer.address}`);
+
+  if (writesSafeBatch(signer)) {
+    const safeBatch = await writeFlowSafeBatch(out, ctx, signer, [{ label: "launch", tx }]);
+    out.result("launch", resultBody({ hash: null, receipt: null, sent: [], safeBatch }));
+    if (prompting) outro("Nothing was signed.");
+    return 0;
+  }
 
   if (!canSend(signer)) {
     renderTx(out, ctx, tx, nativeSymbol);

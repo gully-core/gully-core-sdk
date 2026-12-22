@@ -103,10 +103,8 @@
    ============================================================================ */
 
 import type { Address } from "viem";
-// SAFE_CONTRACTS (./safe.js) supplies each record's `safe` block; import it again with the first record.
 import type { SafeContracts } from "./safe.js";
 
-import { SAFE_CONTRACTS } from "./safe.js";
 import { CHAIN_56 } from "./generated/chain56.js";
 import { CHAIN_4663 } from "./generated/chain4663.js";
 import { CHAIN_6714 } from "./generated/chain6714.js";
@@ -741,126 +739,6 @@ const DEPLOYMENTS_TABLE = {
      not Gully Core's and must never be re-added.
      -------------------------------------------------------------------------- */
 
-  /* Gully Chain Testnet (485590, an Arbitrum Orbit L3 on Arbitrum Sepolia). Gully Core release 3, deployed
-     2026-11-06 (record: the public deployment record,
-     65 contracts source-verified). Per-tenant launch terms and fee controller V5: an outside Launchpad pays
-     Gully the builder fee (fees/gully.ts `BUILDER_POOL_RULES`) and nothing else. A contract that is not deployed here is `null`. Releases 2 and 1 of
-     the launch kit are in `launchpadV2Retired`: their launches and Launchpads keep working and stay served,
-     kre8 keeps launching through release 2, and nothing new in this app is created through them.
-
-     Robinhood 4663, Base 8453 and BNB 56 joined 2026-11-09 from their own release-3 records. HyperEVM 999 and
-     Kinetiq Elysium 99901 join when THEIR OWN records exist; contracts another project runs there never go here. */
-  485590: {
-    chainId: 485590,
-    key: "gullyTestnet",
-    name: "Gully Chain Testnet",
-    explorer: "https://testnet.gullyscan.xyz",
-    isMainnet: false,
-    deployedAtBlock: 2494n,
-    nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-    contractBlockClock: "parent-l1",
-    contractBlockTimeCentis: 1200,
-    vault: "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
-    clPoolManager: "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
-    binPoolManager: "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
-    clPoolManagerOwner: "0xAC57987b453533e3D67881026dA5CA271A7c7438",
-    binPoolManagerOwner: "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
-    feeController: "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
-    feeControllerHasGuardian: false,
-    clProtocolFeeController: null,
-    binProtocolFeeController: null,
-    governanceSafe: "0xC5526E28B5cDe3C5962A224896804a499d5bb240",
-    timelockCustody: null,
-    timelockPolicy: null,
-    safe: SAFE_CONTRACTS[485590]!,
-    registry: "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
-    universalRouter: "0xb6ab6f0D23c769329DB4b3CFB947fDe3a9e797A5",
-    fillRouter: "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
-    clPositionManager: "0x337c8E7B40132B677db2b99445EbC6B3835fd7A4",
-    binPositionManager: "0xC1EEF3aaf142dffDe6551a557E9700DB12817719",
-    clQuoter: "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
-    binQuoter: "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
-    mixedQuoter: "0x8b9F914e7a6CF966D6826dAC965499E43a91e55F",
-    clPositionDescriptor: "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
-    create3Factory: "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
-    permit2: "0x000000000022D473030F116dDEE9F6B43aC78BA3",
-    weth: "0x26aCCCb2e98ca9e067E58668Aa3B101beF432754",
-    revShareHook: "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
-    launchRegistry: "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
-    launchpadKit: null,
-    launchGuardHook: null,
-    launchpadV2: {
-      launchpadKitV2: "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
-      launchLegs: "0x72f5d873464899C163C7330909b371B452D37cA6",
-      launchTokenFactory: "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
-      clLPLocker: "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
-      binLPLocker: "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
-      clLaunchGuardHook: "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
-      binLaunchGuardHook: "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
-      padFactory: "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
-    },
-    launchpadV2Retired: [
-      /* Release 2 (2026-11-04): one set of terms for every launch, 1% fee split 50/50. kre8 launches here. */
-      {
-        launchpadKitV2: "0xE8Bbf42a7583C71085F26dd5c31Cb1e5448B0545",
-        launchLegs: "0xFfF4ac7F8Dcf9a9d74691099fc2FEdd67F6E19f9",
-        launchTokenFactory: "0xC36E33Ef98Bf83d4D3A016dBa32822303f30cCB8",
-        clLPLocker: "0x0Ca509787bf2C6a241761586d02885b9719aca5f",
-        binLPLocker: "0x444719a68d039639655EDC943F1826cC2835c5a5",
-        clLaunchGuardHook: "0x0Cf9A6a75F7C83dDb8B22b59757d7118931aE2A9",
-        binLaunchGuardHook: "0x9a8dD4f4710708cAEE94E5704e5D45b93235b59B",
-        padFactory: "0xfDC3c29332ED2E77663178A9E85F6844961928D2",
-      },
-      /* Release 1 (2026-10-29): 0.30% steady fee, 180-day tax ceiling, protocol share chosen per launch. */
-      {
-        launchpadKitV2: "0xd46543Fcb42878868eBA0C62ea1F7801a357B12D",
-        launchLegs: "0xE3e49aF19f2ed8Dfe8F0380e70796e7Bd69Cf777",
-        launchTokenFactory: "0xC36E33Ef98Bf83d4D3A016dBa32822303f30cCB8",
-        clLPLocker: "0x0Ca509787bf2C6a241761586d02885b9719aca5f",
-        binLPLocker: "0x444719a68d039639655EDC943F1826cC2835c5a5",
-        clLaunchGuardHook: "0xAc79571DB68bF84012Ea986d25Bd09c6de6d4935",
-        binLaunchGuardHook: "0x01c7F3E6d9715FB5240b666ef963C61138694Cab",
-        padFactory: "0x2D7dcdfC94C014f64E5F23b7A3E79df759183080",
-      },
-    ],
-    launchAndBuy: "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
-    dynamicFeeHook: "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
-    binDynamicFeeHook: "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
-    splitFactory: "0x6e38c46A7f836896E635c28afE98b022f93D01df",
-    positionLock: "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
-    tokenLock: "0x593a98b20A78538432571cb90704A234fa9D7ED5",
-    multisend: "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
-    dropFactory: "0x3259f54374e4970c908112c1682F000612d5D422",
-    rangeOrders: "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
-    dca: "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
-    lpRewardsHook: "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
-    oracleHook: "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
-    dexHook: "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
-    tunerGate: "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
-    vaultFactory: "0xDB61faBF2B15654edB01c25E162ae579f729407F",
-    /* hooks-rwa on the testnet (2026-11-10, the Meridian Stocks demo): MarketHoursHook and a ManualPriceBandOracle,
-       both owned by the testnet governance Safe from the constructor and verified on Sourcify (from
-       the testnet demo seed record). They govern the made-up demo shares only. No stock pair hook (it needs an
-       attesting router that does not exist yet) and no Chainlink adapters (no feeds on Gully Chain). */
-    rwa: {
-      marketHoursHook: "0x3E69761c88B075147f8FdaE0F25be3047ec9aE34",
-      stockPairHook: null,
-      chainlinkPriceBandAdapter: null,
-      allowlistComplianceOracle: null,
-      manualPriceBandOracle: "0x2Ac87B2FF0dCEaf0155D0e8AF50d9422e5881988",
-      chainlinkCrossPriceBandAdapter: null,
-      chainlinkScaledSharePriceBandAdapter: null,
-    },
-    durationClocks: { revShareHook: "timestamp", launchpadKit: null, launchGuardHook: null },
-    revShareHooks: [
-      { address: "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c", durationClock: "timestamp", pendingShape: "timestamp-with-expiry", status: "current", note: "First deployment (2026-10-29)." },
-    ],
-    /* Read on chain 2026-11-05: name(), symbol(), decimals(). */
-    tokens: [
-      { address: "0x26aCCCb2e98ca9e067E58668Aa3B101beF432754", symbol: "WETH", name: "Wrapped Ether", decimals: 18, isTestToken: true },
-      { address: "0x65Ba03c6FA90Ed549f465D4c8f2e784D6eEB7E76", symbol: "USDC.e", name: "Bridged USDC (Gully Labs)", decimals: 6, isTestToken: true },
-    ],
-  },
   /* Anubis Network (6714). Gully Core release 3, flat 0.30% fee controller V5. Generated, never edited here:
      packages/sdk/records and scripts/generate-deployments.mjs. gasDAI pays gas only: see `nativeValueTransfers`.
      Read before relying on it: no pool exists there yet. */
@@ -1064,7 +942,7 @@ export function requireContract(deployment: GullyCoreDeployment, key: ContractKe
   if (value === null) {
     throw new Error(
       `${key} is not deployed on ${deployment.name} (${deployment.chainId}). ` +
-        "It is recorded as null in @gullylabs/core-sdk deployments, which means " +
+        "It is recorded as null in @gullycore/sdk deployments, which means " +
         "not-yet-deployed — handle its absence rather than substituting an address.",
     );
   }
@@ -1130,7 +1008,7 @@ export function requireLaunchpadV2(deployment: GullyCoreDeployment): { readonly 
   if (missing.length > 0) {
     throw new Error(
       `LaunchpadKitV2 is not deployed on ${deployment.name} (${deployment.chainId}): ${missing.join(", ")} ` +
-        "recorded as null in @gullylabs/core-sdk deployments.",
+        "recorded as null in @gullycore/sdk deployments.",
     );
   }
   return g as { readonly [K in keyof LaunchpadV2Deployment]: Address };

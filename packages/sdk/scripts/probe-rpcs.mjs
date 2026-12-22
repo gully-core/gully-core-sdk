@@ -356,14 +356,6 @@ export const CHAINS = {
       'https://1rpc.io/base-sepolia',
     ],
   },
-  // Gully Chain Testnet (Arbitrum Orbit L3): Gully Core's testnet from 2026-10-25. Gully runs the only public endpoint;
-  // its keyed rpc.gullyrpc.xyz/<project>/... carries a project id in the path and is never listed here.
-  gullyTestnet: {
-    id: 485590,
-    candidates: [
-      'https://testnet-rpc.gullychain.xyz',
-    ],
-  },
   stableTestnet: {
     id: 2201,
     candidates: [
@@ -451,11 +443,6 @@ export const IDENTITY = {
   84532: {
     genesis: '0x0dcc9e089e30b90ddfc55be9a37dd15bc551aeee999d2e2b51414c54eaf934e4', votes: 2,
     reference: ['https://base-sepolia-rpc.publicnode.com', 'https://84532.rpc.thirdweb.com'],
-  },
-  // Gully Chain Testnet, block 0 read 2026-10-25 from Gully's own endpoint (the only public one: one vote).
-  485590: {
-    genesis: '0x32f5817340387a2039610b3f63dd8a4706cf6e6755b5accb1cecbc7e218b9ea8', votes: 1,
-    reference: ['https://testnet-rpc.gullychain.xyz'],
   },
   143: {
     genesis: '0x0c47353304f22b1c15706367d739b850cda80b5c87bbc335014fef3d88deaac9', votes: 3,

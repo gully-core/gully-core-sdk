@@ -37,10 +37,10 @@
  * no logs rather than wrong ones; the struct reads are what would silently
  * reinterpret, and the clock is resolved before any of them.
  *
- * `@gullylabs/core-widgets` also exports a `LaunchWidget` that reads
+ * `@gullycore/widgets` also exports a `LaunchWidget` that reads
  * LaunchGuardHook directly; this module is the unpackaged version for anyone
  * who wants to render the schedule their own way. Everything below is against
- * the real ABIs from `@gullylabs/core-sdk`.
+ * the real ABIs from `@gullycore/sdk`.
  */
 
 import {
@@ -52,8 +52,8 @@ import {
   TIMESTAMP_CLOCK_MODE,
   readContractClock,
   type DurationClock,
-} from "@gullylabs/core-sdk";
-import type { TokenInfo } from "@gullylabs/core-widgets";
+} from "@gullycore/sdk";
+import type { TokenInfo } from "@gullycore/widgets";
 import {
   BaseError,
   CallExecutionError,

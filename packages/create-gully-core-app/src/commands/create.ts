@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
-/** `@gullylabs/create-core-app <directory>` — the one command this package has. */
+/** `@gullycore/create-app <directory>` — the one command this package has. */
 
 import { relative } from "node:path";
 
-import { boolFlag, parseArgs, stringFlag, type ParsedArgs } from "../util/args.js";
+import { ArgError, boolFlag, parseArgs, stringFlag, type ParsedArgs } from "../util/args.js";
 import { bold, cyan, dim, info, step, warn } from "../util/log.js";
 import { ask, askChoice, isInteractive } from "../util/prompt.js";
 import {
@@ -15,14 +15,19 @@ import {
   type ResolveInput,
   type ScaffoldOptions,
 } from "../options.js";
+import { scaffoldLaunchPage } from "../launchTemplate.js";
 import { scaffold } from "../scaffold.js";
 import { CLI_VERSION } from "../version.js";
+import { LINKS, NPM_PACKAGE, banner } from "../util/banner.js";
+
+/** `--version`: the version and where the docs are, on one line. */
+export const VERSION_LINE = `@gullycore/create-app ${CLI_VERSION} · ${LINKS.docs}`;
 
 const HELP = `
-${bold("@gullylabs/create-core-app")} — the Gully Core app template (DEX, Launchpad or both) on Gully Core's shared core.
+${bold("@gullycore/create-app")} — the Gully Core app template (DEX, Launchpad or both) on Gully Core's shared core.
 
-  ${cyan("npm create @gullylabs/core-app")} <directory> -- [options]
-  ${cyan("npx @gullylabs/create-core-app")} <directory> [options]
+  ${cyan("npm create @gullycore/app")} <directory> -- [options]
+  ${cyan("npx @gullycore/create-app")} <directory> [options]
 
 ${bold("Options")}
   --chain <name|id>        Chain to point at. Deployed: ${
@@ -43,6 +48,8 @@ ${bold("Options")}
                            swap,pools,launchpad,splits,locks,airdrops.
                            dex = swap,pools,locks,airdrops; launchpad = launchpad,
                            splits,locks,airdrops; both = everything.
+  --template <app|launch>  app (default): the full DEX / Launchpad app. launch: a one-page launch site,
+                           name + ticker + icon in, one signature out (SDK quickLaunch). Takes --chain and --name.
   --name <string>          Product name shown in the UI. Defaults from the directory name.
   --package-manager <pm>   npm | pnpm | yarn | bun. Only affects the printed next steps.
   --yes                    Never prompt. Every unset option takes its default, and any
@@ -61,6 +68,13 @@ ${bold("Licence")}
   This scaffold and everything it emits are MIT. The protocol contracts are
   GPL-2.0-or-later and stay that way; the front end reaches them through ABIs,
   which is not linking. See the generated README for the exact boundary.
+
+${bold("Links")}
+  site     ${LINKS.site}
+  docs     ${LINKS.docs}
+  status   ${LINKS.status}
+  support  ${LINKS.support}
+  update   npm create @gullycore/app@latest  (package ${NPM_PACKAGE})
 `;
 
 /**
@@ -162,13 +176,26 @@ export async function runCreate(argv: readonly string[]): Promise<number> {
   const args = parseArgs(argv);
 
   if (boolFlag(args, "help") || boolFlag(args, "h")) {
+    const b = banner();
+    if (b !== "") info(b);
     info(HELP);
     return 0;
   }
   if (boolFlag(args, "version") || boolFlag(args, "v")) {
-    info(CLI_VERSION);
+    const b = banner();
+    if (b !== "") info(b);
+    info(VERSION_LINE);
     return 0;
   }
+
+  if (stringFlag(args, "template") === "launch") {
+    const r = await scaffoldLaunchPage({ directory: args.positionals[0] ?? "", chain: stringFlag(args, "chain"), appName: stringFlag(args, "name") });
+    step(`launch page on ${r.chainName} (${r.chainId}), ${r.filesWritten} files written`);
+    info(["", bold("Next"), `  cd ${relative(process.cwd(), r.directory) || "."}`, "  npm install", "  npm run dev", "", dim("No contracts were deployed and no transaction was sent. Your wallet signs; the page holds no key."), ""].join("\n"));
+    return 0;
+  }
+  const tpl = stringFlag(args, "template");
+  if (tpl !== undefined && tpl !== "app") throw new ArgError(`--template must be app or launch, received "${tpl}"`);
 
   const base: ResolveInput = {
     directory: args.positionals[0] ?? "",
@@ -195,7 +222,7 @@ export async function runCreate(argv: readonly string[]): Promise<number> {
   } else {
     warn(
       `chain ${options.chainId} (${options.chainName}): Gully Core is coming soon there. The app renders one ` +
-        "\"Coming soon\" page until @gullylabs/core-sdk records the chain; nothing else in the project changes then.",
+        "\"Coming soon\" page until @gullycore/sdk records the chain; nothing else in the project changes then.",
     );
   }
   step(`features: ${options.features.join(", ")}`);

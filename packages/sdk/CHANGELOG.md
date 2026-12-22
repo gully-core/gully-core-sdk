@@ -1,7 +1,44 @@
-# Changelog — `@gullylabs/core-sdk`
+# Changelog — `@gullycore/sdk` (was `@gullylabs/core-sdk`)
 
-MIT. Source: <https://github.com/gully-labs/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
+MIT. Source: <https://github.com/gully-core/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
+
+## 0.7.0 (2026-12-22)
+
+- **Solana writes (devnet):** `@gullycore/sdk/solana` builds a transaction for every write: launch (each launch type), buy and
+  sell, hosted launchpads, lock and withdraw, airdrop claim, splits; `walletStandardSigner`, `sendPlan` and `simulatePlan`.
+  The SDK never sees a user's key and refuses `solana:mainnet`. Plans are checked against the devnet programs
+  (`SOLANA_DEVNET_SIM=1`) and end to end on a local validator (`test/solanaLocalnet.test.ts`).
+- **Every public read of the Gully Core API:** `@gullycore/sdk/api`. `createGullyCoreApi().get("listPools", { chainId: 8453 })`
+  and 79 more: tokens, pools, trades, candles, launches, locks, splits, airdrops, revenue, stock prices. The list is generated
+  from the API's OpenAPI file and a test fails when the two differ. Swaps stay in `GullyCoreRouterClient`, which checks the calldata.
+- `trust`: an Unverified hook's detail line says what Unverified means (no curator has reviewed it yet), not a finding.
+
+## 0.6.2 (2026-12-20)
+
+- The npm page shows the generated README top (Gully Core banner, install line, short quickstart, links from the registry): 0.6.1 was packed before that README landed. No code change.
+
+## 0.6.1 (2026-12-20)
+
+- Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
+
+## Shipped in 0.6.1 (first release under the @gullycore name)
+
+- **Renamed:** the package is now `@gullycore/sdk` (was `@gullylabs/core-sdk`), same version line; earlier versions stay on npm under the old name. The prompts use `https://app.gullycore.xyz` as the router API base (was a retired host).
+- **Breaking:** Testnet 485590 is retired and leaves the address book (`GULLYCORE_DEPLOYMENTS`, `GULLYCORE_CHAIN_IDS`), `CHAIN_RPCS` (`gullyTestnet`), `SAFE_CONTRACTS` and `GULLYCORE_ROUTER_CHAINS`; `records/gully-core-485590.json` is removed.
+
+## 0.6.0 (2026-12-14)
+
+- **Quick launch in one call**, `@gullylabs/core-sdk/launchpad`: `quickLaunch({ public, wallet }, { name, symbol, image, launcher })`
+  and `planQuickLaunch` (the same input, sends nothing). The launch is the Gully Core app's Quick launch: No tax, a
+  $3,000 opening market cap, one concentrated-range pool holding all 1,000,000,000 tokens, liquidity locked forever.
+  It reads the kit's limits, builds `createLaunch`, SIMULATES the exact transaction from the launcher and refuses to
+  send one that would revert. The plan carries the exact fee (`launchFeeWei`, `launchFeeUsd` where a live price
+  exists), a plain-words `summary` and the simulation result. Exports `QUICK_LAUNCH`, `QuickLaunchError`,
+  `quickLaunchSummary`, `quickLaunchErrorText`. No key handling: the wallet client is the caller's.
+- `examples/simple-launch/launch.ts`: the ten-line version, compiled and run by `test/examples.test.ts`; the docs
+  page "Launch a token" shows this file.
+- `test/fork/quickLaunch.fork.test.ts`: a fork test per chain (`GULLYCORE_FORK_TESTS=1`, off by default).
 
 ## 0.5.0 (2026-12-06)
 
@@ -10,7 +47,7 @@ versions were never published.
   GullyCorePoolTwapOracle, 4 crypto feeds, 12 perp-implied stock feeds) and reads: `readFeed` (fail closed:
   `ok: false` with a reason for paused, stale, empty, not subscribed, bad answer or unreadable; `requireOpen` for
   stock feeds), `requireFeedPrice`, `readFeedFlagged` (display only), `readMarketState`, `readUpdateFee`,
-  `readAccessPrices`, `listFeeds`, `findFeed`. **Beta, not audited, signers run by Gully Labs.**
+  `readAccessPrices`, `listFeeds`, `findFeed`. **Beta, signers run by Gully Labs.**
 - **Router API on Kinetiq Elysium 99901** (Core train 6, live 2026-12-06): `GULLYCORE_ROUTER_CHAINS` /
   `routerChainMode` list the served chains and how they fill (99901, 485590 and 6714: Gully Core pools only; Base,
   BNB, Robinhood: Gully Core pools plus other venues). `GullyCoreRouterClient.tryQuote` returns
@@ -27,7 +64,7 @@ EVM address book is unchanged.
 
 - **Three new programs in the Solana address book** (devnet, deployed 2026-11-29, upgrade authority = the Squads
   vault): `programs.lock`, `programs.airdrop`, `programs.split`, plus `kitSettings` (the Squads-owned caps for hosted
-  launchpads). They are new and **not audited**.
+  launchpads).
 - **Launch types**: `SOLANA_LAUNCH_TYPES` (Custom, FairLaunch, AntiSniperAggressive, Stealth, NoTax, Standard: one
   list for EVM and Solana), `SOLANA_LAUNCH_LIMITS`, `getSolanaLaunchType`, `solanaLaunchTypeName`. `decodeLaunch` now
   also returns `launchType`, `launchpad` (null on Gully terms), the hosted launchpad's shares, `airdropTokens` and the
@@ -74,8 +111,8 @@ A minor release: a new subpath and new helpers, nothing removed or renamed.
 ## 0.3.0 (2026-11-11)
 
 - **Every live Gully Core chain in the address book:** Anubis (6714), Robinhood Chain (4663), Base (8453),
-  BNB Chain (56), Kinetiq Elysium (99901) and Gully Chain Testnet (485590), generated from the public
-  deployment records of gully-labs/gully-core (`records/gully-core-<id>.json` are byte copies of its
+  BNB Chain (56), Kinetiq Elysium (99901) and the retired testnet (485590), generated from the public
+  deployment records of gully-core/gully-core (`records/gully-core-<id>.json` are byte copies of its
   `deployments/<id>.json`).
 - **CommonJS build** beside the ESM build (`require("@gullylabs/core-sdk")`), each with its own types.
 - **`scripts/sync-check.mjs`** (`npm run sync-check`): fails when the records, gully-core's deployments and
@@ -85,7 +122,7 @@ A minor release: a new subpath and new helpers, nothing removed or renamed.
 ## Before 0.3.0 (unreleased)
 
 - **Anubis (6714) in the address book**, generated from its deployment record by
-  `scripts/generate-deployments.mjs`. Gully Chain Testnet is checked against its record.
+  `scripts/generate-deployments.mjs`. Testnet 485590 is checked against its record.
 - `nativeValueAllowed`, `defaultQuote`, `assertNativeValue`, `multicall3For`. A launch that quotes in native on
   a gas-only chain is an error issue from `buildLaunchV2` and `buildLaunchAndBuyV2`.
 - `LOG_RANGE_LIMITS` carries Anubis (5,000 blocks).
@@ -139,7 +176,7 @@ First release on npm as `@gullylabs/core-sdk`.
 
 ## Unreleased: release 3
 
-- **Gully Chain Testnet is on launch kit release 3 and fee controller V5.** A launch through an outside
+- **Testnet 485590 is on launch kit release 3 and fee controller V5.** A launch through an outside
   Launchpad, or with no Launchpad, restates a zero protocol share and pays Gully no launch fee and no share
   of the fee or tax; the pool pays the flat 0.30%. `readLaunchValue` answers `terms`, and `readKitV2Limits`
   applies them to `rules`, `tax` and `feeSplit`.

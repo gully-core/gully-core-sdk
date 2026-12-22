@@ -7,7 +7,7 @@
 
 import { readFile } from "node:fs/promises";
 
-import { GULLYCORE_MULTISEND_ABI, buildErc20Approve, parseRecipientsCsv, planMultisend, readFeeGate } from "@gullylabs/core-sdk/drop";
+import { GULLYCORE_MULTISEND_ABI, buildErc20Approve, parseRecipientsCsv, planMultisend, readFeeGate } from "@gullycore/sdk/drop";
 import { erc20Abi } from "viem";
 
 import { args, currency, need, str } from "./lib/args.js";

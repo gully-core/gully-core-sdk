@@ -770,6 +770,24 @@ input.gullycore-big-input { padding: 1px 2px; }
 [data-gullycore-tone="warn"] { color: var(--gullycore-warning) !important; }
 [data-gullycore-tone="bad"] { color: var(--gullycore-danger) !important; font-weight: 600; }
 .gullycore-details__flip { all: unset; cursor: pointer; text-align: right; }
+
+/* "Compared N venues": the router's comparison for the quote on screen, under the details. */
+.gullycore-compare { border-top: 1px solid var(--gullycore-border); }
+.gullycore-compare__toggle {
+  all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
+  min-height: 44px; padding: 8px 12px; cursor: pointer; color: var(--gullycore-text-muted); font-size: var(--gullycore-font-size-sm);
+}
+.gullycore-compare__toggle:hover { background: var(--gullycore-bg-elevated); color: var(--gullycore-text); }
+.gullycore-compare__toggle:focus-visible { outline: 2px solid var(--gullycore-focus); outline-offset: -2px; }
+.gullycore-compare__body { padding: 0 12px 10px; display: grid; gap: 8px; }
+.gullycore-compare__table { width: 100%; border-collapse: collapse; font-family: var(--gullycore-font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.gullycore-compare__table th, .gullycore-compare__table td { padding: 6px 0 6px 8px; text-align: right; vertical-align: top; border-top: 1px solid var(--gullycore-border); color: var(--gullycore-text); font-weight: 400; overflow-wrap: anywhere; }
+.gullycore-compare__table th:first-child, .gullycore-compare__table td:first-child { padding-left: 0; text-align: left; }
+.gullycore-compare__table thead th { border-top: 0; color: var(--gullycore-text-muted); font-size: 11px; }
+.gullycore-compare__table tr[data-used="true"] th { font-weight: 600; }
+.gullycore-compare__used { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gullycore-border-strong); font-size: 10px; font-weight: 600; white-space: nowrap; }
+.gullycore-compare__gap { display: block; color: var(--gullycore-text-muted); font-size: 11px; }
+.gullycore-compare__note { margin: 0; color: var(--gullycore-text-muted); font-size: 11px; line-height: 1.45; }
 .gullycore-details__flip:focus-visible { outline: 2px solid var(--gullycore-focus); outline-offset: 2px; }
 .gullycore-panel__usd { font-family: var(--gullycore-font-mono); font-size: 12px; color: var(--gullycore-text-muted); font-variant-numeric: tabular-nums; }
 .gullycore-panel__echo { margin: 0; font-family: var(--gullycore-font-mono); font-size: 12px; color: var(--gullycore-accent-ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -800,6 +818,19 @@ input.gullycore-big-input--out { text-overflow: ellipsis; }
   border: 1px solid currentColor; font-size: 11px;
 }
 .gullycore-review__note { margin: 0; font-size: var(--gullycore-font-size-sm); color: var(--gullycore-text-muted); }
+.gullycore-review__gas { display: grid; gap: 4px; }
+.gullycore-review__sponsor { margin: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: var(--gullycore-font-size-sm); color: var(--gullycore-text-muted); }
+.gullycore-review__signnote { margin: 0; display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--gullycore-border); border-radius: 8px; font-size: var(--gullycore-font-size-sm); color: var(--gullycore-text); }
+.gullycore-review__signnote-by { font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--gullycore-text-muted); }
+.gullycore-review__signnote-checks { color: var(--gullycore-text-muted); }
+.gullycore-review__signnote[data-gullycore-tone="know"] .gullycore-review__signnote-checks,
+.gullycore-review__signnote[data-gullycore-tone="warn"] .gullycore-review__signnote-checks { color: var(--gullycore-warning); }
+.gullycore-review__signnote[data-gullycore-tone="warn"] { border-color: var(--gullycore-danger); }
+.gullycore-review__signnote-link { justify-self: start; color: inherit; text-decoration: underline; min-height: 24px; }
+.gullycore-chip-sponsored {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 999px;
+  border: 1px solid currentColor; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--gullycore-text-muted);
+}
 .gullycore-review .gullycore-cta[data-gullycore-danger="true"]:not(:disabled) { background: var(--gullycore-danger); color: #fff; }
 .gullycore-review .gullycore-status:empty { display: none; }
 .gullycore-review .gullycore-status { margin: 0; font-family: var(--gullycore-font-mono); font-size: 12px; }
@@ -1059,7 +1090,7 @@ const STYLE_ELEMENT_ID = "gullycore-widgets-styles";
  * Injects the stylesheet into the document once.
  *
  * React hosts call this automatically the first time a styled widget mounts.
- * Hosts that bundle CSS themselves can import `@gullylabs/core-widgets/styles.css`
+ * Hosts that bundle CSS themselves can import `@gullycore/widgets/styles.css`
  * instead and never call it.
  */
 export function injectWidgetStyles(target: Document | ShadowRoot | null = globalThis.document ?? null): void {

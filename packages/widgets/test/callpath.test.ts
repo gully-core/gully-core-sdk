@@ -9,7 +9,7 @@
 
 import { describe, expect, it } from "vitest";
 import { decodeAbiParameters, decodeFunctionData } from "viem";
-import { createBinPoolKey, createCLPoolKey } from "@gullylabs/core-sdk";
+import { createBinPoolKey, createCLPoolKey } from "@gullycore/sdk";
 import {
   ACTIONS,
   BIN_DISTRIBUTION_SCALE,

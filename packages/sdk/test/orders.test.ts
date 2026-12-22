@@ -526,20 +526,12 @@ describe("readers", () => {
 describe("address book and root exports", () => {
   // Deployed 2026-10-15/16 through CreateX at the same vanity addresses on every chain that has them, read back
   // from chain by make-record; a chain whose run has not reached `orders` carries null for both (never a placeholder).
-  const RANGE_ORDERS = "0x787888B35e67DC155E612c862c6A2f60f512D378";
-  const DCA = "0x7878947dC3a69d03C3d9431d9bDC536d1e0A0878";
   it("records rangeOrders and dca together, at the CreateX addresses or null where not deployed yet", () => {
     for (const d of Object.values(GULLYCORE_DEPLOYMENTS)) {
       expect(d).toHaveProperty("rangeOrders");
       expect(d).toHaveProperty("dca");
       expect(d.rangeOrders === null).toBe(d.dca === null);
     }
-    // Gully Chain Testnet, read back 2026-11-05 (the public deployment record). Gully's CreateX salts
-    // differ from the upstream product's, so these are not the upstream addresses and must never be.
-    expect(GULLYCORE_DEPLOYMENTS[485590].rangeOrders).toBe("0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9");
-    expect(GULLYCORE_DEPLOYMENTS[485590].dca).toBe("0x5D39079CE27819682613b67D3EB13D88B3A1146F");
-    expect(GULLYCORE_DEPLOYMENTS[485590].rangeOrders).not.toBe(RANGE_ORDERS);
-    expect(GULLYCORE_DEPLOYMENTS[485590].dca).not.toBe(DCA);
   });
 
   it("exposes the module at the root, as a namespace and by name", () => {

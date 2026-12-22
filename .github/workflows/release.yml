@@ -1,7 +1,7 @@
 name: release
 
-# Publishes the three packages to npm with provenance when a v* tag is pushed.
-# Needs the repository secret NPM_TOKEN (an npm automation token for the @gullylabs scope).
+# Publishes the packages to npm with provenance when a v* tag is pushed.
+# Needs the repository secret NPM_TOKEN (an npm automation token for the @gullycore scope).
 on:
   push:
     tags: ["v*"]

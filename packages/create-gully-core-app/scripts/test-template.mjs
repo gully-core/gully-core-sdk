@@ -15,13 +15,13 @@
  * each one's own viem in and produces hundreds of false type errors
  * (CLAUDE.md, "A template typecheck needs a REAL install"). So this script:
  *
- *   1. packs @gullylabs/core-sdk, /widgets and /connect from the monorepo,
+ *   1. packs @gullycore/sdk, /widgets and /connect from the monorepo,
  *      unpacks each, rewrites its `file:` dependencies to the versions being
  *      packed (ops/public/stage-npm.mjs does the same for publishing) and packs
  *      it again — a tarball that installs where `../sdk` does not exist;
  *   2. scaffolds a project with THIS package's built scaffolder (dist/), in a
  *      directory with no checkout above it;
- *   3. points the project's @gullylabs/* dependencies at the tarballs and
+ *   3. points the project's @gullycore/* dependencies at the tarballs and
  *      runs `npm install` there (React, wagmi, RainbowKit, Motion and d3 come
  *      from the registry);
  *   4. runs `tsc --noEmit`, `vite build` and `vitest run` in the project.
@@ -129,9 +129,9 @@ writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
 say("npm install (the scaffolded project)");
 run("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error"], project);
 /* The widgets' own dependency on the SDK must resolve to the SAME copy the project installed, or two viems and two SDKs disagree. */
-const nested = join(project, "node_modules", "@gullylabs", "widgets", "node_modules", "@gullylabs");
+const nested = join(project, "node_modules", "@gullycore", "widgets", "node_modules", "@gullycore");
 if (existsSync(nested)) {
-  process.stderr.write(`a second @gullylabs copy was installed under widgets (${nested}); the tarball's version range does not match the staged SDK\n`);
+  process.stderr.write(`a second @gullycore copy was installed under widgets (${nested}); the tarball's version range does not match the staged SDK\n`);
   process.exit(1);
 }
 

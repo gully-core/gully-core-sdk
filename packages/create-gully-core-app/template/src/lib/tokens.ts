@@ -9,7 +9,7 @@
  * says something else is the single most dangerous row a swap UI can render.
  */
 
-import type { PoolInfo, TokenInfo } from "@gullylabs/core-widgets";
+import type { PoolInfo, TokenInfo } from "@gullycore/widgets";
 import { erc20Abi, getAddress, type Address } from "viem";
 
 import { resolveConfig } from "../config/resolve";

@@ -49,7 +49,7 @@
    of `packages/sdk/src/chains/endpoints.ts`.
    ============================================================================ */
 
-import { multicall3For } from '@gullylabs/core-sdk'
+import { multicall3For } from '@gullycore/sdk'
 import { defineChain, type Chain } from 'viem'
 import {
   arcTestnet as wagmiArcTestnet,
@@ -293,20 +293,6 @@ export const robinhood: Chain = /*#__PURE__*/ defineChain({
 })
 
 /* ------------------------------------------------------------------ testnet */
-
-/**
- * Gully Chain Testnet (485590): an Arbitrum Orbit L3 on Arbitrum Sepolia, and the first chain Gully Core is
- * deployed on. Not in wagmi's registry, so it is defined here: the RPC and the explorer are Gully Labs' own
- * (the SDK's `CHAIN_RPCS.gullyTestnet`, read 2026-10-25), native ETH at 18 decimals.
- */
-export const gullyChainTestnet: Chain = /*#__PURE__*/ defineChain({
-  id: 485590,
-  name: 'Gully Chain Testnet',
-  nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
-  rpcUrls: { default: { http: ['https://testnet-rpc.gullychain.xyz'] } },
-  blockExplorers: { default: { name: 'Gully Explorer', url: 'https://testnet.gullyscan.xyz' } },
-  testnet: true,
-})
 
 /**
  * Anubis Network (6714). Not in wagmi's registry. gasDAI pays gas only: a transaction cannot carry a value.

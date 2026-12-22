@@ -8,9 +8,9 @@
  * should find out immediately, in the page, what they broke.
  */
 
-import { GullyCoreWalletProvider, createGullyCoreConfig, gullycoreChainById } from "@gullylabs/core-connect";
-import { WidgetProvider, createViemAdapter } from "@gullylabs/core-widgets";
-import type { ProtocolAdapter, ChainConfig } from "@gullylabs/core-widgets";
+import { GullyCoreWalletProvider, createGullyCoreConfig, gullycoreChainById } from "@gullycore/connect";
+import { WidgetProvider, createViemAdapter } from "@gullycore/widgets";
+import type { ProtocolAdapter, ChainConfig } from "@gullycore/widgets";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { useMemo, type ReactElement } from "react";
 import { Navigate, Route, BrowserRouter, Routes } from "react-router-dom";

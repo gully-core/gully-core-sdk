@@ -24,7 +24,7 @@ import {
   type HolderAirdropMode,
   type HolderAirdropPlan,
   type HolderSnapshot,
-} from "@gullylabs/core-sdk/drop";
+} from "@gullycore/sdk/drop";
 import { useState, type ReactElement } from "react";
 import { isAddress, getAddress, type Address } from "viem";
 

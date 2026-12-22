@@ -70,12 +70,15 @@ import { MAX_SLIPPAGE_BPS, buildQuoteBreakdown, exchangeRate, priceImpactSeverit
 import { solveAmountIn } from "../core/backsolve.js";
 import { usePortalContainer } from "./portal.js";
 import { useRoutedExecute, useRoutedQuote } from "../hooks/useRoutedSwap.js";
+import { RouteCompare } from "./swap/RouteCompare.js";
 import { SwapTooLargeError, type TokenInfo } from "../adapters/protocol.js";
 import { feeLine as chargeFeeLine, taxLine } from "../core/launchCharges.js";
 import { useWidgetContext } from "../context/WidgetProvider.js";
 import { explorerTxUrl } from "../config/chain.js";
 import { formatBps } from "../config/integrator.js";
 import { combineTokens, type TokenListInput } from "../core/tokenLists.js";
+import { lookupSponsoredGas, sponsoredGasEligible, sponsoredGasLine, type SponsoredGasLookup, type SponsoredGasNote } from "../core/sponsoredGas.js";
+import { lookupSignNote, type SignNote, type SignNoteLookup } from "../core/signNote.js";
 import {
   formatAmount,
   formatPercentFromBps,
@@ -90,7 +93,7 @@ import { useSwapExecute } from "../hooks/useSwapExecute.js";
 import { useSwapQuote } from "../hooks/useSwapQuote.js";
 import { useTokenLists } from "../hooks/useTokenLists.js";
 import { useAccount, useTokenBalance, useTokenList } from "../hooks/useTokens.js";
-import { ErrorPanel, StatusRegion, WidgetShell, connectCtaProps } from "./primitives.js";
+import { CtaIcon, ErrorPanel, StatusRegion, WidgetShell, connectCtaProps } from "./primitives.js";
 import { SwapSettings } from "./swap/SwapSettings.js";
 import {
   autoQuoteCoin,
@@ -263,6 +266,22 @@ export interface SwapWidgetProps {
    * integrator step, so routing would silently drop the host's fee) and under the mock adapter.
    */
   readonly router?: RouterEndpointConfig;
+  /**
+   * Swoop sponsored gas (optional). Asked, while the review is open and the plan is the swap alone (no
+   * approval, grant or permit; never a routed fill), with the exact calls about to reach the wallet. Answer
+   * `{ sponsor, fee }` only when someone else really pays this swap's gas, else `null`: the review then shows
+   * the real network fee and under it "Gas for this swap is paid by <sponsor>" with a "Sponsored" chip.
+   * A timeout (4 s), an error or `null` shows nothing. Absent, the review is unchanged.
+   */
+  readonly sponsoredGas?: SponsoredGasLookup;
+  /**
+   * A plain-words "what you are about to sign" line (optional). Asked, while the review is open and the plan
+   * is the swap alone (never a routed fill), with the exact call about to reach the wallet. Answer one
+   * sentence and who said it, else `null`: the review then shows it under its own figures, which stay the
+   * source of truth for every amount. A timeout (8 s), an error, `null` or a line that would call the swap
+   * safe shows nothing (core/signNote). Absent, the review is unchanged.
+   */
+  readonly signNote?: SignNoteLookup;
 }
 
 /**
@@ -690,7 +709,7 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
   /* A routed fill reports its own view: fee-net output, the floor from it, the venue's impact, and
      the routing fee as its own field. */
   const quoteView = useMemo<SwapQuoteView | null>(() => {
-    if (routedQuote === null || routed.minReceived === null || tokenIn === null || tokenOut === null) return gullycoreQuoteView;
+    if (routedQuote === null || routed.minReceived === null || tokenIn === null || tokenOut === null) return gullycoreQuoteView === null ? null : { ...gullycoreQuoteView, comparison: routed.comparison };
     return {
       tokenIn,
       tokenOut,
@@ -713,8 +732,9 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
       isMock: false,
       updatedAt: quote.updatedAt,
       routing: { venue: routedQuote.venueName, feeBps: routedQuote.feeBps, feeAmount: routedQuote.feeAmount },
+      comparison: routed.comparison,
     };
-  }, [gullycoreQuoteView, routedQuote, routed.minReceived, tokenIn, tokenOut, slippageBps, quote.updatedAt]);
+  }, [gullycoreQuoteView, routedQuote, routed.comparison, routed.minReceived, tokenIn, tokenOut, slippageBps, quote.updatedAt]);
   const onQuoteRef = useRef(props.onQuote);
   onQuoteRef.current = props.onQuote;
   useEffect(() => {
@@ -839,6 +859,46 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
   /* The review dialog: opened by the call to action, it carries the exact amounts and the button that
      reaches the wallet. It stays open through the steps and closes itself once the swap confirms. */
   const [reviewOpen, setReviewOpen] = useState(false);
+  /* Swoop sponsored gas: asked once per opened review of a swap-only plan, with the exact bytes. Any
+     change of the trade or a closed review drops the answer; a late answer for an old trade is ignored. */
+  const sponsoredGasLookup = props.sponsoredGas;
+  const gasEligible = sponsoredGasEligible(execution.plan, isRouted);
+  const [gasNote, setGasNote] = useState<SponsoredGasNote | null>(null);
+  const previewSwap = execution.previewSwap;
+  useEffect(() => {
+    setGasNote(null);
+    if (!reviewOpen || !gasEligible || sponsoredGasLookup === undefined) return;
+    let live = true;
+    void (async () => {
+      const tx = await previewSwap();
+      if (!live || tx === null) return;
+      const note = await lookupSponsoredGas(sponsoredGasLookup, [{ to: tx.to, data: tx.data, value: tx.value }]);
+      if (live) setGasNote(note);
+    })();
+    return () => {
+      live = false;
+    };
+  }, [reviewOpen, gasEligible, sponsoredGasLookup, previewSwap]);
+  /* The host's "what you are about to sign" line: the same moment and the same exact bytes as the gas lookup. */
+  const signNoteLookup = props.signNote;
+  const [signNote, setSignNote] = useState<SignNote | null>(null);
+  const signChainId = chain.chainId;
+  useEffect(() => {
+    setSignNote(null);
+    if (!reviewOpen || !gasEligible || signNoteLookup === undefined) return;
+    let live = true;
+    void (async () => {
+      const tx = await previewSwap();
+      if (!live || tx === null) return;
+      const from = await quoteAdapter.getAccount().catch(() => null);
+      if (!live) return;
+      const note = await lookupSignNote(signNoteLookup, { chainId: signChainId, from: from ?? null, to: tx.to, data: tx.data, value: tx.value });
+      if (live) setSignNote(note);
+    })();
+    return () => {
+      live = false;
+    };
+  }, [reviewOpen, gasEligible, signNoteLookup, previewSwap, signChainId, quoteAdapter]);
   const confirmSwap = useCallback(() => {
     if (isRouted) void routedExec.execute();
     else void execution.execute();
@@ -889,7 +949,7 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
   const hasBalance = balanceIn.data !== null && tokenIn !== null;
   const portionsVisible = portions.length > 0 && props.showPortions !== false && (props.showPortions === true || hasBalance);
   const portionChips = portionsVisible ? (
-    <div className="gullycore-portions" role="group" aria-label="Quick amounts">
+    <div className="gullycore-portions" role="group" aria-label="Quick amounts" data-no-icon="value choice: a share of the balance">
       {portions.map((fraction) => {
         const label = portionLabel(fraction);
         return (
@@ -913,7 +973,7 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
     slippageControl === "inline" ? (
       <div className="gullycore-slippage">
         <span id={slippageLabelId}>Slippage</span>
-        <span className="gullycore-slippage__opts" role="radiogroup" aria-labelledby={slippageLabelId}>
+        <span className="gullycore-slippage__opts" role="radiogroup" aria-labelledby={slippageLabelId} data-no-icon="value choice: a slippage percentage">
           {slippageOptions.map((bps) => (
             <button key={bps} type="button" role="radio" aria-checked={slippageBps === bps} className="gullycore-slippage__btn" onClick={() => setSlippageBps(bps)}>
               {slippageOptionLabel(bps)}
@@ -1124,6 +1184,7 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
           </span>
         </button>
         {detailsOpen ? <dl className="gullycore-details__list">{detailRows}</dl> : null}
+        {routed.comparison !== null && tokenOut !== null ? <RouteCompare comparison={routed.comparison} choice={routed.choice} tokenOut={tokenOut} /> : null}
       </div>
     ) : null;
 
@@ -1179,7 +1240,7 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
         {payWell}
         <div className="gullycore-flip">
           <button type="button" className="gullycore-flip__button" onClick={switchTokens} aria-label={flipLabel} title={flipLabel}>
-            <span aria-hidden="true">⇅</span>
+            <CtaIcon name="swap" />
           </button>
         </div>
         {receiveWell}
@@ -1190,6 +1251,7 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
 
         {needsConnect ? (
           <button {...connectCtaProps(onConnectRequest)} className="gullycore-cta" data-gullycore-busy="false" aria-live="polite">
+            <CtaIcon name="wallet" />
             {buttonLabel}
           </button>
         ) : (
@@ -1205,7 +1267,7 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
 
         <StatusRegion message={statusMessage} tone={statusTone} />
         {tooLarge !== null && tooLarge.largestAmountIn !== null && tokenIn !== null ? (
-          <div className="gullycore-portions" role="group" aria-label="A smaller amount">
+          <div className="gullycore-portions" role="group" aria-label="A smaller amount" data-no-icon="value choice: a smaller amount">
             <button
               type="button"
               className="gullycore-portion"
@@ -1244,6 +1306,8 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
         status={statusMessage}
         statusTone={statusTone}
         txSucceeded={txSucceeded}
+        sponsoredGas={gasEligible ? gasNote : null}
+        signNote={gasEligible ? signNote : null}
       />
 
       {/* The execution error is already the status line above, in its error tone. */}
@@ -1283,8 +1347,8 @@ function Row(props: { readonly label: string; readonly hint?: string; readonly s
 }
 
 const STAGE_LABEL: Record<"allow" | "grant" | "sign" | "swap", (symbol: string) => string> = {
-  allow: (s) => `Allow ${s} once`,
-  grant: (s) => `Let the router use ${s} (once)`,
+  allow: (s) => `Allow ${s} for this swap`,
+  grant: (s) => `Let the router use ${s} for this swap`,
   sign: (s) => `Sign the ${s} allowance (no gas)`,
   swap: () => "Swap",
 };
@@ -1315,6 +1379,10 @@ function ReviewDialog(props: {
   readonly status: string;
   readonly statusTone: string;
   readonly txSucceeded: boolean;
+  /** Who pays this swap's gas (Swoop sponsored gas) and the real fee; `null` draws nothing. */
+  readonly sponsoredGas?: SponsoredGasNote | null;
+  /** The host's plain-words line on what this call does; `null` draws nothing. */
+  readonly signNote?: SignNote | null;
 }): ReactElement {
   const container = usePortalContainer();
   const { onOpenChange, txSucceeded, open } = props;
@@ -1363,6 +1431,30 @@ function ReviewDialog(props: {
             </p>
           ) : null}
           {props.rows !== null ? <dl className="gullycore-details__list gullycore-review__lines">{props.rows}</dl> : null}
+          {props.sponsoredGas ? (
+            <div className="gullycore-review__gas" data-gullycore-sponsored="true">
+              <dl className="gullycore-details__list">
+                <Row label="Network fee" hint="The real fee of this transaction. The sponsor pays it, not you.">
+                  {props.sponsoredGas.fee}
+                </Row>
+              </dl>
+              <p className="gullycore-review__sponsor">
+                <span className="gullycore-chip-sponsored">Sponsored</span> {sponsoredGasLine(props.sponsoredGas.sponsor)}
+              </p>
+            </div>
+          ) : null}
+          {props.signNote ? (
+            <p className="gullycore-review__signnote" data-gullycore-tone={props.signNote.tone ?? "ok"}>
+              <span className="gullycore-review__signnote-by">What you are about to sign · {props.signNote.by}</span>
+              <span className="gullycore-review__signnote-text">{props.signNote.text}.</span>
+              {props.signNote.checks !== undefined && props.signNote.checks.length > 0 ? <span className="gullycore-review__signnote-checks">Look at: {props.signNote.checks.join(" · ")}</span> : null}
+              {props.signNote.url ? (
+                <a className="gullycore-review__signnote-link" href={props.signNote.url} target="_blank" rel="noopener noreferrer">
+                  Full answer
+                </a>
+              ) : null}
+            </p>
+          ) : null}
           {showSteps ? (
             <ol className="gullycore-review__steps" aria-label="Steps">
               {props.stages.map((st, i) => (
@@ -1377,7 +1469,7 @@ function ReviewDialog(props: {
               {props.batched
                 ? "Your wallet takes the approval and the swap as one confirmation."
                 : props.stages.includes("allow")
-                  ? `Allowing ${sym} is a one-time step per token for this wallet; after it, every swap of ${sym} is one transaction.`
+                  ? `The allowance is for this swap's exact amount and ends with it: nothing stays approved afterwards.`
                   : "The allowance is a signature, not a transaction: it costs no gas."}
             </p>
           ) : null}

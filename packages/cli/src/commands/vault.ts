@@ -7,16 +7,16 @@
  * new one, deposits, withdraws pro rata, and sends the two permissionless upkeep calls. Approvals are exact and
  * go to the vault itself (it pulls the tokens; Permit2 is not involved).
  *
- * The vault contracts are not audited; `create` and `deposit` say so once. A vault's settings are frozen at
+ * A vault's settings are frozen at
  * creation: `create` prints them and says they cannot be changed afterwards.
  *
  * `create` pays the factory's creation fee and makes the sender the curator; the vault address is fixed by the
  * sender and the salt, so the same command run twice with the same `--salt` cannot make two vaults.
  */
 
-import { poolKeyToId, readCLPoolKeyParameters } from "@gullylabs/core-sdk";
-import { buildErc20Approve, readErc20Allowance } from "@gullylabs/core-sdk/lock";
-import { formatUsdAmount, resolveNativeUsd } from "@gullylabs/core-sdk";
+import { poolKeyToId, readCLPoolKeyParameters } from "@gullycore/sdk";
+import { buildErc20Approve, readErc20Allowance } from "@gullycore/sdk/lock";
+import { formatUsdAmount, resolveNativeUsd } from "@gullycore/sdk";
 import {
   MANAGED_VAULT_ABI,
   VAULT_FACTORY_ABI,
@@ -48,7 +48,7 @@ import {
   withSlippage,
   type VaultConfig,
   type VaultState,
-} from "@gullylabs/core-sdk/vaults";
+} from "@gullycore/sdk/vaults";
 import { randomBytes } from "node:crypto";
 import { erc20Abi, getAddress, isAddress, type Abi, type Address, type Hex } from "viem";
 
@@ -85,8 +85,6 @@ function vaultAddress(text: string | undefined, flag: string): Address {
   return getAddress(text);
 }
 
-/** Said once on `create` and `deposit`, and carried in their JSON as `notice`. */
-export const VAULT_NOT_AUDITED = "Vault contracts are not audited.";
 const FROZEN_LINE = "These settings are fixed when the vault is made and cannot be changed afterwards.";
 
 export const VAULT_LIST_SPEC: CommandSpec = {
@@ -94,7 +92,7 @@ export const VAULT_LIST_SPEC: CommandSpec = {
   summary: "the vaults the chain's factory has made",
   usage: "gullycore vault list --chain <chain> [--limit <n>]",
   flags: { ...CHAIN_FLAGS, limit: { kind: "string", describe: "how many, newest first", placeholder: "<n>", defaultLabel: "25" } },
-  examples: ["gullycore vault list --chain gully-testnet"],
+  examples: ["gullycore vault list --chain base"],
 };
 
 export const VAULT_INFO_SPEC: CommandSpec = {
@@ -102,7 +100,7 @@ export const VAULT_INFO_SPEC: CommandSpec = {
   summary: "one vault: pool, curator, totals, ranges, fixed settings, whether it can rebalance",
   usage: "gullycore vault info <vault> --chain <chain> [--account <address>]",
   flags: { ...CHAIN_FLAGS, account: { kind: "string", describe: "also show this address's shares and what they are worth", placeholder: "<address>" } },
-  examples: ["gullycore vault info 0x… --chain gully-testnet"],
+  examples: ["gullycore vault info 0x… --chain base"],
 };
 
 export const VAULT_POOLS_SPEC: CommandSpec = {
@@ -110,7 +108,7 @@ export const VAULT_POOLS_SPEC: CommandSpec = {
   summary: "the pools that can host a vault: CL pools with a price oracle hook",
   usage: "gullycore vault pools --chain <chain> [--from-chain]",
   flags: { ...CHAIN_FLAGS, ...API_FLAGS, "from-chain": { kind: "boolean", describe: "read the pool list from the chain's logs instead of the API" } },
-  examples: ["gullycore vault pools --chain gully-testnet"],
+  examples: ["gullycore vault pools --chain base"],
 };
 
 const STRATEGY_FLAGS = {
@@ -139,8 +137,8 @@ export const VAULT_CREATE_SPEC: CommandSpec = {
     salt: { kind: "string", describe: "32 bytes that fix the vault address with your wallet (default: random)", placeholder: "<bytes32>" },
   },
   examples: [
-    "gullycore vault create --pool 0x… --chain gully-testnet --dry-run --from 0x…",
-    "gullycore vault create --pool 0x… --base-width 2000 --cooldown 7200 --curator-fee 500 --chain gully-testnet --keystore me.json",
+    "gullycore vault create --pool 0x… --chain base --dry-run --from 0x…",
+    "gullycore vault create --pool 0x… --base-width 2000 --cooldown 7200 --curator-fee 500 --chain base --keystore me.json",
   ],
 };
 
@@ -155,7 +153,7 @@ export const VAULT_DEPOSIT_SPEC: CommandSpec = {
     amount0: { kind: "string", describe: "currency0 to deposit, whole tokens", placeholder: "<n>" },
     amount1: { kind: "string", describe: "currency1 to deposit, whole tokens", placeholder: "<n>" },
   },
-  examples: ["gullycore vault deposit 0x… --amount0 1 --amount1 3500 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore vault deposit 0x… --amount0 1 --amount1 3500 --chain base --dry-run --from 0x…"],
 };
 
 export const VAULT_WITHDRAW_SPEC: CommandSpec = {
@@ -171,7 +169,7 @@ export const VAULT_WITHDRAW_SPEC: CommandSpec = {
     shares: { kind: "string", describe: "this many shares, in the vault's smallest unit", placeholder: "<n>" },
     recipient: { kind: "string", describe: "who receives the tokens (default: the sender)", placeholder: "<address>" },
   },
-  examples: ["gullycore vault withdraw 0x… --all --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore vault withdraw 0x… --all --chain base --dry-run --from 0x…"],
 };
 
 export const VAULT_HARVEST_SPEC: CommandSpec = {
@@ -179,7 +177,7 @@ export const VAULT_HARVEST_SPEC: CommandSpec = {
   summary: "collect a vault's trading fees and add them back to its position (anyone may)",
   usage: "gullycore vault harvest <vault> --chain <chain> [signing]",
   flags: { ...CHAIN_FLAGS, ...SIGNER_FLAGS },
-  examples: ["gullycore vault harvest 0x… --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore vault harvest 0x… --chain base --dry-run --from 0x…"],
 };
 
 export const VAULT_REBALANCE_SPEC: CommandSpec = {
@@ -187,7 +185,7 @@ export const VAULT_REBALANCE_SPEC: CommandSpec = {
   summary: "re-centre a vault's range on the average price, when its rules allow (anyone may)",
   usage: "gullycore vault rebalance <vault> --chain <chain> [signing]",
   flags: { ...CHAIN_FLAGS, ...SIGNER_FLAGS },
-  examples: ["gullycore vault rebalance 0x… --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore vault rebalance 0x… --chain base --dry-run --from 0x…"],
 };
 
 export const VAULT_SPECS = [VAULT_LIST_SPEC, VAULT_INFO_SPEC, VAULT_POOLS_SPEC, VAULT_CREATE_SPEC, VAULT_DEPOSIT_SPEC, VAULT_WITHDRAW_SPEC, VAULT_HARVEST_SPEC, VAULT_REBALANCE_SPEC];
@@ -503,7 +501,6 @@ export async function runVaultCreate(argv: readonly string[]): Promise<number> {
   out.line(ui.bold("Settings"));
   out.rows(settingsRows(config));
   out.line(FROZEN_LINE);
-  out.line(VAULT_NOT_AUDITED);
   const tx = { chainId: ctx.chainId, from: signer.address, to: built.to, data: built.data, value: built.value };
   const confirm = { prompting: !yes && !out.json && canPrompt(), yes, what: "This makes the vault and pays the creation fee. Its settings cannot be changed afterwards.", expected: "create" };
   const r = await runFlow(out, ctx, signer, [{ label: "createVault", tx }], confirm, CREATE_ABIS);
@@ -520,7 +517,7 @@ export async function runVaultCreate(argv: readonly string[]): Promise<number> {
   out.result("vault create", {
     chainId: ctx.chainId,
     tx,
-    result: { ...r, vault: created, predictedVault: predicted, poolId: pool.poolId, oraclePoolId: oracle.poolId, salt, config, creationFeeWei: fees.feeWei, creationFeeUsd: fee.usd, performanceFeeBps: fees.performanceFeeBps, frozen: true, notice: VAULT_NOT_AUDITED, reason },
+    result: { ...r, vault: created, predictedVault: predicted, poolId: pool.poolId, oraclePoolId: oracle.poolId, salt, config, creationFeeWei: fees.feeWei, creationFeeUsd: fee.usd, performanceFeeBps: fees.performanceFeeBps, frozen: true, reason },
   });
   return flowExit(r);
 }
@@ -607,11 +604,10 @@ export async function runVaultDeposit(argv: readonly string[]): Promise<number> 
     [`Deposit ${t1.symbol}`, initial ? `at most ${formatUnitsTrim(want1, t1.decimals)}` : `${formatUnitsTrim(want1, t1.decimals)}, at most ${formatUnitsTrim(max1, t1.decimals)}`],
     ["Shares", initial ? "the first deposit sets the share price and places the range" : shares.toString()],
   ]);
-  out.line(VAULT_NOT_AUDITED);
   const confirm = { prompting: !yes && !out.json && canPrompt(), yes, what: `This deposits into the ${t0.symbol}/${t1.symbol} vault.`, expected: "deposit" };
   const r = await runFlow(out, ctx, signer, txs, confirm, DEPOSIT_ABIS);
   const reason = explainRefusal(out, r);
-  out.result("vault deposit", { chainId: ctx.chainId, txs: txs.map((t) => t.tx), result: { ...r, vault, initial, shares, amount0: want0, amount1: want1, max0: initial ? want0 : max0, max1: initial ? want1 : max1, notice: VAULT_NOT_AUDITED, reason } });
+  out.result("vault deposit", { chainId: ctx.chainId, txs: txs.map((t) => t.tx), result: { ...r, vault, initial, shares, amount0: want0, amount1: want1, max0: initial ? want0 : max0, max1: initial ? want1 : max1, reason } });
   return flowExit(r);
 }
 

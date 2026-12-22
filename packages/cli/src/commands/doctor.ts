@@ -22,14 +22,15 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import { CONTRACT_CLOCK_PROBE_CALLDATA, decodeContractClockProbe, getContractClock } from "@gullylabs/core-sdk";
-import { GULLYCORE_PAD_FACTORY_ABI, padTermsOf, readKitV2Env, readPad, type PadTerms } from "@gullylabs/core-sdk/launchpad";
-import { resolveNativeUsd } from "@gullylabs/core-sdk/price";
+import { CONTRACT_CLOCK_PROBE_CALLDATA, decodeContractClockProbe, getContractClock } from "@gullycore/sdk";
+import { GULLYCORE_PAD_FACTORY_ABI, padTermsOf, readKitV2Env, readPad, type PadTerms } from "@gullycore/sdk/launchpad";
+import { resolveNativeUsd } from "@gullycore/sdk/price";
 import { createPublicClient, formatUnits, getAddress, http, isAddress, type Address } from "viem";
 
 import { ui } from "../lib/brand.js";
 import { CHAIN_FLAGS, firstLine, resolveChain, type ChainContext } from "../lib/chain.js";
 import { helpText, parseCommand, type CommandSpec } from "../lib/command.js";
+import { childStdout } from "../lib/output.js";
 import { termsFromFile } from "./site.js";
 import { UserError } from "../util/log.js";
 
@@ -44,7 +45,7 @@ export const DOCTOR_SPEC: CommandSpec = {
     terms: { kind: "string", describe: "the terms file to compare --site against", placeholder: "<file>" },
     project: { kind: "string", describe: "a scaffolded project: run its own gullycore:verify", placeholder: "<dir>" },
   },
-  examples: ["gullycore doctor --chain gully-testnet", "gullycore doctor --chain gully-testnet --address 0x… --json"],
+  examples: ["gullycore doctor --chain base", "gullycore doctor --chain base --address 0x… --json"],
 };
 
 export type CheckStatus = "ok" | "warn" | "fail" | "info";
@@ -295,7 +296,7 @@ function projectCheck(dir: string): Check {
   }
   const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as { scripts?: Record<string, string> };
   if (pkg.scripts?.["gullycore:verify"] === undefined) return { group: "drift", status: "fail", label: "project", detail: "no gullycore:verify script in package.json" };
-  const r = spawnSync(process.platform === "win32" ? "npm.cmd" : "npm", ["run", "--silent", "gullycore:verify"], { cwd: root, stdio: "inherit", shell: process.platform === "win32" });
+  const r = spawnSync(process.platform === "win32" ? "npm.cmd" : "npm", ["run", "--silent", "gullycore:verify"], { cwd: root, stdio: ["inherit", childStdout(), "inherit"], shell: process.platform === "win32" });
   return r.status === 0
     ? { group: "drift", status: "ok", label: "gullycore:verify", detail: "the project's config matches the chain" }
     : { group: "drift", status: "fail", label: "gullycore:verify", detail: `exited ${r.status ?? "abnormally"}; see its output above` };

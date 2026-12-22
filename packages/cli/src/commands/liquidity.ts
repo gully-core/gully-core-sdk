@@ -8,9 +8,9 @@
  * at `--slippage` under what the position holds now. Approvals are exact, through Permit2.
  */
 
-import { positionAmounts } from "@gullylabs/core-sdk/lock";
-import { poolKeyToId, sqrtRatioAtTick, type PoolKey } from "@gullylabs/core-sdk";
-import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI, applySlippage, applySlippageToInput } from "@gullylabs/core-sdk/trading";
+import { positionAmounts } from "@gullycore/sdk/lock";
+import { poolKeyToId, sqrtRatioAtTick, type PoolKey } from "@gullycore/sdk";
+import { BIN_POSITION_MANAGER_ABI, CL_POSITION_MANAGER_ABI, applySlippage, applySlippageToInput } from "@gullycore/sdk/trading";
 import { erc20Abi, getAddress, isAddress, isAddressEqual, parseAbi, type Abi, type Address, type Hex } from "viem";
 
 import { API_FLAGS, apiBase } from "../lib/api.js";
@@ -49,7 +49,7 @@ export const LIQUIDITY_ADD_SPEC: CommandSpec = {
     bins: { kind: "string", describe: "Bin: bins each side of the active one", placeholder: "<n>", defaultLabel: "5" },
     "id-slippage": { kind: "string", describe: "Bin: how far the active bin may move", placeholder: "<n>", defaultLabel: "5" },
   },
-  examples: ["gullycore liquidity add --pool 0x… --amount0 1 --amount1 3500 --range-pct 10 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore liquidity add --pool 0x… --amount0 1 --amount1 3500 --range-pct 10 --chain base --dry-run --from 0x…"],
 };
 
 export const LIQUIDITY_REMOVE_SPEC: CommandSpec = {
@@ -67,7 +67,7 @@ export const LIQUIDITY_REMOVE_SPEC: CommandSpec = {
     ids: { kind: "string", describe: "Bin: comma list of bin ids", placeholder: "<a,b,…>" },
     percent: { kind: "string", describe: "how much of the position", placeholder: "<pct>", defaultLabel: "100" },
   },
-  examples: ["gullycore liquidity remove --token-id 42 --percent 50 --chain gully-testnet --dry-run --from 0x…"],
+  examples: ["gullycore liquidity remove --token-id 42 --percent 50 --chain base --dry-run --from 0x…"],
 };
 
 const MAX_TICK = 887_272;

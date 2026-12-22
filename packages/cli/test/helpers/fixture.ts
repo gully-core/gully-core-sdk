@@ -6,8 +6,8 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { encodeCLPoolParameters, getDeployment, poolKeyToId, type PoolKey } from "@gullylabs/core-sdk";
-import { CL_QUOTER_ABI } from "@gullylabs/core-sdk/trading";
+import { encodeCLPoolParameters, getDeployment, poolKeyToId, type PoolKey } from "@gullycore/sdk";
+import { CL_QUOTER_ABI } from "@gullycore/sdk/trading";
 import { bytesToHex, erc20Abi, keccak256, type Address, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 
@@ -82,7 +82,7 @@ export function stockChain(rpc: Rpc, opts: { allowance?: bigint; balance?: bigin
 }
 
 /** A scrypt keystore with a key generated for this run. Returns its file, password and address. */
-export function throwawayKeystore(): { file: string; password: string; address: Address; dir: string } {
+export function throwawayKeystore(): { file: string; password: string; address: Address; dir: string; key: Hex } {
   const key = generatePrivateKey();
   const password = "correct horse";
   const salt = randomBytes(32);
@@ -102,5 +102,5 @@ export function throwawayKeystore(): { file: string; password: string; address: 
       crypto: { cipher: "aes-128-ctr", cipherparams: { iv: iv.toString("hex") }, ciphertext: ciphertext.toString("hex"), kdf: "scrypt", kdfparams: { dklen: 32, n: 1024, r: 8, p: 1, salt: salt.toString("hex") }, mac },
     }),
   );
-  return { file, password, address, dir };
+  return { file, password, address, dir, key };
 }

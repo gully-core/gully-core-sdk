@@ -37,7 +37,7 @@ function publication(name = "publication"): { repo: string; commit: string } {
 
 describe("contractsSource", () => {
   it("names the public contracts repository and one full commit of it", () => {
-    expect(CONTRACTS_REPO).toBe("https://github.com/gully-labs/gully-core");
+    expect(CONTRACTS_REPO).toBe("https://github.com/gully-core/gully-core");
     expect(CONTRACTS_COMMIT).toMatch(/^[0-9a-f]{40}$/);
     expect(contractsSource({})).toEqual({ repo: CONTRACTS_REPO, commit: CONTRACTS_COMMIT });
   });

@@ -49,13 +49,12 @@
 
 import type { Chain } from 'viem'
 
-import { GULLYCORE_CHAIN_IDS } from '@gullylabs/core-sdk'
+import { GULLYCORE_CHAIN_IDS } from '@gullycore/sdk'
 
 import {
   anubis,
   arcTestnet,
   base,
-  gullyChainTestnet,
   bsc,
   hyperEvm,
   ink,
@@ -73,7 +72,6 @@ import {
 export {
   anubis,
   arcTestnet,
-  gullyChainTestnet,
   base,
   bsc,
   hyperEvm,
@@ -116,7 +114,7 @@ export const GULLYCORE_MAINNET_CHAINS = [
  * Empty: Gully Core has no testnet deployment. See the header of this file for the
  * testnets that are unlisted and why their definitions were kept.
  */
-export const GULLYCORE_TESTNET_CHAINS = [gullyChainTestnet] as const satisfies readonly Chain[]
+export const GULLYCORE_TESTNET_CHAINS = [] as const satisfies readonly Chain[]
 
 /**
  * Every Gully Core target chain.
@@ -137,7 +135,7 @@ export const GULLYCORE_CHAINS = [
  * gap, and so an integrator who wants one can opt in by hand:
  *
  * ```ts
- * import { GULLYCORE_CHAINS, stableTestnet } from '@gullylabs/core-connect/chains'
+ * import { GULLYCORE_CHAINS, stableTestnet } from '@gullycore/connect/chains'
  * createGullyCoreConfig({ chains: [...GULLYCORE_CHAINS, stableTestnet] })
  * ```
  *
@@ -158,7 +156,7 @@ export const GULLYCORE_UNLISTED_CHAINS = [
  * transaction to a Gully Core address on a chain with no deployment burns gas on a
  * call to an empty account, which succeeds silently rather than reverting.
  *
- * The chains in `@gullylabs/core-sdk`'s address book (`GULLYCORE_CHAIN_IDS`), each
+ * The chains in `@gullycore/sdk`'s address book (`GULLYCORE_CHAIN_IDS`), each
  * added only after its deployment was read back. This list, not the presence of a
  * chain in GULLYCORE_CHAINS, decides whether a chain is usable; every other chain
  * is filed under "Coming soon" by the switcher.
@@ -166,11 +164,11 @@ export const GULLYCORE_UNLISTED_CHAINS = [
  * Mainnet first: this order is what the switcher shows.
  */
 /* Driven by the SDK address book, never listed by hand: a chain appears in every switcher the day its record lands
-   (Gully Chain mainnet and the rest follow their own deploys). */
+   (other chains follow their own deploys). */
 export const GULLYCORE_DEPLOYED_CHAIN_IDS: readonly number[] = GULLYCORE_CHAIN_IDS
 
-/** Default chain for a fresh session: Gully Chain Testnet. */
-export const GULLYCORE_DEFAULT_CHAIN: Chain = gullyChainTestnet
+/** Default chain for a fresh session: Base (the testnet 485590 is retired). */
+export const GULLYCORE_DEFAULT_CHAIN: Chain = base
 
 /** Lookup by id across the whole Gully Core list. */
 export function gullycoreChainById(chainId: number): Chain | undefined {

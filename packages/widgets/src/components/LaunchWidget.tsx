@@ -30,7 +30,7 @@
 
 import type { ReactElement } from "react";
 import { useCallback, useMemo, useState, type FormEvent } from "react";
-import type { PoolId } from "@gullylabs/core-sdk";
+import type { PoolId } from "@gullycore/sdk";
 import type { Address } from "viem";
 import { useWidgetContext } from "../context/WidgetProvider.js";
 import { formatBps } from "../config/integrator.js";
@@ -42,7 +42,7 @@ import {
   parseAmount,
   shortAddress,
 } from "../core/format.js";
-import { humanDuration } from "@gullylabs/core-sdk";
+import { humanDuration } from "@gullycore/sdk";
 import { launchFeeTakenBy, launchFeeWords, taxLine } from "../core/launchCharges.js";
 import {
   launchFeeAt,

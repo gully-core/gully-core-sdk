@@ -3,12 +3,12 @@
 /* One address book, three places. Fails (exit 1) when any of them disagree for a Gully Core chain:
 
      1. records/gully-core-<id>.json in this package (what the SDK's address book is generated from),
-     2. deployments/<id>.json in the public contracts repo https://github.com/gully-labs/gully-core,
+     2. deployments/<id>.json in the public contracts repo https://github.com/gully-core/gully-core,
      3. the chain's `contracts` in https://gullycore.xyz/manifest.json (what every Gully Core site renders).
 
    It also checks the built address book (dist/) against the records, field by field, so a stale build fails too.
 
-   Cairn (Gully Oracle) on Kinetiq Elysium 99901: the built @gullylabs/core-sdk/cairn book == the live public feed list,
+   Cairn (Gully Oracle) on Kinetiq Elysium 99901: the built @gullycore/sdk/cairn book == the live public feed list,
    and, when GULLY_OPS_GENERATED is set (gully-ops is private), records/gully-oracle-*-99901.json == the gully-ops records.
 
    node scripts/sync-check.mjs [--json]
@@ -24,9 +24,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { KIT, TOP_LEVEL } from "./generate-deployments.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const CHAIN_IDS = [6714, 4663, 8453, 56, 99901, 485590];
+export const CHAIN_IDS = [6714, 4663, 8453, 56, 99901];
 export const SOLANA_CLUSTERS = ["devnet"];
-const DEFAULT_DEPLOYMENTS = "https://raw.githubusercontent.com/gully-labs/gully-core/main/deployments";
+const DEFAULT_DEPLOYMENTS = "https://raw.githubusercontent.com/gully-core/gully-core/main/deployments";
 const DEFAULT_MANIFEST = "https://gullycore.xyz/manifest.json";
 const DEFAULT_CAIRN_API = "https://cairnfeeds.xyz/api/v1/feeds";
 export const CAIRN_RECORDS = ["gully-oracle-99901", "gully-oracle-stocks-99901", "gully-oracle-fees-99901"];
@@ -96,7 +96,7 @@ export async function syncCheck({ deployments = process.env.GULLYCORE_DEPLOYMENT
     row(id, "built address book == record (every mapped contract)", problems);
   }
   /* Gully Core on Solana (devnet only): records/gully-core-solana-<cluster>.json (a byte copy of the gully-ops record)
-     == the manifest's `solana` block, and the built @gullylabs/core-sdk/solana book == the record. */
+     == the manifest's `solana` block, and the built @gullycore/sdk/solana book == the record. */
   for (const cluster of SOLANA_CLUSTERS) {
     const rec = JSON.parse(readFileSync(join(root, "records", `gully-core-solana-${cluster}.json`), "utf8"));
     const mc = (m.solana?.clusters ?? []).find((c) => c.cluster === cluster);

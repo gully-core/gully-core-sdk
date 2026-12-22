@@ -22,8 +22,8 @@ import {
   CL_QUOTER_ABI,
   LAUNCH_GUARD_HOOK_ABI,
   UNIVERSAL_ROUTER_ABI,
-} from "@gullylabs/core-sdk";
-import { GULLYCORE_POSITION_LOCK_ABI, GULLYCORE_TOKEN_LOCK_ABI } from "@gullylabs/core-sdk/lock";
+} from "@gullycore/sdk";
+import { GULLYCORE_POSITION_LOCK_ABI, GULLYCORE_TOKEN_LOCK_ABI } from "@gullycore/sdk/lock";
 import { NoRouteError, SwapTooLargeError, UnsupportedOperationError, WalletNotConnectedError } from "../adapters/protocol.js";
 import { formatAmount } from "./format.js";
 import { tooLargeMessage } from "./launchCharges.js";
@@ -223,7 +223,7 @@ function isUserRejection(error: unknown): boolean {
 
 /** The first human line of a message, without the package tag or viem's appendix. */
 function firstLine(message: string): string {
-  const cleaned = message.replace(/^\[@gullylabs\/core-widgets\]\s*/, "");
+  const cleaned = message.replace(/^\[@gullycore\/widgets\]\s*/, "");
   const line = cleaned.split("\n")[0]?.trim() ?? "";
   return line.length > 180 ? `${line.slice(0, 177)}…` : line;
 }
