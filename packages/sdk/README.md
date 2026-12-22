@@ -244,6 +244,7 @@ It also carries the modules the rest of the product is built from, and they are 
 | `tokenlists/` | The Gully Core token list in the standard schema, merged and verified |
 | `chains/` | Probed public endpoints per chain, a failover transport, and the contract-clock reader — because on some chains `block.number` inside the EVM is not the block number the RPC reports |
 | `router/` | Typed client for the routing API, and `verifySwapCalldata`, which decodes the calldata the API returns and refuses anything but the swap you asked for. Check every router transaction with it before it is signed |
+| `api/` | Every public read of the Gully Core API by name: tokens, pools, trades, candles, launches, locks, splits, airdrops, revenue, stock prices. Answers come back as the API sent them, with where they came from |
 
 | `orders/` | Limit orders (`GullyCoreRangeOrders`) and DCA plans (`GullyCoreDCA`): build, read and cancel |
 | `vaults/` | Managed vaults (`GullyCoreVaultFactory` and its vaults): create, deposit, withdraw, read |
@@ -494,6 +495,22 @@ An address book is a claim, not a proof. Verify with `eth_getCode` before you re
 
 ---
 
+## Reading the Gully Core API
+
+```ts
+import { createGullyCoreApi } from "@gullycore/sdk/api";
+
+const api = createGullyCoreApi();       // https://app.gullycore.xyz, no key needed
+const pools = await api.get("listPools", { chainId: 8453, limit: 20 });
+pools.data;                             // the rows
+pools.provenance;                       // the block range they come from
+```
+
+A missing or unknown parameter throws `BAD_PARAMS` before any request. An API error throws `GullyCoreApiError` with the
+API's own code, and the wait time after a 429. An API key belongs on a server, never in a page.
+
+---
+
 ## Router API on Kinetiq Elysium
 
 The Router API serves Kinetiq Elysium 99901 with **Gully Core pools only** (no other venue, no FillRouter fee). Until
@@ -570,7 +587,7 @@ const drops = await listDistributors(rpc, d, { mint });  // Merkle airdrops
 const splits = await listSplits(rpc, d);                 // fixed-share splits
 ```
 
-### Writes (next release): transaction builders + Wallet Standard
+### Writes (from 0.7.0, devnet): transaction builders + Wallet Standard
 
 Every write is a `build*` plan (instructions, the extra local keys that co-sign, a compute budget). A user's wallet
 signs through [Wallet Standard](https://github.com/wallet-standard/wallet-standard) (Phantom, Solflare, Backpack);

@@ -3,12 +3,15 @@
 MIT. Source: <https://github.com/gully-core/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
-## Unreleased
+## 0.7.0 (2026-12-22)
 
 - **Solana writes (devnet):** `@gullycore/sdk/solana` builds a transaction for every write: launch (each launch type), buy and
   sell, hosted launchpads, lock and withdraw, airdrop claim, splits; `walletStandardSigner`, `sendPlan` and `simulatePlan`.
   The SDK never sees a user's key and refuses `solana:mainnet`. Plans are checked against the devnet programs
   (`SOLANA_DEVNET_SIM=1`) and end to end on a local validator (`test/solanaLocalnet.test.ts`).
+- **Every public read of the Gully Core API:** `@gullycore/sdk/api`. `createGullyCoreApi().get("listPools", { chainId: 8453 })`
+  and 79 more: tokens, pools, trades, candles, launches, locks, splits, airdrops, revenue, stock prices. The list is generated
+  from the API's OpenAPI file and a test fails when the two differ. Swaps stay in `GullyCoreRouterClient`, which checks the calldata.
 - `trust`: an Unverified hook's detail line says what Unverified means (no curator has reviewed it yet), not a finding.
 
 ## 0.6.2 (2026-12-20)
@@ -19,7 +22,7 @@ versions were never published.
 
 - Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
 
-## Unreleased
+## Shipped in 0.6.1 (first release under the @gullycore name)
 
 - **Renamed:** the package is now `@gullycore/sdk` (was `@gullylabs/core-sdk`), same version line; earlier versions stay on npm under the old name. The prompts use `https://app.gullycore.xyz` as the router API base (was a retired host).
 - **Breaking:** Testnet 485590 is retired and leaves the address book (`GULLYCORE_DEPLOYMENTS`, `GULLYCORE_CHAIN_IDS`), `CHAIN_RPCS` (`gullyTestnet`), `SAFE_CONTRACTS` and `GULLYCORE_ROUTER_CHAINS`; `records/gully-core-485590.json` is removed.

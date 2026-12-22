@@ -1,7 +1,9 @@
 # Changelog — `@gullycore/connect` (was `@gullylabs/core-connect`)
 
-## Unreleased
+## 0.3.0 (2026-12-22)
 
+- The connect button shows a wallet line icon.
+- Depends on `@gullycore/sdk` 0.7.0 (0.2.3 pinned 0.6.1, so an app on the latest SDK carried two copies).
 - `createGullyCoreConfig({ pollingInterval })`: head polling defaults to 20 s (viem's 4 s default ran into RPC rate limits
   with a few tabs open).
 
@@ -13,7 +15,7 @@
 
 - Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
 
-## Unreleased
+## Shipped in 0.2.3 (first release under the @gullycore name)
 
 - **Renamed:** the package is now `@gullycore/connect` (was `@gullylabs/core-connect`), same version line; earlier versions stay on npm under the old name.
 - **Breaking:** `gullyChainTestnet` (485590, retired) is removed; `GULLYCORE_TESTNET_CHAINS` is empty and `GULLYCORE_DEFAULT_CHAIN` is Base.

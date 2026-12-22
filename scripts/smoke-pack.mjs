@@ -3,7 +3,7 @@
 /* Tarball smoke test: what npm would ship, installed the way a user installs it.
 
    1. `pnpm pack` each package (workspace:* ranges become real versions) into .smoke/tarballs.
-   2. A fresh project in .smoke/project installs the sdk, cli and create-app tarballs and viem from the npm registry.
+   2. A fresh project in .smoke/project installs the sdk, cli, create-app and create-hook tarballs and viem from the npm registry.
    3. Checks, all read-only (nothing is signed or sent):
       - ESM import and CommonJS require of @gullycore/sdk resolve, with the five chains in the book;
       - the installed CLI's dependency on the SDK is a real version, not a workspace range;
@@ -12,6 +12,7 @@
         refuses it on chain with a revert, which proves the contract and RPC path);
       - `gullycore chain list --json` and `gullycore --version` from the installed bin;
       - `cli --version` (the bin `npx @gullycore/cli` runs);
+      - `create-hook --help` and one scaffolded project (the CLI it installs is the packed one);
       - `create-app` scaffolds a project from the installed tarball, and that project installs (its @gullycore
         dependencies pointed at the packed tarballs: sdk, connect, widgets) and runs `npm run build`.
 
@@ -37,14 +38,14 @@ rmSync(smoke, { recursive: true, force: true });
 mkdirSync(tarballs, { recursive: true });
 mkdirSync(project, { recursive: true });
 
-for (const pkg of ["sdk", "connect", "widgets", "create-gully-core-app", "cli"]) run("pnpm", ["pack", "--pack-destination", tarballs], join(root, "packages", pkg));
+for (const pkg of ["sdk", "connect", "widgets", "create-gully-core-app", "cli", "create-gully-core-hook"]) run("pnpm", ["pack", "--pack-destination", tarballs], join(root, "packages", pkg));
 const tgz = readdirSync(tarballs).filter((f) => f.endsWith(".tgz"));
 const find = (prefix) => { const f = tgz.find((x) => x.startsWith(prefix)); if (!f) throw new Error(`no tarball ${prefix}*`); return join(tarballs, f); };
-const sdkTgz = find("gullycore-sdk-"), cliTgz = find("gullycore-cli-"), createTgz = find("gullycore-create-app-");
+const sdkTgz = find("gullycore-sdk-"), cliTgz = find("gullycore-cli-"), createTgz = find("gullycore-create-app-"), hookTgz = find("gullycore-create-hook-");
 const connectTgz = find("gullycore-connect-"), widgetsTgz = find("gullycore-widgets-");
 
 writeFileSync(join(project, "package.json"), JSON.stringify({ name: "gully-core-smoke", private: true, type: "module" }, null, 2));
-run("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error", sdkTgz, createTgz, cliTgz, "viem@^2"], project);
+run("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error", sdkTgz, createTgz, cliTgz, hookTgz, "viem@^2"], project);
 
 const cliPkg = JSON.parse(readFileSync(join(project, "node_modules", "@gullycore", "cli", "package.json"), "utf8"));
 const results = [];
@@ -109,6 +110,16 @@ try {
   check(`mainnet ${m.id}: builderFee() == 3000 pips (0.30 %)`, m.builderFee === 3000, `builderFee ${m.builderFee} pips`);
   check(`mainnet ${m.id}: quoter reached on chain (block ${m.block})`, m.quote.answered || /revert|PoolNotInitialized|execution reverted/i.test(m.quote.revert), m.quote.answered ? `out ${m.quote.amountOut}` : `no pool yet: ${m.quote.revert}`);
 } catch (e) { check("ESM quotes", false, String(e.stderr || e.message).slice(0, 600)); }
+
+/* create-hook from the installed tarball: the CLI it installs is the packed one, and an app template needs no contracts */
+try {
+  const hookPkg = JSON.parse(readFileSync(join(project, "node_modules", "@gullycore", "create-hook", "package.json"), "utf8"));
+  check("create-hook depends on the packed CLI", hookPkg.dependencies["@gullycore/cli"] === cliPkg.version, hookPkg.dependencies["@gullycore/cli"]);
+  const h = run(bin("create-hook"), ["--help"], project, { capture: true });
+  check("create-hook --help names the npm command", h.includes("npx @gullycore/create-hook <name>"));
+  run(bin("create-hook"), ["smoke-locks", "--template", "locks", "--yes"], project, { capture: true });
+  check("create-hook scaffolds a project", existsSync(join(project, "smoke-locks", "package.json")));
+} catch (e) { check("create-hook", false, String(e.stderr || e.stdout || e.message).slice(0, 400)); }
 
 /* create-app from the installed tarball */
 try {
