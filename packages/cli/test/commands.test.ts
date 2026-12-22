@@ -192,7 +192,7 @@ describe("gullycore fees", () => {
     expect(d.builderFeePips).toBeNull();
     expect(d.flatBuilderFeeInForce).toBe(false);
     /* the rule for a pool created today: the founding rate before the cutoff, the standard rate from it */
-    expect(d.rulePips).toBe((await import("@gullylabs/core-sdk")).builderFeePipsNow());
+    expect(d.rulePips).toBe((await import("@gullycore/sdk")).builderFeePipsNow());
     expect(d.foundingPips).toBe(1250);
     expect(d.standardPips).toBe(3000);
     expect(d.foundingCutoff).toBe("2027-03-01T00:00:00Z");
