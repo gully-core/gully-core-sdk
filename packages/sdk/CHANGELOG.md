@@ -9,6 +9,9 @@ versions were never published.
   sell, hosted launchpads, lock and withdraw, airdrop claim, splits; `walletStandardSigner`, `sendPlan` and `simulatePlan`.
   The SDK never sees a user's key and refuses `solana:mainnet`. Plans are checked against the devnet programs
   (`SOLANA_DEVNET_SIM=1`) and end to end on a local validator (`test/solanaLocalnet.test.ts`).
+- **Every public read of the Gully Core API:** `@gullycore/sdk/api`. `createGullyCoreApi().get("listPools", { chainId: 8453 })`
+  and 79 more: tokens, pools, trades, candles, launches, locks, splits, airdrops, revenue, stock prices. The list is generated
+  from the API's OpenAPI file and a test fails when the two differ. Swaps stay in `GullyCoreRouterClient`, which checks the calldata.
 - `trust`: an Unverified hook's detail line says what Unverified means (no curator has reviewed it yet), not a finding.
 
 ## 0.6.2 (2026-12-20)

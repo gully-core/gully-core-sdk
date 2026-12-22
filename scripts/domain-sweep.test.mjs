@@ -16,7 +16,8 @@ const PACKAGES = ['sdk', 'connect', 'widgets', 'cli', 'create-gully-core-app', '
 for (const p of PACKAGES) {
   test(`${p}: the packed files pass domain-sweep`, () => {
     const dir = path.join(ROOT, 'packages', p);
-    assert.ok(fs.existsSync(path.join(dir, 'dist')), `${p}: build first (no dist/)`);
+    const { scripts } = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+    if (scripts?.build) assert.ok(fs.existsSync(path.join(dir, 'dist')), `${p}: build first (no dist/)`);
     const res = scanFiles(rules, readPkgDir(dir));
     assert.equal(res.findings.length, 0, format(res));
   });

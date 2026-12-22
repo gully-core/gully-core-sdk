@@ -244,6 +244,7 @@ It also carries the modules the rest of the product is built from, and they are 
 | `tokenlists/` | The Gully Core token list in the standard schema, merged and verified |
 | `chains/` | Probed public endpoints per chain, a failover transport, and the contract-clock reader — because on some chains `block.number` inside the EVM is not the block number the RPC reports |
 | `router/` | Typed client for the routing API, and `verifySwapCalldata`, which decodes the calldata the API returns and refuses anything but the swap you asked for. Check every router transaction with it before it is signed |
+| `api/` | Every public read of the Gully Core API by name: tokens, pools, trades, candles, launches, locks, splits, airdrops, revenue, stock prices. Answers come back as the API sent them, with where they came from |
 
 | `orders/` | Limit orders (`GullyCoreRangeOrders`) and DCA plans (`GullyCoreDCA`): build, read and cancel |
 | `vaults/` | Managed vaults (`GullyCoreVaultFactory` and its vaults): create, deposit, withdraw, read |
@@ -491,6 +492,22 @@ healthy, empty marketplace. Read them from this module at call time rather than 
 into a build. The `Vault` is immutable and will not move.
 
 An address book is a claim, not a proof. Verify with `eth_getCode` before you rely on one.
+
+---
+
+## Reading the Gully Core API
+
+```ts
+import { createGullyCoreApi } from "@gullycore/sdk/api";
+
+const api = createGullyCoreApi();       // https://app.gullycore.xyz, no key needed
+const pools = await api.get("listPools", { chainId: 8453, limit: 20 });
+pools.data;                             // the rows
+pools.provenance;                       // the block range they come from
+```
+
+A missing or unknown parameter throws `BAD_PARAMS` before any request. An API error throws `GullyCoreApiError` with the
+API's own code, and the wait time after a 429. An API key belongs on a server, never in a page.
 
 ---
 
