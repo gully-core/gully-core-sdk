@@ -56,7 +56,7 @@ gullycore chain list                                  # where Gully Core runs
 gullycore doctor --chain base                # RPCs, contract clock, address book, USD source
 gullycore swap quote --in ETH --out 0x3De9Cbf8E013897c4CAc6C0dc523abf965372358 --amount 0.001 --chain base
 gullycore pool list --chain base --json
-gullycore fees --chain base                  # the flat 0.30% rule beside what the chain charges
+gullycore fees --chain base                  # the builder fee rule beside what the chain charges
 gullycore launch --chain base                # step-by-step launch, priced by its opening market cap
 gullycore site create --chain base           # a hosted Launchpad, DEX, or both
 ```
@@ -75,7 +75,7 @@ gullycore site create --chain base           # a hosted Launchpad, DEX, or both
 | `gullycore dca create | list | cancel` | DCA plans: sell in equal slices on a schedule through one pool you name, with a price bound under which a slice waits; list an address's plans; cancel and get the rest back |
 | `gullycore launchpad register | settings | show | earnings | claim` | a hosted Launchpad: make it (as `site create`), change its terms and brand (as `site edit`), read it, see what its fee wallet or a creator earned from launches, and withdraw all of it |
 | `gullycore lock`, `lock position \| status \| claim` | a time lock, cliff-and-linear vesting, a CL position lock; read and claim |
-| `gullycore fees` | fee controllers, the flat builder fee, the kit release, one pool's fees, read from the chain beside the rule |
+| `gullycore fees` | fee controllers, the builder fee a new pool gets (0.125% for pools created before 1 March 2027, 0.30% after), the kit release, one pool's fees, read from the chain beside the rule |
 | `gullycore tokens list \| info` | the address book's tokens (`--all` adds what the API indexed), a token, a balance |
 | `gullycore chain list \| status` | where Gully Core runs, and one chain live |
 | `gullycore solana info \| launch-types \| launches \| launchpads \| locks \| airdrops \| splits` | Gully Core on Solana devnet, read only: the five programs, the Squads, fees read from the chain, launch types, hosted launchpads, locks, airdrops, splits. |
