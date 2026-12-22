@@ -45,6 +45,6 @@ test("no shipped source names a retired kit v4 file", () => {
       else if (/\.(ts|tsx|js|mjs|css|md|json|html|svg)$/.test(e.name) && /gc-icon(-ink)?\.(svg|png)/.test(fs.readFileSync(path.join(ROOT, r), "utf8"))) hits.push(r);
     }
   };
-  for (const p of ["connect", "widgets", "cli", "create-gully-core-app", "sdk"]) walk(path.join("packages", p));
+  for (const p of ["connect", "widgets", "cli", "create-gully-core-app", "create-gully-core-hook", "sdk"]) walk(path.join("packages", p));
   assert.deepEqual(hits, []);
 });

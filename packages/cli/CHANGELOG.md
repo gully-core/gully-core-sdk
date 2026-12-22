@@ -1,5 +1,10 @@
 # Changelog — `@gullycore/cli` (was `@gullylabs/core-cli`)
 
+## 0.8.3 (2026-12-22)
+
+- Depends on `@gullycore/sdk` 0.7.0 (0.8.2 pinned 0.6.1). No command changed.
+- README: the devnet example no longer prints a private key, it points at the one `gullycore devnet` prints.
+
 ## 0.8.2 (2026-12-20)
 
 - Default mark is the Gully Core kit icon (the terminal mark is the kit's hex-C icon, gully-core-icon-transparent-dark.svg sha256 c663baae…, rendered to ASCII); the retired kit v4 icon is gone, also from the changelog text.

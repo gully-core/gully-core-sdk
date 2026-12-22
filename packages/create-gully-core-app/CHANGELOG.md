@@ -1,5 +1,10 @@
 # Changelog — `@gullycore/create-app` (was `@gullylabs/create-core-app`)
 
+## 0.6.3 (2026-12-22)
+
+- The templates install `@gullycore/sdk` ^0.7.0, `@gullycore/connect` ^0.3.0 and `@gullycore/widgets` ^0.5.0: new projects ask for
+  exact-amount approvals that lapse with the swap.
+
 ## 0.6.2 (2026-12-20)
 
 - Default mark is the Gully Core kit icon (gully-ops sites/_shared/brand/gully-core-kit/02-icon/gully-core-icon-orange.svg, sha256 a70e62714e1e2a5fb5863631f0435ab98ba5ef3ba1d06118f1f637978b34e6a8); the retired kit v4 icon is gone, from the files and from the text. The template's public/logo.svg is that file. The template asks for @gullycore/connect ^0.2.3 and @gullycore/widgets ^0.4.2.
@@ -12,7 +17,7 @@
 - `--version` prints `@gullycore/create-app <version> · https://docs.gullycore.xyz`.
 - `--help` ends with Links: site, docs, status, support and the update command.
 
-## Unreleased
+## Shipped in 0.6.2 (first release under the @gullycore name)
 
 - **Renamed:** the package is now `@gullycore/create-app` (was `@gullylabs/create-core-app`), same version line; earlier versions stay on npm under the old name. `npm create @gullycore/app` runs it. The template installs `@gullycore/sdk`, `@gullycore/connect` and `@gullycore/widgets`; `gullycore:verify` asks `https://app.gullycore.xyz` (was a retired host).
 - Testnet 485590 (`gully-testnet`) is retired and no longer accepted by `--chain`.

@@ -300,7 +300,7 @@ one only when no sensible relative path exists.
 
 ```
 gullycore new <name> [options]                        # from a checkout: node packages/cli/dist/bin/gullycore.js new <name>
-node packages/create-gully-core-hook/bin/create-hook.js <name> [options]   # the starter package, run in place
+npx @gullycore/create-hook <name> [options]           # the same, as its own package (npm create @gullycore/hook)
 ```
 
 `create-gully-core-hook <name>` (installed with this package) runs the same scaffolder on its own.

@@ -11,7 +11,7 @@ import { loadRules, readPkgDir, scanFiles, format } from './domain-sweep.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rules = loadRules(path.join(ROOT, 'scripts/domain-rules.json'));
-const PACKAGES = ['sdk', 'connect', 'widgets', 'cli', 'create-gully-core-app'];
+const PACKAGES = ['sdk', 'connect', 'widgets', 'cli', 'create-gully-core-app', 'create-gully-core-hook'];
 
 for (const p of PACKAGES) {
   test(`${p}: the packed files pass domain-sweep`, () => {

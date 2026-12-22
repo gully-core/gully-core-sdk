@@ -1,7 +1,15 @@
 # Changelog — `@gullycore/widgets` (was `@gullylabs/core-widgets`)
 
-## Unreleased
+## 0.5.0 (2026-12-22)
 
+- **Approvals are for the exact amount and lapse with the swap.** 0.4.2 and earlier asked for an unlimited ERC-20 approval to
+  Permit2 and a 30-day unlimited Permit2 grant. Now both are for the swap's (or deposit's) own amount, and the Permit2 grant ends
+  at its deadline, at most one hour ahead. Update if you embed the swap or liquidity widget.
+- **Breaking (call-path helpers):** `buildPermitSingle` needs `amount` and takes `deadline`; `PERMIT_MAX_AMOUNT` and
+  `PERMIT_EXPIRATION_SECONDS` are replaced by `PERMIT_AMOUNT_CEILING`, `APPROVAL_MAX_LIFETIME_SECONDS` and
+  `approvalExpiration()`. A custom `ProtocolAdapter` gets an optional second argument (`{ deadline }`) in `buildApproval` and `signPermit2`.
+- Icons on the connect, lock and swap buttons; an unpicked token is an empty slot, not a "?".
+- Depends on `@gullycore/sdk` 0.7.0.
 - Swap review: "Compared N venues" row (`RouteCompare`), read off the same router quote, net of any routing fee.
 - `sponsoredGas` host lookup: a sponsor-paid swap shows the real fee and one "Gas for this swap is paid by ..." line
   (swap-only plans, never with an approval or a routed fill).
@@ -16,7 +24,7 @@
 
 - Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
 
-## Unreleased
+## Shipped in 0.4.2 (first release under the @gullycore name)
 
 - **Renamed:** the package is now `@gullycore/widgets` (was `@gullylabs/core-widgets`), same version line; earlier versions stay on npm under the old name. The error tag is `[@gullycore/widgets]`.
 - `<gully-buys>`: testnet 485590 is retired and no longer a served chain; every chain reads app.gullycore.xyz.

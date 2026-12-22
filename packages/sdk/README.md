@@ -570,7 +570,7 @@ const drops = await listDistributors(rpc, d, { mint });  // Merkle airdrops
 const splits = await listSplits(rpc, d);                 // fixed-share splits
 ```
 
-### Writes (next release): transaction builders + Wallet Standard
+### Writes (from 0.7.0, devnet): transaction builders + Wallet Standard
 
 Every write is a `build*` plan (instructions, the extra local keys that co-sign, a compute budget). A user's wallet
 signs through [Wallet Standard](https://github.com/wallet-standard/wallet-standard) (Phantom, Solflare, Backpack);

@@ -43,6 +43,7 @@ the PancakeSwap Infinity core (forked). MIT licensed.
 | [`@gullycore/sdk`](packages/sdk) | The address book for every Gully Core chain, pool keys and ids, hook permission bitmaps, typed events, quotes, launches, locks, vaults, orders and the Router API client. ESM and CommonJS, with types. Only dependency: `viem`. | `npm i @gullycore/sdk viem` |
 | [`@gullycore/cli`](packages/cli) | The `gullycore` command: swap, pools, liquidity, launches, locks, fees and chains from a terminal. Every send is simulated first; it signs only with an encrypted keystore or a hardware wallet. | `npm i -g @gullycore/cli` |
 | [`@gullycore/create-app`](packages/create-gully-core-app) | The app template: scaffold a DEX, a Launchpad or both on Gully Core. | `npm create @gullycore/app@latest my-app` |
+| [`@gullycore/create-hook`](packages/create-gully-core-hook) | The hook starter: a Foundry project with a hook contract, a test and a deploy script. | `npm create @gullycore/hook@latest my-hook` |
 | [`@gullycore/connect`](packages/connect) | The template's wallet layer over RainbowKit and wagmi: the Gully Core chain list, a connect button and a chain switcher. | `npm i @gullycore/connect @rainbow-me/rainbowkit wagmi viem @tanstack/react-query` |
 | [`@gullycore/widgets`](packages/widgets) | The template's React widgets: swap, launch, liquidity and locks, every send simulated first. | `npm i @gullycore/widgets viem react react-dom` |
 
@@ -163,7 +164,7 @@ next sync, so the two never drift.
 ## Releasing
 
 `scripts/publish.sh` publishes from a clean checkout of a tagged commit. It runs the build, the tests, the sync check
-and the tarball smoke test, then `npm publish` for each package in order (sdk, connect, widgets, create-app, cli). It reads an npm
+and the tarball smoke test, then `npm publish` for each package in order (sdk, connect, widgets, create-app, cli, create-hook). It reads an npm
 automation token from `NPM_TOKEN` when one is set, or uses the npm login of the machine it runs on. When GitHub Actions
 runs, `.github/workflows/release.yml` does the same on a `v*` tag with npm provenance.
 

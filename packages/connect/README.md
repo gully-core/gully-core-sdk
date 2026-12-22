@@ -305,7 +305,7 @@ a fork replaces the internals of this package without touching its consumers.
 - [`@gullycore/widgets`](../widgets/README.md) — embeddable swap, liquidity and launch widgets with integrator fee attribution
 - [`@gullycore/cli`](../cli/README.md) — the `gullycore` command: launches, hosted Launchpad and DEX sites, airdrops, splits, locks and `gullycore doctor`
 - [`@gullycore/create-app`](../create-gully-core-app/README.md) — the Gully Core app template: a DEX, a Launchpad or both, on the shared core
-- [`@gullycore/create-hook`](../create-gully-core-hook/README.md) — the hook starter: from a checkout, `node packages/create-gully-core-hook/bin/create-hook.js my-gullycore --template dynamic-fee` (`npx @gullycore/create-hook` once it is on npm)
+- [`@gullycore/create-hook`](../create-gully-core-hook/README.md) — the hook starter: `npm create @gullycore/hook@latest my-hook -- --template dynamic-fee`
 
 
 Website: [gullycore.xyz](https://gullycore.xyz) · Docs: [docs.gullycore.xyz](https://docs.gullycore.xyz)

@@ -4,3 +4,4 @@ packages:
   - "packages/widgets"
   - "packages/cli"
   - "packages/create-gully-core-app"
+  - "packages/create-gully-core-hook"

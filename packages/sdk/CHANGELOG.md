@@ -3,7 +3,7 @@
 MIT. Source: <https://github.com/gully-core/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
-## Unreleased
+## 0.7.0 (2026-12-22)
 
 - **Solana writes (devnet):** `@gullycore/sdk/solana` builds a transaction for every write: launch (each launch type), buy and
   sell, hosted launchpads, lock and withdraw, airdrop claim, splits; `walletStandardSigner`, `sendPlan` and `simulatePlan`.
@@ -19,7 +19,7 @@ versions were never published.
 
 - Links and text use current hosts and names only: the keyless RPC is `rpc.railhaus.xyz` (same service), no retired testnet hosts, repository `github.com/gully-core/gully-core-sdk`. A `domain-sweep` check runs before every pack and in the tests.
 
-## Unreleased
+## Shipped in 0.6.1 (first release under the @gullycore name)
 
 - **Renamed:** the package is now `@gullycore/sdk` (was `@gullylabs/core-sdk`), same version line; earlier versions stay on npm under the old name. The prompts use `https://app.gullycore.xyz` as the router API base (was a retired host).
 - **Breaking:** Testnet 485590 is retired and leaves the address book (`GULLYCORE_DEPLOYMENTS`, `GULLYCORE_CHAIN_IDS`), `CHAIN_RPCS` (`gullyTestnet`), `SAFE_CONTRACTS` and `GULLYCORE_ROUTER_CHAINS`; `records/gully-core-485590.json` is removed.
