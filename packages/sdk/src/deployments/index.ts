@@ -485,6 +485,15 @@ export interface GullyCoreDeployment {
    * authority.
    */
   readonly fillRouter: Address | null;
+  /**
+   * RouterHouse's `GullyCoreFillRouterV2`: the fill router the Router API fills through on a chain where RouterHouse
+   * is live (2026-12-15). `null` where it is not deployed. Its `fill` has two more fields than v1's (an app's own fee,
+   * always 0 here), so calldata for one is never valid on the other. From RouterHouse's own deployment record.
+   *
+   * `fillRouter` (v1) stays deployed and stays in the book: the API can be switched back to it per chain, so a caller
+   * accepts either of THESE TWO addresses and no other.
+   */
+  readonly fillRouterV2: Address | null;
   readonly clPositionManager: Address;
   readonly binPositionManager: Address;
   readonly clQuoter: Address;

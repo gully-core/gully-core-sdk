@@ -17,7 +17,7 @@
         dependencies pointed at the packed tarballs: sdk, connect, widgets) and runs `npm run build`.
 
    node scripts/smoke-pack.mjs [--mainnet 8453] [--keep]
-     SMOKE_RPC_BASE   default https://rpc.gullyrpc.xyz/gullychain/evm  (the chain id is appended)
+     SMOKE_RPC_BASE   default https://rpc.railhaus.xyz/open/evm  (the chain id is appended)
    Exit 0 = every check passed. */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const mainnet = Number(args[args.indexOf("--mainnet") + 1] && args.includes("--mainnet") ? args[args.indexOf("--mainnet") + 1] : 8453);
-const rpcBase = process.env.SMOKE_RPC_BASE || "https://rpc.gullyrpc.xyz/gullychain/evm";
+const rpcBase = process.env.SMOKE_RPC_BASE || "https://rpc.railhaus.xyz/open/evm";
 const smoke = join(root, ".smoke");
 const tarballs = join(smoke, "tarballs");
 const project = join(smoke, "project");

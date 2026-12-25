@@ -163,7 +163,7 @@ function fillData(over: Partial<{ currencyIn: Address; currencyOut: Address; amo
 }
 const SWAP_REQ = { ...REQ, sender: USER, recipient: USER, amountOutMinimum: 2_636_375_666n };
 function built(data: Hex, to: Address = FILL, sim: Record<string, string> = { amountOut: "2649623785", spent: "998502246630054917", feeAmount: "1497753369945082", refund: "1" }) {
-  return { tx: { from: USER, to, data, value: "0", gas: "441203" }, simulation: { ok: true, fill: sim } };
+  return { deadline: 1_790_577_186, tx: { from: USER, to, data, value: "0", gas: "441203" }, simulation: { ok: true, fill: sim } };
 }
 
 describe("verifyBuiltRoutedSwap: the calldata is the trade the user saw", () => {

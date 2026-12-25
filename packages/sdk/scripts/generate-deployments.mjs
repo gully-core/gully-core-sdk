@@ -5,6 +5,9 @@
      records/gully-core-<id>.json   byte copy of deployments/<id>.json in the public gully-core/gully-core repo
                                     (https://github.com/gully-core/gully-core). Never edited here; scripts/sync-check.mjs
                                     fails when it differs from that repo or from https://gullycore.xyz/manifest.json.
+     records/routerhouse-fill-router-v2-<id>.json
+                                    byte copy of gully-ops l3/routerhouse/deployments/fill-router-v2-<id>.json: RouterHouse's
+                                    fill router (`fillRouterV2`), which the Router API fills through. No file = null.
      records/chain-<id>.json        what the record does not hold (names, block numbers, tokens). No contract address.
 
    A contract the book has a slot for and the record lacks stops the run, and so does a record entry
@@ -78,7 +81,20 @@ function address(value, what) {
   return value;
 }
 
-function render(record, chain, id) {
+/** The RouterHouse fill router v2 of a chain, or null where RouterHouse has none. A record that is not that contract stops the run. */
+export function fillRouterV2Of(rh, id) {
+  if (rh === null) return null;
+  if (rh.chainId !== id) throw new Error(`routerhouse record says chain ${rh.chainId}, file says ${id}`);
+  if (rh.product !== "routerhouse" || rh.contract !== "GullyCoreFillRouterV2") throw new Error(`routerhouse record ${id}: ${rh.product} ${rh.contract} is not RouterHouse's GullyCoreFillRouterV2`);
+  return address(rh.router, `routerhouse-fill-router-v2-${id}.router`);
+}
+
+export function routerhouseRecord(id) {
+  const file = join(recordsDir, `routerhouse-fill-router-v2-${id}.json`);
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+}
+
+function render(record, chain, id, rh) {
   if (record.chainId !== id) throw new Error(`record says chain ${record.chainId}, file says ${id}`);
   /* The public record lists broadcast deployments only; every contract in it must be source-verified on Sourcify. */
   const unverified = Object.entries(record.contracts).filter(([, v]) => v.sourcify !== "match" && v.sourcify !== "exact_match").map(([k]) => k);
@@ -132,6 +148,7 @@ function render(record, chain, id) {
     addr("registry"),
     addr("universalRouter"),
     addr("fillRouter"),
+    row("fillRouterV2", fillRouterV2Of(rh, id)),
     addr("clPositionManager"),
     addr("binPositionManager"),
     addr("clQuoter"),
@@ -197,7 +214,7 @@ function main() {
   for (const id of ids) {
     const record = JSON.parse(readFileSync(join(recordsDir, `gully-core-${id}.json`), "utf8"));
     const chain = JSON.parse(readFileSync(join(recordsDir, `chain-${id}.json`), "utf8"));
-    const out = render(record, chain, id);
+    const out = render(record, chain, id, routerhouseRecord(id));
     const file = join(outDir, `chain${id}.ts`);
     if (check) {
       if (!existsSync(file) || readFileSync(file, "utf8") !== out) {

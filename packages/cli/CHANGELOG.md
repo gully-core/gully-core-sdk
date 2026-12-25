@@ -1,5 +1,15 @@
 # Changelog — `@gullycore/cli` (was `@gullylabs/core-cli`)
 
+## 0.8.4 (2026-12-25)
+
+- **Fixed: `gullycore pool list` could run for minutes with no output.** The command asked the API for 500 pools in one request; the API serves at most 200 and refused, so every list fell back to reading the chain's logs from the deployment block (on Base about 20 million blocks, 4,000+ requests). It now reads the API in pages of 200. `vault pools` had the same fault and the same fix.
+- **The chain scan is bounded.** `--from-chain`, and the fallback when the API cannot answer, stop after 60 s with exit code 5 and say how many blocks were read and what to do next. `GULLYCORE_SCAN_TIMEOUT=<seconds>` changes the limit.
+- An RPC that refuses a log request during the scan (a public endpoint's rate limit) ends it with one line and exit code 5 instead of a stack trace.
+- `pool list` says where the list came from when it is empty ("from the API"), and `--json` carries `result.source`.
+- **Fixed: `gullycore app` wrote `@gullycore/sdk` `^0.5.0` into a new project**, a version that is not on npm under this scope, so `npm install` failed outside a checkout. It now writes the SDK this CLI is built with (`^0.7.1`).
+- Depends on `@gullycore/sdk` 0.7.1 (routed swaps through RouterHouse's fill router v2).
+- `gullycore chain list` shows Morion Testnet (7878787) as "Soon". Nothing can be read from or sent to it until it has a deployment record.
+
 ## 0.8.3 (2026-12-22)
 
 - Depends on `@gullycore/sdk` 0.7.0 (0.8.2 pinned 0.6.1). No command changed.

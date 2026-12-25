@@ -1,5 +1,9 @@
 # Changelog — `@gullycore/create-app` (was `@gullylabs/create-core-app`)
 
+## 0.6.4 (2026-12-25)
+
+- The templates install `@gullycore/sdk` ^0.7.1 and `@gullycore/widgets` ^0.5.1: routed swaps through RouterHouse's fill router v2 work in new projects.
+
 ## 0.6.3 (2026-12-22)
 
 - The templates install `@gullycore/sdk` ^0.7.0, `@gullycore/connect` ^0.3.0 and `@gullycore/widgets` ^0.5.0: new projects ask for

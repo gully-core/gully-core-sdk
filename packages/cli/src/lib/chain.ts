@@ -38,6 +38,15 @@ import { EXIT, UsageError, UserError } from "../util/log.js";
  */
 export const CHAIN_TARGETS: readonly number[] = [6714, 4663, 8453, 56, 99901, 999];
 
+/**
+ * Chains that are announced and not live. `gullycore chain list` shows each as "Soon"; nothing can be read
+ * from or sent to one until it has a record in the address book. Morion's testnet takes the place of the
+ * retired testnet, which is in no list.
+ */
+export const CHAIN_SOON: Readonly<Record<number, { readonly name: string; readonly network: "mainnet" | "testnet" }>> = {
+  7878787: { name: "Morion Testnet", network: "testnet" },
+};
+
 /** One line a chain needs beside its name. */
 export const CHAIN_NOTES: Readonly<Record<number, string>> = {
   6714: "gas is paid in gasDAI, a gas-only ledger: no native pools, every pool quotes in an ERC-20",

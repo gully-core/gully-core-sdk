@@ -14,6 +14,7 @@
    node scripts/sync-check.mjs [--json]
      GULLYCORE_DEPLOYMENTS   a local deployments/ folder or a base URL (default: raw GitHub, gully-core main)
      GULLYCORE_MANIFEST      a local file or a URL (default: https://gullycore.xyz/manifest.json)
+     GULLYCORE_ROUTER_API    the Router API origin (default: https://app.gullycore.xyz)
      CAIRN_FEEDS_API         a local file or a URL (default: https://cairnfeeds.xyz/api/v1/feeds)
      GULLY_OPS_GENERATED     a local gully-ops l3/generated folder (optional; no row without it)
 
@@ -21,13 +22,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { KIT, TOP_LEVEL } from "./generate-deployments.mjs";
+import { fillRouterV2Of, KIT, routerhouseRecord, TOP_LEVEL } from "./generate-deployments.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const CHAIN_IDS = [6714, 4663, 8453, 56, 99901];
 export const SOLANA_CLUSTERS = ["devnet"];
 const DEFAULT_DEPLOYMENTS = "https://raw.githubusercontent.com/gully-core/gully-core/main/deployments";
 const DEFAULT_MANIFEST = "https://gullycore.xyz/manifest.json";
+const DEFAULT_ROUTER_API = "https://app.gullycore.xyz";
 const DEFAULT_CAIRN_API = "https://cairnfeeds.xyz/api/v1/feeds";
 export const CAIRN_RECORDS = ["gully-oracle-99901", "gully-oracle-stocks-99901", "gully-oracle-fees-99901"];
 
@@ -54,7 +56,7 @@ function diffMaps(a, b) {
 }
 
 /** Runs every check. Returns rows { chainId, check, ok, detail }. */
-export async function syncCheck({ deployments = process.env.GULLYCORE_DEPLOYMENTS || DEFAULT_DEPLOYMENTS, manifest = process.env.GULLYCORE_MANIFEST || DEFAULT_MANIFEST, book } = {}) {
+export async function syncCheck({ deployments = process.env.GULLYCORE_DEPLOYMENTS || DEFAULT_DEPLOYMENTS, manifest = process.env.GULLYCORE_MANIFEST || DEFAULT_MANIFEST, routerApi = process.env.GULLYCORE_ROUTER_API || DEFAULT_ROUTER_API, book } = {}) {
   const rows = [];
   const row = (chainId, check, problems) => rows.push({ chainId, check, ok: problems.length === 0, detail: problems.slice(0, 8).join("; ") });
   const m = await readJson(manifest);
@@ -94,6 +96,15 @@ export async function syncCheck({ deployments = process.env.GULLYCORE_DEPLOYMENT
       }
     }
     row(id, "built address book == record (every mapped contract)", problems);
+    /* The fill router the live Router API names must be one of the book's two (2026-12-23: the API had moved to
+       RouterHouse v2, the book knew only v1, and every swap at another venue was refused). */
+    const rhWant = fillRouterV2Of(routerhouseRecord(id), id);
+    const live = (await readJson(`${routerApi}/v1/chains/${id}/sources`)).data?.routers?.fillRouter ?? null;
+    const known = [b?.fillRouter, b?.fillRouterV2].filter(Boolean).map((a) => a.toLowerCase());
+    row(id, "live Router API's fill router is in the built address book", [
+      ...(String(b?.fillRouterV2 ?? null).toLowerCase() === String(rhWant).toLowerCase() ? [] : [`fillRouterV2: book ${b?.fillRouterV2} != RouterHouse record ${rhWant}`]),
+      ...(live !== null && known.includes(live.toLowerCase()) ? [] : [`the API fills through ${live}, the book has ${known.join(", ")}`]),
+    ]);
   }
   /* Gully Core on Solana (devnet only): records/gully-core-solana-<cluster>.json (a byte copy of the gully-ops record)
      == the manifest's `solana` block, and the built @gullycore/sdk/solana book == the record. */

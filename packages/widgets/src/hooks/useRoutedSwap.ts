@@ -102,7 +102,7 @@ export function useRoutedQuote(p: UseRoutedQuoteParams): UseRoutedQuoteResult {
     const req = { chainId, tokenIn: tokenAddress(p.tokenIn), tokenOut: tokenAddress(p.tokenOut), amountIn: p.amountIn, slippageBps: p.slippageBps };
     setState((s) => (s.key === key ? s : { key, status: "loading", quote: null, comparison: null }));
     (async () => {
-      const nk = `${router.baseUrl}|${chainId}|${router.fillRouter}`;
+      const nk = `${router.baseUrl}|${chainId}|${router.fillRouter}|${router.fillRouterV2 ?? ""}`;
       if (names.current === null || names.current.key !== nk) names.current = { key: nk, map: await fetchRouterSources(router, chainId, ctl.signal) };
       return fetchRoutedQuoteDetailed(router, req, names.current.map, ctl.signal);
     })()
@@ -160,7 +160,7 @@ export interface UseRoutedExecuteResult {
   reset(): void;
 }
 
-/** Executes the chosen routed fill through `GullyCoreFillRouter`. */
+/** Executes the chosen routed fill through the fill router its quote came from. */
 export function useRoutedExecute(p: {
   readonly router: RouterEndpointConfig | undefined;
   readonly choice: RouteChoice;
@@ -220,6 +220,7 @@ export function useRoutedExecute(p: {
         sender: account,
         recipient: p.recipient ?? account,
         amountOutMinimum: p.minReceived,
+        fillRouter: q.feeReadFrom,
       };
       /* A wallet that confirms several calls at once (EIP-5792): the exact approval and the fill as ONE confirmation,
          simulated together by the API from this account and again by the host before the wallet sees them. */

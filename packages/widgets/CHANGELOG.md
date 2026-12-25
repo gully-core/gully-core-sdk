@@ -1,5 +1,14 @@
 # Changelog — `@gullycore/widgets` (was `@gullylabs/core-widgets`)
 
+## 0.5.1 (2026-12-25)
+
+- **Routed fills through RouterHouse's fill router v2.** `RouterEndpointConfig` takes `fillRouterV2` (the address book's
+  `fillRouterV2`). Pass it: without it the widget refuses the Router API's quotes on Base, BNB Chain, Robinhood Chain and
+  Kinetiq Elysium. The calldata check also requires the swap's own deadline, no unexplained bytes, no app fee, and the same
+  router the quote came from.
+- The keyless RPC is Railhaus's public path, `https://rpc.railhaus.xyz/open/evm/<chain id>` (the same service; the first path keeps answering).
+- Depends on `@gullycore/sdk` 0.7.1.
+
 ## 0.5.0 (2026-12-22)
 
 - **Approvals are for the exact amount and lapse with the swap.** 0.4.2 and earlier asked for an unlimited ERC-20 approval to

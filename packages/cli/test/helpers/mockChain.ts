@@ -24,6 +24,8 @@ export interface Rpc {
   apiPost(path: string, data: unknown): void;
   readonly sent: Hex[];
   readonly calls: { to: string; data: string }[];
+  /** Every API request answered (path and query), in order. */
+  readonly requests: string[];
   balance: bigint;
   stop(): Promise<void>;
 }
@@ -37,6 +39,7 @@ export async function startMock(chainId = 485590): Promise<Rpc> {
   const errors: { prefix: string; status: number; body: unknown }[] = [];
   const sent: Hex[] = [];
   const calls: { to: string; data: string }[] = [];
+  const requests: string[] = [];
 
   const selector = (abi: Abi | readonly unknown[], functionName: string): Hex => {
     const items = (abi as Abi).filter((a) => a.type === "function" && a.name === functionName);
@@ -97,6 +100,10 @@ export async function startMock(chainId = 485590): Promise<Rpc> {
       if (url.startsWith("/v1/")) {
         const err = errors.find((e) => url.startsWith(e.prefix));
         if (err !== undefined) return reply(err.status, err.body);
+        /* As the API does (offsetPage, apps/api/src/http/public.ts): a page above 200 is refused, not trimmed. */
+        const asked = Number(new URL(url, "http://mock").searchParams.get("limit") ?? "0");
+        if (req.method !== "POST" && asked > 200) return reply(422, { error: { code: "VALIDATION_FAILED", message: "Invalid request query", details: [{ path: "limit", message: "Too big: expected number to be <=200" }] } });
+        requests.push(url);
         const data = req.method === "POST" ? posts.get(url) : routes.get(url.split("?")[0] as string);
         if (data === undefined) return reply(404, { error: { code: "NOT_FOUND", message: "not found" } });
         return reply(200, { data });
@@ -131,6 +138,7 @@ export async function startMock(chainId = 485590): Promise<Rpc> {
     },
     sent,
     calls,
+    requests,
     balance: 10n ** 21n,
     stop: () => new Promise((r) => server.close(() => r())),
   };

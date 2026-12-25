@@ -104,6 +104,8 @@ export async function runPoolList(argv: readonly string[]): Promise<number> {
   const holds = (p: PoolRecord): boolean => tokenFlag === undefined || isAddressEqual(p.key.currency0, tokenFlag) || isAddressEqual(p.key.currency1, tokenFlag);
 
   let pools = cmd.bool("from-chain") ? null : await apiPools(apiBase(cmd.str("api")), ctx.chainId, 500);
+  /* Where the list came from, said even when it is empty (an empty API answer used to read "from the chain"). */
+  const source: PoolRecord["source"] = pools === null ? "chain" : "api";
   if (pools === null) {
     await assertLiveChain(ctx);
     pools = await scanPools(ctx);
@@ -114,8 +116,8 @@ export async function runPoolList(argv: readonly string[]): Promise<number> {
     const pair = p.symbols !== undefined ? `${p.symbols[0]}/${p.symbols[1]}` : `${p.key.currency0.slice(0, 10)}…/${p.key.currency1.slice(0, 10)}…`;
     out.line(`${ui.accent(p.kind.padEnd(4))}${pair.padEnd(26)}${p.poolId}`);
   }
-  out.line(ui.muted(`${shown.length} of ${pools.filter(holds).length} on ${ctx.name}, from the ${pools[0]?.source ?? "chain"}`));
-  out.result("pool list", { chainId: ctx.chainId, result: { total: pools.filter(holds).length, pools: shown.map(listing) } });
+  out.line(ui.muted(`${shown.length} of ${pools.filter(holds).length} on ${ctx.name}, from the ${source === "api" ? "API" : "chain"}`));
+  out.result("pool list", { chainId: ctx.chainId, result: { total: pools.filter(holds).length, source, pools: shown.map(listing) } });
   return 0;
 }
 

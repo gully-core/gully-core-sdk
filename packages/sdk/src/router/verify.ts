@@ -11,6 +11,7 @@
  * What is accepted:
  *  - GullyCoreFillRouter.fill(p): currencies, amountIn, recipient, minAmountOut, wrap/unwrap flags and
  *    maxFeeBps all equal to the request; nothing else.
+ *  - GullyCoreFillRouterV2.fill(p) (RouterHouse): the same checks, and no app fee (`integratorFeeBps` 0, no integrator).
  *  - UniversalRouter.execute(commands, inputs, deadline): only the commands Gully Core's own swap path
  *    emits (`INFI_SWAP`, `PAY_PORTION`, `SWEEP`, `WRAP_ETH`, `UNWRAP_WETH`); inside an `INFI_SWAP` plan only
  *    swap actions plus SETTLE/TAKE whose currency, amounts and recipients are bounded by the request:
@@ -123,6 +124,37 @@ export const FILL_ABI = [
   },
 ] as const;
 
+/** RouterHouse's `GullyCoreFillRouterV2.fill`: v1's struct with `integrator` and `integratorFeeBps` before `data`. */
+export const FILL_V2_ABI = [
+  {
+    type: "function",
+    name: "fill",
+    stateMutability: "payable",
+    inputs: [
+      {
+        name: "p",
+        type: "tuple",
+        components: [
+          { name: "target", type: "address" },
+          { name: "currencyIn", type: "address" },
+          { name: "currencyOut", type: "address" },
+          { name: "amountIn", type: "uint256" },
+          { name: "minAmountOut", type: "uint256" },
+          { name: "maxFeeBps", type: "uint16" },
+          { name: "wrapInput", type: "bool" },
+          { name: "unwrapOutput", type: "bool" },
+          { name: "recipient", type: "address" },
+          { name: "deadline", type: "uint256" },
+          { name: "integrator", type: "address" },
+          { name: "integratorFeeBps", type: "uint16" },
+          { name: "data", type: "bytes" },
+        ],
+      },
+    ],
+    outputs: [],
+  },
+] as const;
+
 export interface SwapRequestFacts {
   readonly tokenIn: Address;
   readonly tokenOut: Address;
@@ -160,6 +192,7 @@ const refuse = (reason: string): never => {
 // Derived from the ABIs at load, so a struct change can never leave a stale literal behind.
 const EXECUTE_SELECTOR = toFunctionSelector(getAbiItem({ abi: EXECUTE_ABI, name: "execute" })).toLowerCase();
 const FILL_SELECTOR = toFunctionSelector(getAbiItem({ abi: FILL_ABI, name: "fill" })).toLowerCase();
+const FILL_V2_SELECTOR = toFunctionSelector(getAbiItem({ abi: FILL_V2_ABI, name: "fill" })).toLowerCase();
 
 /** The ERC-8021 marker that ends every attribution suffix (16 bytes, `0x8021` eight times). */
 export const ERC8021_MARKER = "80218021802180218021802180218021";
@@ -201,7 +234,7 @@ function refuseUnknownTail(data: Hex, canonical: Hex, what: string): void {
 export function swapKindFromCalldata(data: Hex): "universal-router" | "fill-router" | null {
   const sel = data.slice(0, 10).toLowerCase();
   if (sel === EXECUTE_SELECTOR) return "universal-router";
-  if (sel === FILL_SELECTOR) return "fill-router";
+  if (sel === FILL_SELECTOR || sel === FILL_V2_SELECTOR) return "fill-router";
   return null;
 }
 
@@ -240,7 +273,7 @@ const PERMIT_SINGLE_INPUT = [
   { type: "bytes" },
 ] as const;
 
-function verifyFill(data: Hex, req: SwapRequestFacts, nativeIn: boolean): void {
+function decodeFillV1(data: Hex) {
   let p;
   try {
     p = decodeFunctionData({ abi: FILL_ABI, data }).args[0];
@@ -248,9 +281,31 @@ function verifyFill(data: Hex, req: SwapRequestFacts, nativeIn: boolean): void {
     return refuse("calldata is not GullyCoreFillRouter.fill");
   }
   refuseUnknownTail(data, encodeFunctionData({ abi: FILL_ABI, functionName: "fill", args: [p] }), "fill");
+  return p;
+}
+
+/** v2, plus the one thing v2 can do that v1 cannot: pay an app fee. This client never asks for one, so any is refused. */
+function decodeFillV2(data: Hex) {
+  let p;
+  try {
+    p = decodeFunctionData({ abi: FILL_V2_ABI, data }).args[0];
+  } catch {
+    return refuse("calldata is not GullyCoreFillRouterV2.fill");
+  }
+  refuseUnknownTail(data, encodeFunctionData({ abi: FILL_V2_ABI, functionName: "fill", args: [p] }), "fill");
+  if (p.integratorFeeBps !== 0 || !same(p.integrator, NATIVE_SENTINEL)) refuse("fill pays an app fee nobody asked for");
+  return p;
+}
+
+function verifyFill(data: Hex, req: SwapRequestFacts, nativeIn: boolean): void {
+  const p = data.slice(0, 10).toLowerCase() === FILL_V2_SELECTOR ? decodeFillV2(data) : decodeFillV1(data);
   const nativeOut = same(req.tokenOut, NATIVE_SENTINEL);
   if (!same(p.currencyIn, req.tokenIn) || !same(p.currencyOut, req.tokenOut)) refuse("fill trades another pair");
-  if (p.wrapInput !== nativeIn || p.unwrapOutput !== nativeOut) refuse("fill wrap/unwrap flags do not match the pair");
+  /* The flags only say which form of the native coin the VENUE trades: amount, floor and payout are in currencyIn / currencyOut
+     either way. v2 fills at venues that take native coin itself set neither; a flag on another coin is always refused. */
+  const v2 = data.slice(0, 10).toLowerCase() === FILL_V2_SELECTOR;
+  const flagOk = (flag: boolean, native: boolean) => (v2 && native) || flag === native;
+  if (!flagOk(p.wrapInput, nativeIn) || !flagOk(p.unwrapOutput, nativeOut)) refuse("fill wrap/unwrap flags do not match the pair");
   if (p.amountIn !== req.amountIn) refuse("fill spends another amount");
   if (!same(p.recipient, req.recipient)) refuse("fill pays another recipient");
   if (p.minAmountOut < req.minAmountOut) refuse("fill's floor is below the minimum shown");

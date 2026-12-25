@@ -15,11 +15,11 @@ import { runLiquidityAdd, runLiquidityRemove, tickRange } from "../src/commands/
 import { orderPair, runPool, runPoolCreate, runPoolInfo, runPoolList } from "../src/commands/pool.js";
 import { approvalsFrom, runSwap, runSwapExec, runSwapQuote } from "../src/commands/swap.js";
 import { runLock } from "../src/commands/utilities.js";
-import { resolveChain } from "../src/lib/chain.js";
+import { CHAIN_SOON, CHAIN_TARGETS, resolveChain } from "../src/lib/chain.js";
 import { loadConfig } from "../src/lib/config.js";
-import { poolFromApi } from "../src/lib/pools.js";
+import { API_POOL_PAGE, SCAN_BUDGET_MS, apiPools, poolFromApi, scanBudgetMs, scanPools } from "../src/lib/pools.js";
 import { resolveToken } from "../src/lib/tokens.js";
-import { EXIT } from "../src/util/log.js";
+import { EXIT, UserError } from "../src/util/log.js";
 import { BOOK, KEY, POOL_ID, SENDER, TOKEN_A, TOKEN_B, apiPool, stockChain } from "./helpers/fixture.js";
 import { capture, startMock, type Rpc } from "./helpers/mockChain.js";
 
@@ -73,11 +73,15 @@ describe("gullycore chain", () => {
     expect(rows.filter((r) => r.deployed).map((r) => r.chainId)).toEqual([6714, 4663, 8453, 56, 99901]);
     expect(rows.find((r) => r.chainId === 6714)?.network).toBe("mainnet");
     expect(rows.find((r) => r.chainId === 999)?.status).toBe("no deployment yet");
+    /* Morion is announced, not live: one row, "Soon", never deployed. The retired testnet is in no list. */
+    expect(rows.find((r) => r.chainId === 7878787)).toMatchObject({ name: "Morion Testnet", network: "testnet", deployed: false, status: "Soon" });
+    expect(CHAIN_TARGETS).not.toContain(485590);
+    expect(Object.keys(CHAIN_SOON)).not.toContain("485590");
     expect(rows.find((r) => r.chainId === 6714)?.note).toMatch(/gasDAI/);
   });
   it("list --json is one document", async () => {
     const r = await capture(() => runChain(["list", "--json"]));
-    expect(parse(r.stdout).result.chains).toHaveLength(6);
+    expect(parse(r.stdout).result.chains).toHaveLength(7);
     expect(r.stdout).not.toContain("audited");
   });
   it("human output opens with the brand line, and claims no audit", async () => {
@@ -223,6 +227,70 @@ describe("gullycore pool", () => {
     expect(d.pools).toHaveLength(1);
     expect(d.pools[0].poolId).toBe(POOL_ID);
     expect(d.pools[0].source).toBe("api");
+  });
+  it("list never asks the API for more than a page of 200 (a larger limit is a 422, and that sent every list to the chain scan)", async () => {
+    rpc.api("/v1/chains/485590/pools", { items: [apiPool()], total: 1 });
+    const r = await capture(() => runPoolList([...chain(), "--limit", "500", "--json"]));
+    const d = parse(r.stdout).result;
+    expect(d.pools.map((p: { source: string }) => p.source)).toEqual(["api"]);
+    const asked = rpc.requests.filter((u) => u.startsWith("/v1/chains/485590/pools?"));
+    expect(asked).toEqual([`/v1/chains/485590/pools?limit=${API_POOL_PAGE}&offset=0`]);
+    expect(API_POOL_PAGE).toBe(200);
+  });
+  it("list reads the API page by page until it has every pool", async () => {
+    rpc.api("/v1/chains/485590/pools", { items: Array.from({ length: API_POOL_PAGE }, () => apiPool()), total: 600 });
+    const first = await apiPools(rpc.url, 485590, 500);
+    expect(first).not.toBeNull();
+    expect(rpc.requests.filter((u) => u.includes("/pools?"))).toEqual([
+      `/v1/chains/485590/pools?limit=${API_POOL_PAGE}&offset=0`,
+      `/v1/chains/485590/pools?limit=${API_POOL_PAGE}&offset=${API_POOL_PAGE}`,
+      `/v1/chains/485590/pools?limit=${500 - 2 * API_POOL_PAGE}&offset=${2 * API_POOL_PAGE}`,
+    ]);
+    expect(first).toHaveLength(500);
+  });
+  it("the chain scan is bounded in time: past the budget it stops with exit 5 and says how far it got", async () => {
+    const ctx = resolveChain({ chain: "485590", rpc: rpc.url });
+    let t = 0;
+    const err = await scanPools(ctx, undefined, { budgetMs: 60_000, now: () => (t += 61_000) }).then(
+      () => null,
+      (e: unknown) => e,
+    );
+    expect(err).toBeInstanceOf(UserError);
+    expect((err as UserError).exitCode).toBe(EXIT.NETWORK);
+    expect((err as UserError).message).toMatch(/pool scan on .* stopped after 60 s: 0 of \d+ blocks read/);
+    expect((err as UserError).hint).toContain("GULLYCORE_SCAN_TIMEOUT");
+  });
+  it("an RPC that refuses a log request part-way ends the scan with one line and exit 5, not a stack trace", async () => {
+    const ctx = resolveChain({ chain: "485590", rpc: rpc.url });
+    const refused = Object.assign(new Error("RPC Request failed.\n\nStatus: 429\nURL: https://rpc.example/"), { shortMessage: "RPC Request failed.", details: "request limit reached" });
+    const client = { getBlockNumber: async () => 10_000n, getLogs: async () => Promise.reject(refused), getContractEvents: async () => Promise.reject(refused), request: async () => Promise.reject(refused) };
+    const err = await scanPools({ ...ctx, client: client as never }).then(
+      () => null,
+      (e: unknown) => e,
+    );
+    expect(err).toBeInstanceOf(UserError);
+    expect((err as UserError).exitCode).toBe(EXIT.NETWORK);
+    expect((err as UserError).message).toMatch(/pool scan on .* stopped at block \d+: the RPC did not answer a log request \(RPC Request failed\. request limit reached\)/);
+    expect((err as UserError).message).not.toContain("\n");
+  });
+  it("an empty answer from the API says it came from the API", async () => {
+    rpc.api("/v1/chains/485590/pools", { items: [], total: 0 });
+    const human = await capture(() => runPoolList(chain()));
+    expect(human.stdout).toContain("from the API");
+    const json = await capture(() => runPoolList([...chain(), "--json"]));
+    expect(parse(json.stdout).result).toMatchObject({ total: 0, source: "api", pools: [] });
+  });
+  it("pool list --from-chain past the budget fails with exit 5, never a silent wait", async () => {
+    process.env["GULLYCORE_SCAN_TIMEOUT"] = "0.000001";
+    try {
+      const r = await capture(() => runPool(["list", "--chain", "485590", "--rpc", rpc.url, "--from-chain", "--json"]).catch((e: unknown) => (e as UserError).exitCode));
+      expect(r.code).toBe(EXIT.NETWORK);
+    } finally {
+      delete process.env["GULLYCORE_SCAN_TIMEOUT"];
+    }
+    expect(scanBudgetMs({})).toBe(SCAN_BUDGET_MS);
+    expect(SCAN_BUDGET_MS).toBeLessThanOrEqual(60_000);
+    expect(() => scanBudgetMs({ GULLYCORE_SCAN_TIMEOUT: "soon" })).toThrow(/number of seconds/);
   });
   it("falls back to the chain's logs when the API is down", async () => {
     const r = await capture(() => runPoolList([...chain(), "--json"]));

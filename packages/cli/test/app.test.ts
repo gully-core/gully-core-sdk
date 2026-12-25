@@ -170,6 +170,8 @@ describe("app templates", () => {
     expect(inside).toBe("file:../packages/sdk"); // relative to the project dir, repo/my-drop
     const outside = mkdtempSync(join(tmpdir(), "gullycore-no-checkout-"));
     scratch.push(outside);
-    expect(sdkDependencyFor(join(outside, "my-drop"))).toBe("^0.5.0");
+    /* The registry range is the SDK this CLI is built with: "^0.5.0" was never on npm under @gullycore. */
+    const sdkVersion = (createRequire(import.meta.url)(join(sdkRoot, "package.json")) as { version: string }).version;
+    expect(sdkDependencyFor(join(outside, "my-drop"))).toBe(`^${sdkVersion}`);
   });
 });

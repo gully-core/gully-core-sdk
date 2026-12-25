@@ -60,7 +60,7 @@ describe("attributes", () => {
   it("every served chain has an API, an app and a keyless RPC", () => {
     for (const id of [8453, 56, 4663, 99901, 6714]) {
       expect(parseBuysAttributes(attrs({ chain: String(id), token: TOKEN })).ok).toBe(true);
-      expect(keylessRpcFor(id)).toBe(`https://rpc.railhaus.xyz/gullychain/evm/${id}`);
+      expect(keylessRpcFor(id)).toBe(`https://rpc.railhaus.xyz/open/evm/${id}`);
       expect(apiBaseFor(id)).toBe("https://app.gullycore.xyz/v1");
       expect(txUrl(id, `0x${"ab".repeat(32)}`)).toMatch(/^https:\/\/.+\/tx\/0xab/);
     }

@@ -307,7 +307,7 @@ async function execViaRouter(
   } catch (err) {
     const wanted = approvalsOf(err);
     if (wanted.length === 0) throw routerFailure(err);
-    const targets = [d.universalRouter, ...(d.fillRouter !== null ? [d.fillRouter] : [])];
+    const targets = [d.universalRouter, ...(d.fillRouter !== null ? [d.fillRouter] : []), ...(d.fillRouterV2 ? [d.fillRouterV2] : [])];
     approvals = approvalsFrom(ctx, signer.address, wanted, { token: tokenIn.address, amount: amountIn, permit2: d.permit2, targets, expiry: now + 3_600n, symbol: tokenIn.symbol });
   }
   if (built === null) {

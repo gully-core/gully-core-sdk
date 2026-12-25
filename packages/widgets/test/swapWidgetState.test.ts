@@ -79,6 +79,12 @@ describe("initial state", () => {
     expect(initialSwapState({ side: "sell" }).side).toBe("sell");
   });
 
+  it("opens with the amount a link carried, with or without a pair", () => {
+    expect(initialSwapState({ amountText: "0.01" }).amountText).toBe("0.01");
+    expect(initialSwapState({ pair: { token: TKN, quote: GAS }, amountText: "0.01" })).toMatchObject({ amountText: "0.01", anchor: { token: TKN, quote: GAS } });
+    expect(initialSwapState({ pair: { token: TKN, quote: GAS } }).amountText).toBe("");
+  });
+
   it("selects a TokenInfo pair on the first frame and leaves an address for the list", () => {
     expect(initialSwapState({ pair: { token: TKN, quote: GAS } }).anchor).toEqual({ token: TKN, quote: GAS });
     expect(initialSwapState({ pair: { token: TKN.address, quote: GAS } }).anchor).toEqual({ token: null, quote: GAS });

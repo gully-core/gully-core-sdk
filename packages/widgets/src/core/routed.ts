@@ -18,13 +18,17 @@
  *    not verify, or not strictly better: the Gully Core path is used exactly as before. A routed quote
  *    never silently replaces a Gully Core price with a worse one.
  *  - Calldata the API builds is decoded and checked here against what the user saw BEFORE the
- *    wallet is asked to sign: `to` is the configured fill router, the currencies, amount, recipient
- *    and fee cap are the quoted ones, and the floor is at least the displayed minimum.
+ *    wallet is asked to sign: `to` is the fill router the quote came from, the currencies, amount, recipient,
+ *    fee and deadline are the quoted ones, and the floor is at least the displayed minimum.
+ *  - TWO ROUTERS, NEVER "WHATEVER THE API NAMES". The API fills through `GullyCoreFillRouter` or through RouterHouse's
+ *    `GullyCoreFillRouterV2`, switched per chain on the server. Both addresses come from the SDK address book; any other
+ *    router is refused. Each has its own `fill`, so the calldata is decoded with the one of the router it is addressed to.
  *
  * Pure: no React, no chain access. `fetch` is injected so it is tested without a network.
  */
 
 import { decodeFunctionData, encodeFunctionData, getAddress, isAddress, type Address, type Hex } from "viem";
+import { GULLYCORE_FILL_ROUTER_FILL_ABI as FILL_ABI, GULLYCORE_FILL_ROUTER_V2_FILL_ABI as FILL_V2_ABI } from "@gullycore/sdk/router";
 
 /** `address(0)`: native currency, as the router API and `GullyCoreFillRouter` both spell it. */
 export const ROUTED_NATIVE: Address = "0x0000000000000000000000000000000000000000";
@@ -41,6 +45,11 @@ export interface RouterEndpointConfig {
   readonly baseUrl: string;
   /** `GullyCoreFillRouter` on this chain, from the SDK address book. A built transaction must be addressed to it. */
   readonly fillRouter: Address;
+  /**
+   * RouterHouse's `GullyCoreFillRouterV2` on this chain, from the SDK address book's `fillRouterV2`; `null` or absent where
+   * there is none. The router API fills through one of these two; a transaction addressed to anything else is refused.
+   */
+  readonly fillRouterV2?: Address | null;
   /** Optional API key carrying the `router:quote` scope. Anonymous otherwise (rate limited per IP). */
   readonly apiKey?: string;
   /** Test seam and SSR seam. Defaults to the global `fetch`. */
@@ -59,7 +68,7 @@ export interface RoutedQuote {
   readonly feeBps: number;
   /** Routing fee in `tokenIn` units if the venue consumes the whole budget. */
   readonly feeAmount: bigint;
-  /** The contract the fee was read from (must be the configured fill router). */
+  /** The fill router this quote fills through and its fee was read from: one of the configured two. */
   readonly feeReadFrom: Address;
   /** Stable venue id, e.g. `UNISWAP_V3`. */
   readonly venueId: string;
@@ -146,11 +155,17 @@ function addr(v: unknown, what: string): Address {
 
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
+/** Which of the address book's fill routers `a` is, or `null` for any other contract. */
+function routerVersion(cfg: RouterEndpointConfig, a: string): 1 | 2 | null {
+  if (same(a, cfg.fillRouter)) return 1;
+  return cfg.fillRouterV2 !== undefined && cfg.fillRouterV2 !== null && same(a, cfg.fillRouterV2) ? 2 : null;
+}
+
 /** `id -> name` for the chain's sources (`GET /:chainId/sources`). */
 export async function fetchRouterSources(cfg: RouterEndpointConfig, chainId: number, signal?: AbortSignal): Promise<ReadonlyMap<string, string>> {
   const data = (await call(cfg, `${base(cfg, chainId)}/sources`, { headers: headers(cfg, false), ...(signal ? { signal } : {}) })) as { sources?: { id?: unknown; name?: unknown; enabled?: unknown }[]; routers?: { fillRouter?: unknown } };
   const fr = data.routers?.fillRouter;
-  if (typeof fr !== "string" || !same(fr, cfg.fillRouter)) {
+  if (typeof fr !== "string" || routerVersion(cfg, fr) === null) {
     throw new RoutedQuoteError("FILL_ROUTER_MISMATCH", "the router API names a different fill router than this site's address book");
   }
   const out = new Map<string, string>();
@@ -369,14 +384,15 @@ export function parseRoutedQuote(cfg: RouterEndpointConfig, req: RoutedQuoteRequ
   // The Gully Core path is the widget's own; a Gully Core route here adds nothing and pays nothing.
   if (route["execution"] === "gullycore-universal-router") return null;
   if (route["execution"] !== "gullycore-fill-router") throw new RoutedQuoteError("BAD_RESPONSE", "unknown execution");
-  if (!same(addr(route["to"], "route.to"), cfg.fillRouter)) throw new RoutedQuoteError("FILL_ROUTER_MISMATCH", "routed fill not addressed to this site's fill router");
+  const router = addr(route["to"], "route.to");
+  if (routerVersion(cfg, router) === null) throw new RoutedQuoteError("FILL_ROUTER_MISMATCH", "routed fill not addressed to this site's fill router");
 
   const feeBps = fee["bps"];
   if (typeof feeBps !== "number" || !Number.isInteger(feeBps) || feeBps < 0 || feeBps > ROUTED_FEE_CAP_BPS) {
     throw new RoutedQuoteError("BAD_RESPONSE", "routing fee outside the contract's cap");
   }
   const feeReadFrom = addr(fee["readFrom"], "protocolFee.readFrom");
-  if (!same(feeReadFrom, cfg.fillRouter)) throw new RoutedQuoteError("FILL_ROUTER_MISMATCH", "routing fee not read from this site's fill router");
+  if (!same(feeReadFrom, router)) throw new RoutedQuoteError("FILL_ROUTER_MISMATCH", "routing fee not read from the fill router the quote fills through");
   const budget = big(fee["budget"], "protocolFee.budget");
   const feeAmount = big(fee["amount"], "protocolFee.amount");
   const refund = big(fee["refund"], "protocolFee.refund");
@@ -457,38 +473,8 @@ export function bestPriceLabel(choice: RouteChoice): string | null {
    Building and verifying the fill
    ---------------------------------------------------------------------------- */
 
-const FILL_ABI = [
-  {
-    type: "function",
-    name: "fill",
-    stateMutability: "payable",
-    inputs: [
-      {
-        name: "p",
-        type: "tuple",
-        components: [
-          { name: "target", type: "address" },
-          { name: "currencyIn", type: "address" },
-          { name: "currencyOut", type: "address" },
-          { name: "amountIn", type: "uint256" },
-          { name: "minAmountOut", type: "uint256" },
-          { name: "maxFeeBps", type: "uint16" },
-          { name: "wrapInput", type: "bool" },
-          { name: "unwrapOutput", type: "bool" },
-          { name: "recipient", type: "address" },
-          { name: "deadline", type: "uint256" },
-          { name: "data", type: "bytes" },
-        ],
-      },
-    ],
-    outputs: [
-      { name: "amountOut", type: "uint256" },
-      { name: "spent", type: "uint256" },
-      { name: "feeAmount", type: "uint256" },
-      { name: "refund", type: "uint256" },
-    ],
-  },
-] as const;
+/** How far ahead a fill's deadline may lie. The API gives 20 minutes; the rest is room for a clock that is off. */
+export const ROUTED_MAX_DEADLINE_SECONDS = 2 * 3600;
 
 const APPROVE_ABI = [
   { type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ name: "spender", type: "address" }, { name: "amount", type: "uint256" }], outputs: [{ type: "bool" }] },
@@ -504,6 +490,11 @@ export interface RoutedSwapRequest extends RoutedQuoteRequest {
   readonly recipient: Address;
   /** The floor the user was shown. The API refuses to build below the fresh quote, never silently lower. */
   readonly amountOutMinimum: bigint;
+  /**
+   * The fill router the shown quote fills through (`RoutedQuote.feeReadFrom`). The approval and the transaction must be for
+   * THIS one: a router switched on the server between the quote and the click is a re-quote, never a silent change.
+   */
+  readonly fillRouter?: Address;
   /**
    * `true` when the wallet confirms several calls as ONE atomic batch (EIP-5792): the API then returns the exact
    * approval WITH the fill, after simulating both together from the sender, instead of APPROVAL_REQUIRED.
@@ -562,6 +553,41 @@ export async function buildRoutedSwap(cfg: RouterEndpointConfig, req: RoutedSwap
   return { kind: "built", swap };
 }
 
+/** `a` is a fill router of the address book, and the quoted one when the request names it. */
+function isRequestRouter(cfg: RouterEndpointConfig, req: RoutedSwapRequest, a: string): boolean {
+  return routerVersion(cfg, a) !== null && (req.fillRouter === undefined || same(a, req.fillRouter));
+}
+
+/**
+ * The `fill` of the router the transaction is addressed to, decoded with THAT router's ABI. The bytes must be the canonical
+ * encoding of what was decoded (nothing appended). On v2 the app fee must be zero: this widget never asks for one.
+ */
+function decodeFill(version: 1 | 2, data: Hex) {
+  const bad = () => new RoutedQuoteError("BAD_RESPONSE", version === 2 ? "calldata is not GullyCoreFillRouterV2.fill" : "calldata is not GullyCoreFillRouter.fill");
+  const canonical = (encoded: Hex) => {
+    if (encoded.toLowerCase() !== data.toLowerCase()) throw new RoutedQuoteError("BAD_RESPONSE", "calldata carries bytes the fill does not explain");
+  };
+  if (version === 1) {
+    let p;
+    try {
+      p = decodeFunctionData({ abi: FILL_ABI, data }).args[0];
+    } catch {
+      throw bad();
+    }
+    canonical(encodeFunctionData({ abi: FILL_ABI, functionName: "fill", args: [p] }));
+    return p;
+  }
+  let p;
+  try {
+    p = decodeFunctionData({ abi: FILL_V2_ABI, data }).args[0];
+  } catch {
+    throw bad();
+  }
+  canonical(encodeFunctionData({ abi: FILL_V2_ABI, functionName: "fill", args: [p] }));
+  if (p.integratorFeeBps !== 0 || !same(p.integrator, ROUTED_NATIVE)) throw new RoutedQuoteError("BAD_RESPONSE", "calldata pays an app fee you were not shown");
+  return p;
+}
+
 /** The ONE approval a routed fill may ask for: an EXACT-amount `approve(fillRouter, amountIn)` on `tokenIn`. */
 function exactApprovalStep(cfg: RouterEndpointConfig, req: RoutedSwapRequest, raw: unknown): { to: Address; data: Hex; amount: bigint } {
   const steps = (Array.isArray(raw) ? raw : []) as Record<string, unknown>[];
@@ -576,7 +602,7 @@ function exactApprovalStep(cfg: RouterEndpointConfig, req: RoutedSwapRequest, ra
   } catch {
     throw new RoutedQuoteError("BAD_RESPONSE", "approval step is not an ERC-20 approve");
   }
-  if (!same(d.args[0], cfg.fillRouter) || d.args[1] !== req.amountIn) throw new RoutedQuoteError("BAD_RESPONSE", "approval is not an exact-amount approval of the fill router");
+  if (!isRequestRouter(cfg, req, d.args[0]) || d.args[1] !== req.amountIn) throw new RoutedQuoteError("BAD_RESPONSE", "approval is not an exact-amount approval of the fill router");
   return { to, data: stepData as Hex, amount: d.args[1] };
 }
 
@@ -586,25 +612,30 @@ export function verifyBuiltRoutedSwap(cfg: RouterEndpointConfig, req: RoutedSwap
   const sim = (data["simulation"] as Record<string, unknown> | undefined)?.["fill"] as Record<string, unknown> | null | undefined;
   if (!tx || !sim) throw new RoutedQuoteError("NOT_ROUTED", "the router built a non-routed transaction; re-quote");
   const to = addr(tx["to"], "tx.to");
-  if (!same(to, cfg.fillRouter)) throw new RoutedQuoteError("FILL_ROUTER_MISMATCH", "transaction not addressed to this site's fill router");
+  const version = routerVersion(cfg, to);
+  if (version === null) throw new RoutedQuoteError("FILL_ROUTER_MISMATCH", "transaction not addressed to this site's fill router");
+  if (!isRequestRouter(cfg, req, to)) throw new RoutedQuoteError("FILL_ROUTER_MISMATCH", "the router changed since the quote; re-quote");
   if (!same(addr(tx["from"], "tx.from"), req.sender)) throw new RoutedQuoteError("BAD_RESPONSE", "transaction built for another sender");
   const txData = tx["data"];
   if (typeof txData !== "string") throw new RoutedQuoteError("BAD_RESPONSE", "no calldata");
-  let p;
-  try {
-    p = decodeFunctionData({ abi: FILL_ABI, data: txData as Hex }).args[0];
-  } catch {
-    throw new RoutedQuoteError("BAD_RESPONSE", "calldata is not GullyCoreFillRouter.fill");
-  }
+  const p = decodeFill(version, txData as Hex);
   const nativeIn = same(req.tokenIn, ROUTED_NATIVE);
   const nativeOut = same(req.tokenOut, ROUTED_NATIVE);
-  if (!same(p.currencyIn, req.tokenIn) || !same(p.currencyOut, req.tokenOut) || p.wrapInput !== nativeIn || p.unwrapOutput !== nativeOut) {
+  /* The flags say which form of the native coin the VENUE trades; what the user pays, the floor and the payout are always in
+     currencyIn / currencyOut. A v2 fill at a venue that takes native coin itself (Ramses on Elysium) sets neither, so on v2
+     a flag may be off for the native coin. It may never be on for another coin. */
+  const flagOk = (flag: boolean, native: boolean) => (version === 2 && native) || flag === native;
+  if (!same(p.currencyIn, req.tokenIn) || !same(p.currencyOut, req.tokenOut) || !flagOk(p.wrapInput, nativeIn) || !flagOk(p.unwrapOutput, nativeOut)) {
     throw new RoutedQuoteError("BAD_RESPONSE", "calldata trades another pair");
   }
   if (p.amountIn !== req.amountIn) throw new RoutedQuoteError("BAD_RESPONSE", "calldata spends another amount");
   if (!same(p.recipient, req.recipient)) throw new RoutedQuoteError("BAD_RESPONSE", "calldata pays another recipient");
   if (p.minAmountOut < req.amountOutMinimum) throw new RoutedQuoteError("BAD_RESPONSE", "calldata floor is below the minimum you were shown");
   if (p.maxFeeBps !== expectedFeeBps || p.maxFeeBps > ROUTED_FEE_CAP_BPS) throw new RoutedQuoteError("FEE_CHANGED", "the routing fee changed since the quote; re-quote");
+  const latest = BigInt(Math.floor(Date.now() / 1000) + ROUTED_MAX_DEADLINE_SECONDS);
+  if (typeof data["deadline"] !== "number" || p.deadline !== BigInt(data["deadline"]) || p.deadline > latest) {
+    throw new RoutedQuoteError("BAD_RESPONSE", "calldata deadline is not the swap's own");
+  }
   const value = big(tx["value"], "tx.value");
   if (value !== (nativeIn ? req.amountIn : 0n)) throw new RoutedQuoteError("BAD_RESPONSE", "transaction value does not match");
   const simulated = {
@@ -614,6 +645,7 @@ export function verifyBuiltRoutedSwap(cfg: RouterEndpointConfig, req: RoutedSwap
     refund: big(sim["refund"], "simulation.refund"),
   };
   if (simulated.amountOut < p.minAmountOut) throw new RoutedQuoteError("SIMULATION_FAILED", "simulated output is below the floor");
+  if (version === 2 && big(sim["integratorFee"], "simulation.integratorFee") !== 0n) throw new RoutedQuoteError("SIMULATION_FAILED", "simulated fill pays an app fee");
   if (simulated.feeAmount !== (simulated.spent * BigInt(expectedFeeBps)) / 10_000n) throw new RoutedQuoteError("SIMULATION_FAILED", "simulated fee does not match the quoted rate");
   return { tx: { to, data: txData as Hex, value, gas: big(tx["gas"], "tx.gas") }, minAmountOut: p.minAmountOut, simulated, feeBps: expectedFeeBps };
 }

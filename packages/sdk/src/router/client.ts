@@ -6,7 +6,7 @@
  *
  * WHAT THIS CLIENT CHECKS, because a swap transaction is the one thing an integration must not take
  * on trust from an HTTP response:
- *  - `tx.to` must be Gully Core's UniversalRouter or GullyCoreFillRouter for that chain, read from this SDK's
+ *  - `tx.to` must be Gully Core's UniversalRouter, GullyCoreFillRouter or RouterHouse's v2 of it for that chain, read from this SDK's
  *    OWN address book (never from the API response). For a chain the address book does not list yet,
  *    the caller passes `allowedTargets`; with neither, `swap` refuses rather than returning calldata
  *    addressed to a contract nobody verified. A compromised or spoofed API endpoint therefore cannot
@@ -245,11 +245,11 @@ export class GullyCoreRouterClient {
 
   /**
    * The targets a swap from this client may be addressed to on `chainId`: the address book's
-   * UniversalRouter and GullyCoreFillRouter, plus `allowedTargets`. Empty = nothing verifiable.
+   * UniversalRouter, GullyCoreFillRouter and RouterHouse's GullyCoreFillRouterV2, plus `allowedTargets`. Empty = nothing verifiable.
    */
   trustedTargets(chainId: number): { targets: Address[]; source: RouterSwap["targetVerifiedBy"] | null } {
     const d = getDeployment(chainId);
-    const fromBook = d ? [d.universalRouter, ...(d.fillRouter ? [d.fillRouter] : [])] : [];
+    const fromBook = d ? [d.universalRouter, ...(d.fillRouter ? [d.fillRouter] : []), ...(d.fillRouterV2 ? [d.fillRouterV2] : [])] : [];
     const extra = [...(this.opts.allowedTargets?.[chainId] ?? [])];
     if (fromBook.length > 0) return { targets: [...fromBook, ...extra], source: "address-book" };
     if (extra.length > 0) return { targets: extra, source: "allowed-targets" };

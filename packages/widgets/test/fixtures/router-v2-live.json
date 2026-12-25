@@ -1,0 +1,911 @@
+{
+ "capturedAt": "2026-12-23T11:43:05.077Z",
+ "chains": {
+  "56": {
+   "token": "0x55d398326f99059fF775485246999027B3197955",
+   "sender": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+   "sources": {
+    "routers": {
+     "universalRouter": "0x142aEaf5f2c7Fd0A1d562a75A977d15a06523673",
+     "fillRouter": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263"
+    },
+    "sources": [
+     {
+      "id": "GULLYCORE_INFINITY_CL",
+      "name": "Gully Core CL",
+      "enabled": true,
+      "execution": "gullycore-universal-router"
+     },
+     {
+      "id": "GULLYCORE_INFINITY_BIN",
+      "name": "Gully Core Bin",
+      "enabled": true,
+      "execution": "gullycore-universal-router"
+     },
+     {
+      "id": "PANCAKESWAP_V3",
+      "name": "PancakeSwap v3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PANCAKESWAP_V2",
+      "name": "PancakeSwap v2",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "UNISWAP_V3",
+      "name": "Uniswap v3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PEDDLESWAP_V3",
+      "name": "PeddleSwap V3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PEDDLESWAP_V2",
+      "name": "PeddleSwap V2",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     }
+    ]
+   },
+   "quote": {
+    "requestId": "804f1ab5-56be-4ebf-8228-4e6bace14671",
+    "chainId": 56,
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x55d398326f99059fF775485246999027B3197955",
+    "amountIn": "5000000000000000",
+    "amountOut": "2249994045185257850",
+    "minAmountOut": "2238744074959331560",
+    "slippageBps": 50,
+    "priceImpactBps": 1,
+    "gasEstimate": "292235",
+    "gasPriceWei": "50000000",
+    "gasCostNative": "14611750000000",
+    "gasAdjusted": true,
+    "protocolFee": {
+     "bps": 15,
+     "amount": "7488766849725",
+     "currency": "0x0000000000000000000000000000000000000000",
+     "budget": "4992511233150274",
+     "refund": "1",
+     "exempt": false,
+     "readFrom": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "v2": true
+    },
+    "route": {
+     "source": "PANCAKESWAP_V3",
+     "execution": "gullycore-fill-router",
+     "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "venueTarget": "0x13f4EA83D0bd40E75C8222255bc855a974568Dd4",
+     "amountIn": "5000000000000000",
+     "amountOut": "2249994045185257850",
+     "gasUnits": "292235",
+     "gasCostWei": "14611750000000",
+     "gasCostInTokenOut": "6585133003094059",
+     "netValue": "2243408912182163791",
+     "legs": [
+      {
+       "shareBps": 10000,
+       "source": "PANCAKESWAP_V3",
+       "amountIn": "4992511233150274",
+       "amountOut": "2249994045185257850",
+       "hops": [
+        {
+         "kind": "v3",
+         "tokenIn": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+         "tokenOut": "0x55d398326f99059fF775485246999027B3197955",
+         "pool": "0x172fcD41E0913e95784454622d1c3724f546f849",
+         "fee": 100
+        }
+       ]
+      }
+     ]
+    },
+    "quotedAt": 1798026206,
+    "expiresAt": 1798026236,
+    "blockNumber": "141018771"
+   },
+   "swap": {
+    "tx": {
+     "chainId": 56,
+     "from": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+     "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "data": "0x1e8e97a90000000000000000000000000000000000000000000000000000000000000020000000000000000000000000b971ef87ede563556b2ed4b1c0b0019111dd85d2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000000000000000000000000000000011c37937e080000000000000000000000000000000000000000000000000001ee9a61623e95057000000000000000000000000000000000000000000000000000000000000000f00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000bb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c000000000000000000000000000000000000000000000000000000006b2bb88f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000e404e45aaf000000000000000000000000bb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c00000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000f103e5b72c1d0e2165f22002364a532ba529190000000000000000000000000000000000000000000000000011bca99a96cd420000000000000000000000000000000000000000000000001ee9a61623e95057000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "value": "5000000000000000",
+     "gas": "294821"
+    },
+    "minAmountOut": "2227494104733405271",
+    "deadline": 1798027407,
+    "recipient": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+    "simulation": {
+     "ok": true,
+     "blockNumber": "141018773",
+     "fill": {
+      "amountOut": "2249669362899718028",
+      "spent": "4992511233150274",
+      "feeAmount": "7488766849725",
+      "refund": "1",
+      "integratorFee": "0"
+     }
+    },
+    "quote": {
+     "requestId": "69427140-ea1d-45c3-996a-2af1f44497b1",
+     "chainId": 56,
+     "tokenIn": "0x0000000000000000000000000000000000000000",
+     "tokenOut": "0x55d398326f99059fF775485246999027B3197955",
+     "amountIn": "5000000000000000",
+     "amountOut": "2249669362899718028",
+     "minAmountOut": "2238421016085219437",
+     "slippageBps": 50,
+     "priceImpactBps": 1,
+     "gasEstimate": "279424",
+     "gasPriceWei": "50000000",
+     "gasCostNative": "13971200000000",
+     "gasAdjusted": true,
+     "protocolFee": {
+      "bps": 15,
+      "amount": "7488766849725",
+      "currency": "0x0000000000000000000000000000000000000000",
+      "budget": "4992511233150274",
+      "refund": "1",
+      "exempt": false,
+      "readFrom": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+      "v2": true
+     },
+     "route": {
+      "source": "UNISWAP_V3",
+      "execution": "gullycore-fill-router",
+      "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+      "venueTarget": "0xB971eF87ede563556b2ED4b1C0b0019111Dd85d2",
+      "amountIn": "5000000000000000",
+      "amountOut": "2249669362899718028",
+      "gasUnits": "279424",
+      "gasCostWei": "13971200000000",
+      "gasCostInTokenOut": "6296453895859683",
+      "netValue": "2243372909003858345",
+      "legs": [
+       {
+        "shareBps": 10000,
+        "source": "UNISWAP_V3",
+        "amountIn": "4992511233150274",
+        "amountOut": "2249669362899718028",
+        "hops": [
+         {
+          "kind": "v3",
+          "tokenIn": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+          "tokenOut": "0x55d398326f99059fF775485246999027B3197955",
+          "pool": "0x47a90A2d92A8367A91EfA1906bFc8c1E05bf10c4",
+          "fee": 100
+         }
+        ]
+       }
+      ]
+     },
+     "quotedAt": 1798026207,
+     "expiresAt": 1798026237,
+     "blockNumber": "141018773"
+    }
+   },
+   "sell": {
+    "sender": "0x172fcD41E0913e95784454622d1c3724f546f849",
+    "amountIn": "1000000000000000000",
+    "status": 409,
+    "error": {
+     "code": "APPROVAL_REQUIRED",
+     "message": "the sender must approve before this swap can be simulated",
+     "details": {
+      "approvals": [
+       {
+        "kind": "erc20-approve",
+        "token": "0x55d398326f99059fF775485246999027B3197955",
+        "spender": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+        "to": "0x55d398326f99059fF775485246999027B3197955",
+        "amount": "1000000000000000000",
+        "data": "0x095ea7b3000000000000000000000000cadd4bcb372a721f71244908c0a1db9f490c52630000000000000000000000000000000000000000000000000de0b6b3a7640000"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "4663": {
+   "token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "sender": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+   "sources": {
+    "routers": {
+     "universalRouter": "0xFaa8dde77A6EE0c654078f5490aFA19e86e2712b",
+     "fillRouter": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263"
+    },
+    "sources": [
+     {
+      "id": "GULLYCORE_INFINITY_CL",
+      "name": "Gully Core CL",
+      "enabled": true,
+      "execution": "gullycore-universal-router"
+     },
+     {
+      "id": "GULLYCORE_INFINITY_BIN",
+      "name": "Gully Core Bin",
+      "enabled": true,
+      "execution": "gullycore-universal-router"
+     },
+     {
+      "id": "UNISWAP_V3",
+      "name": "Uniswap v3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "RAMSES_CL",
+      "name": "Ramses CL",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "UNISWAP_V2",
+      "name": "Uniswap v2",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "UNISWAP_V4",
+      "name": "Uniswap v4",
+      "enabled": false,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PEDDLESWAP_V3",
+      "name": "PeddleSwap V3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PEDDLESWAP_V2",
+      "name": "PeddleSwap V2",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     }
+    ]
+   },
+   "quote": {
+    "requestId": "30897c04-378e-4fdd-89f0-ac63962c3e1e",
+    "chainId": 4663,
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+    "amountIn": "1000000000000000",
+    "amountOut": "1514158",
+    "minAmountOut": "1506587",
+    "slippageBps": 50,
+    "priceImpactBps": 0,
+    "gasEstimate": "293117",
+    "gasPriceWei": "20050000",
+    "gasCostNative": "5876995850000",
+    "gasAdjusted": true,
+    "protocolFee": {
+     "bps": 15,
+     "amount": "1497753369945",
+     "currency": "0x0000000000000000000000000000000000000000",
+     "budget": "998502246630054",
+     "refund": "1",
+     "exempt": false,
+     "readFrom": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "v2": true
+    },
+    "route": {
+     "source": "UNISWAP_V3",
+     "execution": "gullycore-fill-router",
+     "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "venueTarget": "0xCaf681a66D020601342297493863E78C959E5cb2",
+     "amountIn": "1000000000000000",
+     "amountOut": "1514158",
+     "gasUnits": "293117",
+     "gasCostWei": "5876995850000",
+     "gasCostInTokenOut": "8912",
+     "netValue": "1505246",
+     "legs": [
+      {
+       "shareBps": 10000,
+       "source": "UNISWAP_V3",
+       "amountIn": "998502246630054",
+       "amountOut": "1514158",
+       "hops": [
+        {
+         "kind": "v3",
+         "tokenIn": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+         "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+         "pool": "0x52e65B17fB6E5BA00Ed806f37Afcd2DaA50271Ca",
+         "fee": 100
+        }
+       ]
+      }
+     ]
+    },
+    "quotedAt": 1798026207,
+    "expiresAt": 1798026237,
+    "blockNumber": "144849417"
+   },
+   "swap": {
+    "tx": {
+     "chainId": 4663,
+     "from": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+     "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "data": "0x1e8e97a90000000000000000000000000000000000000000000000000000000000000020000000000000000000000000caf681a66d020601342297493863e78c959e5cb200000000000000000000000000000000000000000000000000000000000000000000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d16800000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000016df88000000000000000000000000000000000000000000000000000000000000000f000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000bd7d308f8e1639fab988df18a8011f41eacad73000000000000000000000000000000000000000000000000000000006b2bb88f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000e404e45aaf0000000000000000000000000bd7d308f8e1639fab988df18a8011f41eacad730000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d168000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000f103e5b72c1d0e2165f22002364a532ba5291900000000000000000000000000000000000000000000000000038c21ebb7c2a6000000000000000000000000000000000000000000000000000000000016df88000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "value": "1000000000000000",
+     "gas": "345020"
+    },
+    "minAmountOut": "1499016",
+    "deadline": 1798027407,
+    "recipient": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+    "simulation": {
+     "ok": true,
+     "blockNumber": "144849417",
+     "fill": {
+      "amountOut": "1514158",
+      "spent": "998502246630054",
+      "feeAmount": "1497753369945",
+      "refund": "1",
+      "integratorFee": "0"
+     }
+    },
+    "quote": {
+     "requestId": "2651bc18-1047-4bb2-af7a-d7acd68e4cc9",
+     "chainId": 4663,
+     "tokenIn": "0x0000000000000000000000000000000000000000",
+     "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+     "amountIn": "1000000000000000",
+     "amountOut": "1514158",
+     "minAmountOut": "1506587",
+     "slippageBps": 50,
+     "priceImpactBps": 0,
+     "gasEstimate": "293117",
+     "gasPriceWei": "20050000",
+     "gasCostNative": "5876995850000",
+     "gasAdjusted": true,
+     "protocolFee": {
+      "bps": 15,
+      "amount": "1497753369945",
+      "currency": "0x0000000000000000000000000000000000000000",
+      "budget": "998502246630054",
+      "refund": "1",
+      "exempt": false,
+      "readFrom": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+      "v2": true
+     },
+     "route": {
+      "source": "UNISWAP_V3",
+      "execution": "gullycore-fill-router",
+      "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+      "venueTarget": "0xCaf681a66D020601342297493863E78C959E5cb2",
+      "amountIn": "1000000000000000",
+      "amountOut": "1514158",
+      "gasUnits": "293117",
+      "gasCostWei": "5876995850000",
+      "gasCostInTokenOut": "8912",
+      "netValue": "1505246",
+      "legs": [
+       {
+        "shareBps": 10000,
+        "source": "UNISWAP_V3",
+        "amountIn": "998502246630054",
+        "amountOut": "1514158",
+        "hops": [
+         {
+          "kind": "v3",
+          "tokenIn": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+          "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+          "pool": "0x52e65B17fB6E5BA00Ed806f37Afcd2DaA50271Ca",
+          "fee": 100
+         }
+        ]
+       }
+      ]
+     },
+     "quotedAt": 1798026207,
+     "expiresAt": 1798026237,
+     "blockNumber": "144849417"
+    }
+   },
+   "sell": {
+    "sender": "0x52e65B17fB6E5BA00Ed806f37Afcd2DaA50271Ca",
+    "amountIn": "1000000",
+    "status": 409,
+    "error": {
+     "code": "APPROVAL_REQUIRED",
+     "message": "the sender must approve before this swap can be simulated",
+     "details": {
+      "approvals": [
+       {
+        "kind": "erc20-approve",
+        "token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "spender": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+        "to": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "amount": "1000000",
+        "data": "0x095ea7b3000000000000000000000000cadd4bcb372a721f71244908c0a1db9f490c526300000000000000000000000000000000000000000000000000000000000f4240"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "8453": {
+   "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "sender": "0x4200000000000000000000000000000000000006",
+   "sources": {
+    "routers": {
+     "universalRouter": "0xf3Db66192Eb693E7Aa579B318FA7629fd258c81D",
+     "fillRouter": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263"
+    },
+    "sources": [
+     {
+      "id": "GULLYCORE_INFINITY_CL",
+      "name": "Gully Core CL",
+      "enabled": true,
+      "execution": "gullycore-universal-router"
+     },
+     {
+      "id": "GULLYCORE_INFINITY_BIN",
+      "name": "Gully Core Bin",
+      "enabled": true,
+      "execution": "gullycore-universal-router"
+     },
+     {
+      "id": "AERODROME_SLIPSTREAM",
+      "name": "Aerodrome Slipstream (Initial)",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "AERODROME_SLIPSTREAM_GV3",
+      "name": "Aerodrome Slipstream (Gauges V3)",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "AERODROME_SLIPSTREAM_GC",
+      "name": "Aerodrome Slipstream (Gauge Caps)",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "UNISWAP_V3",
+      "name": "Uniswap v3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PANCAKESWAP_V3",
+      "name": "PancakeSwap v3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "UNISWAP_V2",
+      "name": "Uniswap v2",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "UNISWAP_V4",
+      "name": "Uniswap v4",
+      "enabled": false,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PEDDLESWAP_V3",
+      "name": "PeddleSwap V3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PEDDLESWAP_V2",
+      "name": "PeddleSwap V2",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     }
+    ]
+   },
+   "quote": {
+    "requestId": "d86d829a-20bd-42f7-8785-fe266c7c78d0",
+    "chainId": 8453,
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "amountIn": "1000000000000000",
+    "amountOut": "1514344",
+    "minAmountOut": "1506772",
+    "slippageBps": 50,
+    "priceImpactBps": 0,
+    "gasEstimate": "275105",
+    "gasPriceWei": "6000000",
+    "gasCostNative": "1650630000000",
+    "gasAdjusted": true,
+    "protocolFee": {
+     "bps": 15,
+     "amount": "1497753369945",
+     "currency": "0x0000000000000000000000000000000000000000",
+     "budget": "998502246630054",
+     "refund": "1",
+     "exempt": false,
+     "readFrom": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "v2": true
+    },
+    "route": {
+     "source": "UNISWAP_V3",
+     "execution": "gullycore-fill-router",
+     "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "venueTarget": "0x2626664c2603336E57B271c5C0b26F421741e481",
+     "amountIn": "1000000000000000",
+     "amountOut": "1514344",
+     "gasUnits": "275105",
+     "gasCostWei": "1650630000000",
+     "gasCostInTokenOut": "2503",
+     "netValue": "1511841",
+     "legs": [
+      {
+       "shareBps": 10000,
+       "source": "UNISWAP_V3",
+       "amountIn": "998502246630054",
+       "amountOut": "1514344",
+       "hops": [
+        {
+         "kind": "v3",
+         "tokenIn": "0x4200000000000000000000000000000000000006",
+         "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+         "pool": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+         "fee": 100
+        }
+       ]
+      }
+     ]
+    },
+    "quotedAt": 1798026210,
+    "expiresAt": 1798026240,
+    "blockNumber": "74179174"
+   },
+   "swap": {
+    "tx": {
+     "chainId": 8453,
+     "from": "0x4200000000000000000000000000000000000006",
+     "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "data": "0x1e8e97a900000000000000000000000000000000000000000000000000000000000000200000000000000000000000002626664c2603336e57b271c5c0b26f421741e4810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000016e040000000000000000000000000000000000000000000000000000000000000000f000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000004200000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000006b2bb8920000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000e404e45aaf0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000f103e5b72c1d0e2165f22002364a532ba5291900000000000000000000000000000000000000000000000000038c21ebb7c2a6000000000000000000000000000000000000000000000000000000000016e040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "value": "1000000000000000",
+     "gas": "318814"
+    },
+    "minAmountOut": "1499200",
+    "deadline": 1798027410,
+    "recipient": "0x4200000000000000000000000000000000000006",
+    "simulation": {
+     "ok": true,
+     "blockNumber": "74179177",
+     "fill": {
+      "amountOut": "1514344",
+      "spent": "998502246630054",
+      "feeAmount": "1497753369945",
+      "refund": "1",
+      "integratorFee": "0"
+     }
+    },
+    "quote": {
+     "requestId": "bb6185f7-67be-4018-ad9e-524f7cdbc289",
+     "chainId": 8453,
+     "tokenIn": "0x0000000000000000000000000000000000000000",
+     "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amountIn": "1000000000000000",
+     "amountOut": "1514344",
+     "minAmountOut": "1506772",
+     "slippageBps": 50,
+     "priceImpactBps": 0,
+     "gasEstimate": "275105",
+     "gasPriceWei": "6000000",
+     "gasCostNative": "1650630000000",
+     "gasAdjusted": true,
+     "protocolFee": {
+      "bps": 15,
+      "amount": "1497753369945",
+      "currency": "0x0000000000000000000000000000000000000000",
+      "budget": "998502246630054",
+      "refund": "1",
+      "exempt": false,
+      "readFrom": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+      "v2": true
+     },
+     "route": {
+      "source": "UNISWAP_V3",
+      "execution": "gullycore-fill-router",
+      "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+      "venueTarget": "0x2626664c2603336E57B271c5C0b26F421741e481",
+      "amountIn": "1000000000000000",
+      "amountOut": "1514344",
+      "gasUnits": "275105",
+      "gasCostWei": "1650630000000",
+      "gasCostInTokenOut": "2503",
+      "netValue": "1511841",
+      "legs": [
+       {
+        "shareBps": 10000,
+        "source": "UNISWAP_V3",
+        "amountIn": "998502246630054",
+        "amountOut": "1514344",
+        "hops": [
+         {
+          "kind": "v3",
+          "tokenIn": "0x4200000000000000000000000000000000000006",
+          "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "pool": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+          "fee": 100
+         }
+        ]
+       }
+      ]
+     },
+     "quotedAt": 1798026210,
+     "expiresAt": 1798026240,
+     "blockNumber": "74179176"
+    }
+   },
+   "sell": {
+    "sender": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+    "amountIn": "1000000",
+    "status": 409,
+    "error": {
+     "code": "APPROVAL_REQUIRED",
+     "message": "the sender must approve before this swap can be simulated",
+     "details": {
+      "approvals": [
+       {
+        "kind": "erc20-approve",
+        "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "spender": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+        "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount": "1000000",
+        "data": "0x095ea7b3000000000000000000000000cadd4bcb372a721f71244908c0a1db9f490c526300000000000000000000000000000000000000000000000000000000000f4240"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "99901": {
+   "token": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+   "sender": "0xbA876237B0F021A6c6D852d6c26E107997cC5E81",
+   "sources": {
+    "routers": {
+     "universalRouter": "0x202965D0Bd6735050bE2A6EfDB9b9F04f4Df2B90",
+     "fillRouter": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263"
+    },
+    "sources": [
+     {
+      "id": "GULLYCORE_INFINITY_CL",
+      "name": "Gully Core CL",
+      "enabled": true,
+      "execution": "gullycore-universal-router"
+     },
+     {
+      "id": "GULLYCORE_INFINITY_BIN",
+      "name": "Gully Core Bin",
+      "enabled": true,
+      "execution": "gullycore-universal-router"
+     },
+     {
+      "id": "UNISWAP_V3",
+      "name": "Uniswap v3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "RAMSES_CL",
+      "name": "Ramses CL",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "BOXA_V3",
+      "name": "BOXA V3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "ELYSPUMP_V3",
+      "name": "ElysPump V3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "UNISWAP_V2",
+      "name": "Uniswap v2",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "AERODROME_SLIPSTREAM",
+      "name": "Aerodrome Slipstream",
+      "enabled": false,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "UNISWAP_V4",
+      "name": "Uniswap v4",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PEDDLESWAP_V3",
+      "name": "PeddleSwap V3",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     },
+     {
+      "id": "PEDDLESWAP_V2",
+      "name": "PeddleSwap V2",
+      "enabled": true,
+      "execution": "gullycore-fill-router"
+     }
+    ]
+   },
+   "quote": {
+    "requestId": "9ac1156f-44d9-4078-9f73-d83889f63203",
+    "chainId": 99901,
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+    "amountIn": "100000000000000000",
+    "amountOut": "6642365",
+    "minAmountOut": "6609153",
+    "slippageBps": 50,
+    "priceImpactBps": 0,
+    "gasEstimate": "291591",
+    "gasPriceWei": "500150000",
+    "gasCostNative": "145839238650000",
+    "gasAdjusted": true,
+    "protocolFee": {
+     "bps": 15,
+     "amount": "149775336994508",
+     "currency": "0x0000000000000000000000000000000000000000",
+     "budget": "99850224663005491",
+     "refund": "1",
+     "exempt": false,
+     "readFrom": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "v2": true
+    },
+    "route": {
+     "source": "UNISWAP_V3",
+     "execution": "gullycore-fill-router",
+     "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "venueTarget": "0x003aa18c6E682dB80Cf4aa17261CcbFfd28690CE",
+     "amountIn": "100000000000000000",
+     "amountOut": "6642365",
+     "gasUnits": "291591",
+     "gasCostWei": "145839238650000",
+     "gasCostInTokenOut": "9701",
+     "netValue": "6632664",
+     "legs": [
+      {
+       "shareBps": 10000,
+       "source": "UNISWAP_V3",
+       "amountIn": "99850224663005491",
+       "amountOut": "6642365",
+       "hops": [
+        {
+         "kind": "v3",
+         "tokenIn": "0xbA876237B0F021A6c6D852d6c26E107997cC5E81",
+         "tokenOut": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+         "pool": "0xDa1D723b149736fD1D33373D5596612070c9eFBc",
+         "fee": 500
+        }
+       ]
+      }
+     ]
+    },
+    "quotedAt": 1798026211,
+    "expiresAt": 1798026241,
+    "blockNumber": "29969192"
+   },
+   "swap": {
+    "tx": {
+     "chainId": 99901,
+     "from": "0xbA876237B0F021A6c6D852d6c26E107997cC5E81",
+     "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+     "data": "0x1e8e97a90000000000000000000000000000000000000000000000000000000000000020000000000000000000000000003aa18c6e682db80cf4aa17261ccbffd28690ce0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b47c4c8f73f009cc0c0d3f92b388d13e293f0b65000000000000000000000000000000000000000000000000016345785d8a00000000000000000000000000000000000000000000000000000000000000645745000000000000000000000000000000000000000000000000000000000000000f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ba876237b0f021a6c6d852d6c26e107997cc5e81000000000000000000000000000000000000000000000000000000006b2bb8940000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a00000000000000000000000000000000000000000000000000000000000000104414bf389000000000000000000000000ba876237b0f021a6c6d852d6c26e107997cc5e81000000000000000000000000b47c4c8f73f009cc0c0d3f92b388d13e293f0b6500000000000000000000000000000000000000000000000000000000000001f400000000000000000000000000f103e5b72c1d0e2165f22002364a532ba52919000000000000000000000000000000000000000000000000000000006b2bb8940000000000000000000000000000000000000000000000000162bd4013c809330000000000000000000000000000000000000000000000000000000000645745000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "value": "100000000000000000",
+     "gas": "302694"
+    },
+    "minAmountOut": "6575941",
+    "deadline": 1798027412,
+    "recipient": "0xbA876237B0F021A6c6D852d6c26E107997cC5E81",
+    "simulation": {
+     "ok": true,
+     "blockNumber": "29969201",
+     "fill": {
+      "amountOut": "6642365",
+      "spent": "99850224663005491",
+      "feeAmount": "149775336994508",
+      "refund": "1",
+      "integratorFee": "0"
+     }
+    },
+    "quote": {
+     "requestId": "11e531f9-0e68-4380-9498-a5c49ce1dad2",
+     "chainId": 99901,
+     "tokenIn": "0x0000000000000000000000000000000000000000",
+     "tokenOut": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+     "amountIn": "100000000000000000",
+     "amountOut": "6642365",
+     "minAmountOut": "6609153",
+     "slippageBps": 50,
+     "priceImpactBps": 0,
+     "gasEstimate": "291591",
+     "gasPriceWei": "500150000",
+     "gasCostNative": "145839238650000",
+     "gasAdjusted": true,
+     "protocolFee": {
+      "bps": 15,
+      "amount": "149775336994508",
+      "currency": "0x0000000000000000000000000000000000000000",
+      "budget": "99850224663005491",
+      "refund": "1",
+      "exempt": false,
+      "readFrom": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+      "v2": true
+     },
+     "route": {
+      "source": "UNISWAP_V3",
+      "execution": "gullycore-fill-router",
+      "to": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+      "venueTarget": "0x003aa18c6E682dB80Cf4aa17261CcbFfd28690CE",
+      "amountIn": "100000000000000000",
+      "amountOut": "6642365",
+      "gasUnits": "291591",
+      "gasCostWei": "145839238650000",
+      "gasCostInTokenOut": "9701",
+      "netValue": "6632664",
+      "legs": [
+       {
+        "shareBps": 10000,
+        "source": "UNISWAP_V3",
+        "amountIn": "99850224663005491",
+        "amountOut": "6642365",
+        "hops": [
+         {
+          "kind": "v3",
+          "tokenIn": "0xbA876237B0F021A6c6D852d6c26E107997cC5E81",
+          "tokenOut": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+          "pool": "0xDa1D723b149736fD1D33373D5596612070c9eFBc",
+          "fee": 500
+         }
+        ]
+       }
+      ]
+     },
+     "quotedAt": 1798026212,
+     "expiresAt": 1798026242,
+     "blockNumber": "29969194"
+    }
+   },
+   "sell": {
+    "sender": "0xDa1D723b149736fD1D33373D5596612070c9eFBc",
+    "amountIn": "1000000",
+    "status": 409,
+    "error": {
+     "code": "APPROVAL_REQUIRED",
+     "message": "the sender must approve before this swap can be simulated",
+     "details": {
+      "approvals": [
+       {
+        "kind": "erc20-approve",
+        "token": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+        "spender": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+        "to": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+        "amount": "1000000",
+        "data": "0x095ea7b3000000000000000000000000cadd4bcb372a721f71244908c0a1db9f490c526300000000000000000000000000000000000000000000000000000000000f4240"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

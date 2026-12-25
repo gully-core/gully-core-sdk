@@ -19,4 +19,4 @@ export {
 } from "./client.js";
 
 // Calldata verification for integrators that build their own flow around the API (audit D, 2026-10-07).
-export { verifySwapCalldata, swapKindFromCalldata, isErc8021Suffix, ERC8021_MARKER, UnverifiedSwapCalldata, FILL_ABI as GULLYCORE_FILL_ROUTER_FILL_ABI, type SwapRequestFacts, type SwapTxFacts } from "./verify.js";
+export { verifySwapCalldata, swapKindFromCalldata, isErc8021Suffix, ERC8021_MARKER, UnverifiedSwapCalldata, FILL_ABI as GULLYCORE_FILL_ROUTER_FILL_ABI, FILL_V2_ABI as GULLYCORE_FILL_ROUTER_V2_FILL_ABI, type SwapRequestFacts, type SwapTxFacts } from "./verify.js";
