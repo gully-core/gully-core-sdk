@@ -201,15 +201,18 @@ export const INITIAL_SWAP_STATE: SwapWidgetState = {
 /**
  * The initial state for a mount: a pair given as `TokenInfo`s is selected
  * synchronously, so a locked pair renders its chips on the first frame (and in
- * a server render); an address waits for the list.
+ * a server render); an address waits for the list. `amountText` opens the box
+ * with an amount already typed (a link that carries one).
  */
-export function initialSwapState(options: { readonly pair?: SwapPair; readonly side?: SwapSide }): SwapWidgetState {
+export function initialSwapState(options: { readonly pair?: SwapPair; readonly side?: SwapSide; readonly amountText?: string }): SwapWidgetState {
   const side = options.side ?? "buy";
-  if (options.pair === undefined) return { ...INITIAL_SWAP_STATE, side };
+  const amountText = options.amountText ?? "";
+  if (options.pair === undefined) return { ...INITIAL_SWAP_STATE, side, amountText };
   const anchored = normalizePair(options.pair);
   return {
     ...INITIAL_SWAP_STATE,
     side,
+    amountText,
     anchor: {
       token: typeof anchored.token === "string" ? null : anchored.token,
       quote: typeof anchored.quote === "string" ? null : anchored.quote,

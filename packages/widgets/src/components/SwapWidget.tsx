@@ -203,6 +203,8 @@ export interface SwapWidgetProps {
    * `pair` (an equal pair is not a re-pin, so the two never loop).
    */
   readonly onPairChange?: (pair: { readonly tokenIn: TokenInfo; readonly tokenOut: TokenInfo; readonly unlisted: readonly TokenInfo[] }) => void;
+  /** The input amount the box opens with, as the user would type it ("0.01"): a link that carries one. Read once, on mount. */
+  readonly defaultAmountIn?: string;
   /**
    * USD per WHOLE token, from a real read the host made (an oracle, a stable's peg it vouches for), or
    * `null` when it has none for that token. Only then does a well show "≈ $x". Never estimated here.
@@ -393,7 +395,7 @@ export const SwapWidget = forwardRef(function SwapWidget(props: SwapWidgetProps,
   const slippageControl = props.slippageControl ?? (props.showSlippageControl === false ? "none" : "settings");
   const slippageOptions = normalizeSlippageOptions(props.slippageOptions, MAX_SLIPPAGE_BPS);
 
-  const [state, dispatch] = useReducer(swapWidgetReducer, { ...(props.pair === undefined ? {} : { pair: props.pair }), ...(props.side === undefined ? {} : { side: props.side }) }, initialSwapState);
+  const [state, dispatch] = useReducer(swapWidgetReducer, { ...(props.pair === undefined ? {} : { pair: props.pair }), ...(props.side === undefined ? {} : { side: props.side }), ...(props.defaultAmountIn === undefined ? {} : { amountText: props.defaultAmountIn }) }, initialSwapState);
   /* Controlled when the host gives `side`; the widget's own otherwise. */
   const side: SwapSide = props.side ?? state.side;
   const { amountText } = state;

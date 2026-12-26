@@ -598,7 +598,7 @@ export function verifyStockSwap(ctx: ChainContext, d: Obj, want: { token: Addres
   const data = rawTx["data"];
   if (typeof data !== "string" || !/^0x[0-9a-fA-F]*$/.test(data)) throw untrusted("the transaction's data is not hex");
   const value = big(String(rawTx["value"] ?? ""), "the transaction's value");
-  const targets = [book.universalRouter, ...(book.fillRouter !== null && book.fillRouter !== undefined ? [book.fillRouter] : [])];
+  const targets = [book.universalRouter, ...(book.fillRouter !== null && book.fillRouter !== undefined ? [book.fillRouter] : []), ...(book.fillRouterV2 ? [book.fillRouterV2] : [])];
   if (!targets.some((t) => isAddressEqual(t, to))) throw untrusted(`the transaction's target ${to} is not a Gully Core router in the address book`);
   if (Number(rawTx["chainId"]) !== ctx.chainId) throw untrusted("the transaction is for another chain");
   if (!isAddressEqual(addr(rawTx["from"], "the sender"), want.sender)) throw untrusted("the transaction is from another sender");
@@ -706,7 +706,7 @@ export async function runStocksSwap(argv: readonly string[]): Promise<number> {
     const wanted = approvalsOf(err);
     if (wanted.length === 0) throw stockFailure(err, ctx, stock.label);
     const now = (await ctx.client.getBlock()).timestamp;
-    const targets = [d.universalRouter, ...(d.fillRouter !== null && d.fillRouter !== undefined ? [d.fillRouter] : [])];
+    const targets = [d.universalRouter, ...(d.fillRouter !== null && d.fillRouter !== undefined ? [d.fillRouter] : []), ...(d.fillRouterV2 ? [d.fillRouterV2] : [])];
     approvals = approvalsFrom(ctx, signer.address, wanted, { token: reviewed.tokenIn, amount: reviewed.amountIn, permit2: d.permit2, targets, expiry: now + 3_600n, symbol: paid.symbol });
   }
   if (built === null) {

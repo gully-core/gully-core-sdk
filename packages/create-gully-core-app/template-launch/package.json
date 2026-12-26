@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@gullycore/sdk": "^0.7.0",
+    "@gullycore/sdk": "^0.7.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "viem": "^2.56.3"

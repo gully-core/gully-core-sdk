@@ -73,26 +73,86 @@ export function logWindow(ctx: ChainContext): bigint {
   return BigInt(known.length > 0 ? Math.min(...known) : 5_000);
 }
 
-/** The `Initialize` logs from the deployment block on, in windows the RPC will serve. */
-export async function scanPools(ctx: ChainContext, stopAt?: Hex): Promise<PoolRecord[]> {
+/** The longest a log scan may run before it stops with a message, in ms. GULLYCORE_SCAN_TIMEOUT (seconds) changes it. */
+export const SCAN_BUDGET_MS = 60_000;
+
+export function scanBudgetMs(env: Record<string, string | undefined> = process.env): number {
+  const raw = env["GULLYCORE_SCAN_TIMEOUT"];
+  if (raw === undefined || raw === "") return SCAN_BUDGET_MS;
+  const seconds = Number(raw);
+  if (!Number.isFinite(seconds) || seconds <= 0) throw new UserError(`GULLYCORE_SCAN_TIMEOUT must be a number of seconds above 0, received ${raw}`);
+  return Math.round(seconds * 1_000);
+}
+
+const SCAN_HINT =
+  "the Gully Core API lists pools without a scan (leave out --from-chain and check --api); or pass --rpc with an endpoint that serves a wider log range; or raise the limit with GULLYCORE_SCAN_TIMEOUT=<seconds>";
+
+export interface ScanOptions {
+  /** Stop with a `UserError` once the scan has run this long. Default `scanBudgetMs()`. */
+  readonly budgetMs?: number;
+  /** The clock, for tests. */
+  readonly now?: () => number;
+}
+
+/**
+ * The `Initialize` logs from the deployment block on, in windows the RPC will serve.
+ *
+ * Bounded in time: a chain with a long history (Base: about 20 million blocks since the deployment, 4,000+
+ * requests at 5,000 blocks each) cannot be read window by window while a person waits. Past the budget the scan
+ * stops with exit code 5 and says how far it got, never a silent wait and never a partial list passed off as all.
+ */
+export async function scanPools(ctx: ChainContext, stopAt?: Hex, opts: ScanOptions = {}): Promise<PoolRecord[]> {
   const d = requireDeployment(ctx);
+  const now = opts.now ?? Date.now;
+  const budget = opts.budgetMs ?? scanBudgetMs();
+  const started = now();
   const head = await ctx.client.getBlockNumber();
   const step = logWindow(ctx);
   const found: PoolListing[] = [];
   for (let from = d.deployedAtBlock; from <= head; from += step) {
+    if (now() - started >= budget) {
+      const span = head - d.deployedAtBlock + 1n;
+      throw new UserError(
+        `the pool scan on ${ctx.name} stopped after ${Math.round(budget / 1_000)} s: ${from - d.deployedAtBlock} of ${span} blocks read, ${step} per request`,
+        SCAN_HINT,
+        EXIT.NETWORK,
+      );
+    }
     const to = from + step - 1n < head ? from + step - 1n : head;
-    const page = await readPoolDirectory(ctx.client, d, { fromBlock: from, toBlock: to });
+    let page: readonly PoolListing[];
+    try {
+      page = await readPoolDirectory(ctx.client, d, { fromBlock: from, toBlock: to });
+    } catch (err) {
+      /* A public RPC that refuses or limits `eth_getLogs` part-way: one line and what to do, not a stack trace. */
+      const e = err as { shortMessage?: unknown; details?: unknown; message?: unknown };
+      const why = [e.shortMessage ?? String(e.message ?? err).split("\n")[0], e.details].filter((x): x is string => typeof x === "string" && x !== "").join(" ");
+      throw new UserError(`the pool scan on ${ctx.name} stopped at block ${from}: the RPC did not answer a log request (${why})`, SCAN_HINT, EXIT.NETWORK);
+    }
     found.push(...page);
     if (stopAt !== undefined && page.some((p) => p.poolId.toLowerCase() === stopAt.toLowerCase())) break;
   }
   return found.map((p) => ({ poolId: p.poolId, kind: p.kind, key: p.key, source: "chain" as const }));
 }
 
-/** Pools from the API, or null when the API cannot answer for this chain. */
+/** The most pools the API returns in one answer (`offsetPage` in apps/api/src/http/public.ts). A larger `limit` is a 422. */
+export const API_POOL_PAGE = 200;
+
+/**
+ * Up to `limit` pools from the API, read in pages of at most `API_POOL_PAGE`, or null when the API cannot
+ * answer for this chain. Never asks for more than a page: the API refuses that, and a refusal used to send
+ * every `pool list` to the chain scan.
+ */
 export async function apiPools(api: string, chainId: number, limit: number): Promise<PoolRecord[] | null> {
-  const data = (await apiGet(api, `/v1/chains/${chainId}/pools?limit=${limit}`)) as { items?: readonly ApiPool[] } | null;
-  if (data === null || !Array.isArray(data.items)) return null;
-  return (data.items as readonly ApiPool[]).map(poolFromApi).filter((p): p is PoolRecord => p !== null);
+  const items: ApiPool[] = [];
+  while (items.length < limit) {
+    const want = Math.min(API_POOL_PAGE, limit - items.length);
+    const data = (await apiGet(api, `/v1/chains/${chainId}/pools?limit=${want}&offset=${items.length}`)) as { items?: readonly ApiPool[]; total?: number } | null;
+    if (data === null || !Array.isArray(data.items)) return null;
+    const page = data.items as readonly ApiPool[];
+    items.push(...page.slice(0, want));
+    if (page.length < want || (typeof data.total === "number" && items.length >= data.total)) break;
+  }
+  return items.map(poolFromApi).filter((p): p is PoolRecord => p !== null);
 }
 
 export function assertPoolId(id: string): Hex {

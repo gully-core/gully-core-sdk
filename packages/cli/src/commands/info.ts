@@ -13,7 +13,7 @@ import { erc20Abi, getAddress, isAddress, isAddressEqual, type Address } from "v
 import { API_FLAGS, DEFAULT_API, apiBase, apiGet } from "../lib/api.js";
 import { formatUnitsTrim, parseIntStrict } from "../lib/amounts.js";
 import { ui } from "../lib/brand.js";
-import { CHAIN_FLAGS, CHAIN_NOTES, CHAIN_TARGETS, assertLiveChain, chainName, requireDeployment, resolveChain, type ChainContext } from "../lib/chain.js";
+import { CHAIN_FLAGS, CHAIN_NOTES, CHAIN_SOON, CHAIN_TARGETS, assertLiveChain, chainName, requireDeployment, resolveChain, type ChainContext } from "../lib/chain.js";
 import { helpText, parseCommand, type CommandSpec } from "../lib/command.js";
 import { redactUrl } from "../lib/config.js";
 import { formatProtocolFee, readController } from "../lib/fees.js";
@@ -236,9 +236,12 @@ interface ChainRow {
 /** Every target and every book entry. A chain with no record says so; nothing here is guessed. */
 export function chainRows(): readonly ChainRow[] {
   const ids = [...CHAIN_TARGETS, ...GULLYCORE_CHAIN_IDS.filter((id) => !CHAIN_TARGETS.includes(id))];
-  return ids.map((chainId) => {
+  const soon = Object.keys(CHAIN_SOON).map(Number).filter((id) => !ids.includes(id) && getDeployment(id) === undefined);
+  return [...ids, ...soon].map((chainId) => {
     const d = getDeployment(chainId);
     const known = chainById(chainId);
+    const coming = d === undefined ? CHAIN_SOON[chainId] : undefined;
+    if (coming !== undefined) return { chainId, name: coming.name, network: coming.network, deployed: false, status: "Soon", note: CHAIN_NOTES[chainId] ?? null };
     return {
       chainId,
       name: d?.name ?? known?.name ?? chainName(chainId),

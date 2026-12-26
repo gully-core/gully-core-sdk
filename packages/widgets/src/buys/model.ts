@@ -35,9 +35,9 @@ export function siteFor(_chainId: number): string {
   return "https://app.gullycore.xyz";
 }
 
-/** Railhaus's keyless project: every Gully Core chain, 25 req/s per visitor, no key. */
+/** Railhaus's keyless project (`open`, the public path since 2026-12-20): every Gully Core chain, 25 req/s per visitor, no key. */
 export function keylessRpcFor(chainId: number): string {
-  return `https://rpc.railhaus.xyz/gullychain/evm/${chainId}`;
+  return `https://rpc.railhaus.xyz/open/evm/${chainId}`;
 }
 
 export interface BuysAttributes {

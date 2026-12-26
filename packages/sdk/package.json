@@ -1,6 +1,6 @@
 {
   "name": "@gullycore/sdk",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "MIT TypeScript SDK for Gully Core on Anubis, Robinhood Chain, Base, BNB Chain and Kinetiq Elysium: the deployed contract address book, pool key/id derivation, hook permission bitmaps, typed events, quotes and the Gully Core registry. Build hooks without importing GPL Solidity.",
   "license": "MIT",
   "homepage": "https://docs.gullycore.xyz",

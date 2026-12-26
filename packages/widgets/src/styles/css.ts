@@ -315,6 +315,11 @@ export const WIDGET_CSS = `
   line-height: 1;
 }
 
+.gullycore-icon-button--44 {
+  width: 44px;
+  height: 44px;
+}
+
 .gullycore-icon-button:hover {
   background: var(--gullycore-bg-sunken);
 }
@@ -863,8 +868,8 @@ input.gullycore-big-input--out { text-overflow: ellipsis; }
 .gullycore-search-wrap { position: relative; display: flex; align-items: center; }
 .gullycore-search-wrap__icon { position: absolute; left: 14px; color: var(--gullycore-text-muted); pointer-events: none; }
 .gullycore-search-wrap__clear {
-  position: absolute; right: 8px; width: 28px; height: 28px; border-radius: 999px; border: 0; cursor: pointer;
-  background: var(--gullycore-bg-sunken); color: var(--gullycore-text-muted); font-size: 16px; line-height: 1;
+  position: absolute; right: 2px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 0; cursor: pointer;
+  background: transparent; color: var(--gullycore-text-muted); font-size: 16px; line-height: 1;
 }
 .gullycore-search-wrap__clear:hover { color: var(--gullycore-text); }
 .gullycore-search {
@@ -875,7 +880,7 @@ input.gullycore-big-input--out { text-overflow: ellipsis; }
 .gullycore-search:focus { border-color: var(--gullycore-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gullycore-accent) 22%, transparent); }
 .gullycore-common { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 4px; }
 .gullycore-chip--token {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 6px;
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px;
   border-radius: 999px; border: 1px solid var(--gullycore-border); background: var(--gullycore-bg-elevated); color: var(--gullycore-text);
   font-weight: 600; transition: border-color 120ms, background 120ms;
 }
@@ -889,12 +894,15 @@ input.gullycore-big-input--out { text-overflow: ellipsis; }
 .gullycore-token-row:hover:not(:disabled), .gullycore-token-row:focus-visible { background: var(--gullycore-bg-elevated); outline: none; }
 .gullycore-token-row:focus-visible { box-shadow: inset 0 0 0 2px var(--gullycore-accent); }
 .gullycore-token-row[aria-selected="true"] { background: color-mix(in srgb, var(--gullycore-accent) 10%, transparent); }
-.gullycore-token-row:disabled { opacity: 0.4; cursor: not-allowed; }
+.gullycore-token-row:disabled { cursor: not-allowed; }
+.gullycore-token-row:disabled .gullycore-token-logo { opacity: 0.55; }
+.gullycore-token-row:disabled .gullycore-token-row__symbol { color: var(--gullycore-text-muted); }
 .gullycore-token-row--note { color: var(--gullycore-text-muted); font-size: var(--gullycore-font-size-sm); cursor: default; min-height: 0; }
 .gullycore-token-row--empty { justify-content: center; text-align: center; padding: 28px 16px; }
 .gullycore-token-row__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .gullycore-token-row__symbol { font-weight: 650; font-size: 15px; display: inline-flex; align-items: center; flex-wrap: wrap; }
-.gullycore-token-row__name { font-size: var(--gullycore-font-size-sm); color: var(--gullycore-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gullycore-token-row__name { font-size: var(--gullycore-font-size-sm); color: var(--gullycore-text-muted); line-height: 1.4; overflow-wrap: anywhere; }
+.gullycore-token-row__why { font-size: var(--gullycore-font-size-sm); font-weight: 600; color: var(--gullycore-text); }
 .gullycore-token-row__balance { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; color: var(--gullycore-text); font-weight: 600; }
 .gullycore-token-row__balance-sym { font-size: 11px; font-weight: 500; color: var(--gullycore-text-muted); }
 .gullycore-token-row__check { color: var(--gullycore-accent); font-weight: 700; font-size: 15px; margin-left: 4px; }
@@ -911,7 +919,7 @@ input.gullycore-big-input--out { text-overflow: ellipsis; }
 .gullycore-badge[data-gullycore-tone="warn"] { color: var(--gullycore-warning); border-color: color-mix(in srgb, var(--gullycore-warning) 45%, transparent); }
 .gullycore-token-group { list-style: none; }
 .gullycore-token-group__label {
-  display: block; padding: 8px 14px 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  display: block; padding: 8px 14px 4px; font-size: 12px; font-weight: 650;
   color: var(--gullycore-text-muted); border-top: 1px solid var(--gullycore-border);
 }
 .gullycore-token-group:first-child .gullycore-token-group__label { border-top: 0; }

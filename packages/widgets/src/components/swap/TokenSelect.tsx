@@ -4,9 +4,10 @@
  * the connected account and paste-an-address lookup through the adapter.
  *
  * Tokens carry their provenance. An entry that came from a token list
- * (`SwapWidget`'s `tokenLists`) is grouped under that list's name and says
- * which other lists also carry it; the adapter's own tokens - the tokens of the
- * pools this site routes through - come first, ungrouped. A tokenised stock
+ * (`SwapWidget`'s `tokenLists`) is grouped under that list's name; the
+ * adapter's own tokens - the tokens of the pools this site routes through -
+ * come first. The second line of a row is the token's name and address and
+ * nothing else, and it wraps rather than being cut. A tokenised stock
  * (`extensions.stock`) gets an issuer badge, and a REBASING one a warning,
  * because the issuer's control over the token is the thing a trader has to
  * know before choosing it. A pasted address that is in no list is looked up on
@@ -140,6 +141,53 @@ export interface TokenSelectProps {
   readonly listsLoading?: boolean;
 }
 
+/** What the other side's token says in the list: it cannot be picked twice, and the row says so instead of only going grey. */
+export const PICKED_ON_OTHER_SIDE = "Already picked on the other side";
+
+/** The second line of a token row: its name (when the symbol does not already say it) and its address. The chain's own coin has no address. */
+export function tokenLine(t: TokenInfo): string {
+  const name = t.name.trim() === "" || t.name.trim().toLowerCase() === t.symbol.trim().toLowerCase() ? null : t.name.trim();
+  const address = t.isNative === true ? null : shortAddress(t.address);
+  return [name, address].filter((x) => x !== null).join(" · ") || t.symbol;
+}
+
+/** One token in the list. Exported for the tests: a dialog renders nothing on a server. */
+export function TokenRow(props: { readonly token: TokenInfo; readonly selected: boolean; readonly taken: boolean; readonly balance?: bigint | undefined; readonly onPick: (t: TokenInfo) => void }): ReactElement {
+  const { token: t, balance: bal } = props;
+  return (
+    <button type="button" className="gullycore-token-row" onClick={() => props.onPick(t)} disabled={props.taken} aria-selected={props.selected} role="option">
+      <TokenLogo token={t} size={32} />
+      <span className="gullycore-token-row__main">
+        <span className="gullycore-token-row__symbol">
+          {t.symbol}
+          <TokenBadges token={t} />
+        </span>
+        <span className="gullycore-token-row__name">{tokenLine(t)}</span>
+        {props.taken ? <span className="gullycore-token-row__why">{PICKED_ON_OTHER_SIDE}</span> : null}
+      </span>
+      {bal !== undefined && bal > 0n ? (
+        <span className="gullycore-token-row__balance">
+          <span>{formatAmount(bal, t.decimals)}</span>
+          <span className="gullycore-token-row__balance-sym">{t.symbol}</span>
+        </span>
+      ) : null}
+      {props.selected ? (
+        <span className="gullycore-token-row__check" aria-hidden="true">
+          ✓
+        </span>
+      ) : null}
+    </button>
+  );
+}
+
+function CloseGlyph(): ReactElement {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  );
+}
+
 /** The trigger button plus its dialog. */
 export function TokenSelect(props: TokenSelectProps): ReactElement {
   const { adapter } = useWidgetContext();
@@ -220,47 +268,19 @@ export function TokenSelect(props: TokenSelectProps): ReactElement {
   /* Groups only when at least one entry came from a list; a plain adapter list stays flat. */
   const grouped = useMemo(() => (filtered.some((t) => t.listSource !== undefined) ? groupBySource(filtered) : null), [filtered]);
 
-  const common = props.tokens.slice(0, 5);
+  const taken = (t: TokenInfo): boolean => props.exclude?.address.toLowerCase() === t.address.toLowerCase();
+  const common = props.tokens.filter((t) => !taken(t)).slice(0, 5);
   const pick = (t: TokenInfo): void => {
     props.onChange(t);
     setOpen(false);
     setQuery("");
   };
 
-  const row = (t: TokenInfo): ReactElement => {
-    const bal = balances[t.address.toLowerCase()];
-    const disabled = props.exclude?.address.toLowerCase() === t.address.toLowerCase();
-    const alsoIn = t.listSource?.alsoIn ?? [];
-    return (
-      <li key={t.address}>
-        <button type="button" className="gullycore-token-row" onClick={() => pick(t)} disabled={disabled} aria-selected={props.value?.address === t.address} role="option">
-          <TokenLogo token={t} size={32} />
-          <span className="gullycore-token-row__main">
-            <span className="gullycore-token-row__symbol">
-              {t.symbol}
-              <TokenBadges token={t} />
-            </span>
-            <span className="gullycore-token-row__name">
-              {t.name}
-              {t.isNative ? "" : ` · ${shortAddress(t.address)}`}
-              {alsoIn.length > 0 ? ` · also in ${alsoIn.join(", ")}` : ""}
-            </span>
-          </span>
-          {bal !== undefined && bal > 0n ? (
-            <span className="gullycore-token-row__balance">
-              <span>{formatAmount(bal, t.decimals)}</span>
-              <span className="gullycore-token-row__balance-sym">{t.symbol}</span>
-            </span>
-          ) : null}
-          {props.value?.address.toLowerCase() === t.address.toLowerCase() ? (
-            <span className="gullycore-token-row__check" aria-hidden="true">
-              ✓
-            </span>
-          ) : null}
-        </button>
-      </li>
-    );
-  };
+  const row = (t: TokenInfo): ReactElement => (
+    <li key={t.address}>
+      <TokenRow token={t} selected={props.value?.address.toLowerCase() === t.address.toLowerCase()} taken={taken(t)} balance={balances[t.address.toLowerCase()]} onPick={pick} />
+    </li>
+  );
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -285,8 +305,8 @@ export function TokenSelect(props: TokenSelectProps): ReactElement {
             <Dialog.Title className="gullycore-dialog__title">
               Select a token <span className="gullycore-dialog__count">{props.tokens.length}</span>
             </Dialog.Title>
-            <Dialog.Close className="gullycore-icon-button" aria-label="Close">
-              ×
+            <Dialog.Close className="gullycore-icon-button gullycore-icon-button--44" aria-label="Close">
+              <CloseGlyph />
             </Dialog.Close>
           </div>
           <div className="gullycore-search-wrap">
@@ -304,7 +324,7 @@ export function TokenSelect(props: TokenSelectProps): ReactElement {
             />
             {query !== "" ? (
               <button type="button" className="gullycore-search-wrap__clear" aria-label="Clear search" onClick={() => setQuery("")}>
-                ×
+                <CloseGlyph />
               </button>
             ) : null}
           </div>
@@ -319,7 +339,7 @@ export function TokenSelect(props: TokenSelectProps): ReactElement {
           ) : null}
           <ul className="gullycore-token-list" role="listbox" aria-label="Tokens">
             {pasted === "loading" ? <li className="gullycore-token-row gullycore-token-row--note">Loading the token…</li> : null}
-            {pasted === null ? <li className="gullycore-token-row gullycore-token-row--note">That address does not answer as an ERC-20.</li> : null}
+            {pasted === null ? <li className="gullycore-token-row gullycore-token-row--note">There is no token at that address on this chain.</li> : null}
             {pasted !== "none" && pasted !== "loading" && pasted !== null ? (
               <li>
                 <button type="button" className="gullycore-token-row gullycore-token-row--unlisted" onClick={() => pick(pasted)}>
@@ -329,12 +349,12 @@ export function TokenSelect(props: TokenSelectProps): ReactElement {
                       {pasted.symbol}
                       <span className="gullycore-token-row__badges">
                         <span className="gullycore-badge" data-gullycore-tone="warn" title="Read off the contract at this address. It is in none of this site's lists: check the address yourself before trading.">
-                          unlisted
+                          not in our lists
                         </span>
                       </span>
                     </span>
                     <span className="gullycore-token-row__name">
-                      {pasted.name} · {shortAddress(pasted.address)} · not in any of this site&rsquo;s lists
+                      {tokenLine(pasted)}
                     </span>
                   </span>
                 </button>
@@ -371,9 +391,9 @@ export function TokenSelect(props: TokenSelectProps): ReactElement {
               : grouped.map((g) => (
                   <li key={g.source ?? "__adapter"} className="gullycore-token-group">
                     <span className="gullycore-token-group__label" role="presentation">
-                      {g.source ?? "Pools on this site"}
+                      {g.source ?? "On Gully Core"}
                     </span>
-                    <ul className="gullycore-token-group__list" role="group" aria-label={g.source ?? "Pools on this site"}>
+                    <ul className="gullycore-token-group__list" role="group" aria-label={g.source ?? "On Gully Core"}>
                       {g.tokens.map(row)}
                     </ul>
                   </li>
@@ -385,8 +405,8 @@ export function TokenSelect(props: TokenSelectProps): ReactElement {
             ) : null}
             {props.listsLoading === true ? <li className="gullycore-token-row gullycore-token-row--note">Loading token lists…</li> : null}
             {(props.listFailures ?? []).map((f) => (
-              <li key={f.url} className="gullycore-token-row gullycore-token-row--note" title={f.message}>
-                A token list did not load: {f.url}
+              <li key={f.url} className="gullycore-token-row gullycore-token-row--note" title={`${f.url}: ${f.message}`}>
+                Some tokens could not be loaded. Paste a contract address to find one.
               </li>
             ))}
           </ul>

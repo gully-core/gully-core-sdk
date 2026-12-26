@@ -45,7 +45,7 @@ describe("Router API on Kinetiq Elysium 99901", () => {
     expect(urls[0]).toBe("https://app.gullycore.xyz/v1/chains/99901/sources");
     expect(s.sources.every((x) => x.id.startsWith("GULLYCORE_"))).toBe(true);
     expect(s.routers.universalRouter).toBe(getDeployment(99901)!.universalRouter);
-    expect(c.trustedTargets(99901)).toEqual({ targets: [getDeployment(99901)!.universalRouter, getDeployment(99901)!.fillRouter], source: "address-book" });
+    expect(c.trustedTargets(99901)).toEqual({ targets: [getDeployment(99901)!.universalRouter, getDeployment(99901)!.fillRouter, getDeployment(99901)!.fillRouterV2], source: "address-book" });
   });
 
   it("tryQuote: no Gully Core pool yet = an honest no-route with diagnostics, never a price", async () => {

@@ -1,0 +1,22 @@
+{
+  "product": "routerhouse",
+  "contract": "GullyCoreFillRouterV2",
+  "chainId": 56,
+  "chain": "BNB Chain",
+  "router": "0xCAdD4bCB372a721f71244908c0a1DB9F490C5263",
+  "executor": "0x00f103e5b72C1d0E2165F22002364A532ba52919",
+  "owner": "0x779E12e4140FC07888Dc5A460f6a59b09AE2eed9",
+  "protocolFeeRecipient": "0x779E12e4140FC07888Dc5A460f6a59b09AE2eed9",
+  "feeBps": 15,
+  "maxFeeBps": 50,
+  "feeNoticeSeconds": 604800,
+  "wrappedNative": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+  "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+  "deployer": "0xaA8d13774647880197CB8475aF1dCc102D71e465",
+  "deployedAt": "2026-12-11T19:22:29Z",
+  "deployBlock": 138777501,
+  "lastTxSeen": "",
+  "sourceCommit": "7431a1363ee67661bc55210c819522f3de1ded3e",
+  "verified": "see the deploy output (Sourcify first; the run fails unless router and executor are verified)",
+  "audited": false
+}

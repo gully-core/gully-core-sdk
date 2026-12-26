@@ -52,6 +52,13 @@ export interface GullyCoreApiParams {
     /** Comma separated pool ids. */
     pools?: string;
   };
+  /** Whether the code verifier holds published source for a contract: published or not-published. */
+  getContractSource: {
+    /** Chain id: 8453 Base, 56 BNB Chain, 4663 Robinhood Chain, 99901 Kinetiq Elysium, 6714 Anubis. */
+    chainId: number | bigint;
+    /** Contract address (0x, 20 bytes). */
+    address: string;
+  };
   /** Merkle airdrops on one chain. */
   listDrops: {
     /** Chain id: 8453 Base, 56 BNB Chain, 4663 Robinhood Chain, 99901 Kinetiq Elysium, 6714 Anubis. */
@@ -719,6 +726,7 @@ export const GULLYCORE_API_OPERATIONS: {
   listChains: { path: "/v1/chains", query: [] },
   getAccountActivity: { path: "/v1/chains/{chainId}/accounts/{address}/activity", query: [{ key: "limit", name: "limit" }, { key: "cursor", name: "cursor" }] },
   listBuys: { path: "/v1/chains/{chainId}/buys", query: [{ key: "side", name: "side" }, { key: "since", name: "since" }, { key: "after", name: "after" }, { key: "cursor", name: "cursor" }, { key: "limit", name: "limit" }, { key: "tokens", name: "tokens" }, { key: "pools", name: "pools" }] },
+  getContractSource: { path: "/v1/chains/{chainId}/contracts/{address}/source", query: [] },
   listDrops: { path: "/v1/chains/{chainId}/drops", query: [{ key: "limit", name: "limit" }, { key: "offset", name: "offset" }, { key: "creator", name: "creator" }, { key: "currency", name: "currency" }, { key: "status", name: "status" }] },
   getDrop: { path: "/v1/chains/{chainId}/drops/{address}", query: [] },
   getRouterFee: { path: "/v1/chains/{chainId}/fee-config", query: [] },

@@ -30,7 +30,7 @@ export function apiBase(flag: string | undefined, env: Record<string, string | u
 /** A Router client that also accepts the targets of a `--deployment` override (a devnet, a fork). */
 export function routerClient(base: string, ctx: ChainContext, env: Record<string, string | undefined> = process.env): GullyCoreRouterClient {
   const d = ctx.deployment;
-  const targets: Address[] = d === null || ctx.overrideSource === null ? [] : [d.universalRouter, ...(d.fillRouter !== null ? [d.fillRouter] : [])];
+  const targets: Address[] = d === null || ctx.overrideSource === null ? [] : [d.universalRouter, ...(d.fillRouter !== null ? [d.fillRouter] : []), ...(d.fillRouterV2 ? [d.fillRouterV2] : [])];
   const key = env["GULLYCORE_API_KEY"];
   return new GullyCoreRouterClient({
     baseUrl: base,

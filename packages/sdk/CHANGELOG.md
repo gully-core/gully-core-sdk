@@ -3,6 +3,14 @@
 MIT. Source: <https://github.com/gully-core/gully-core-sdk>. 0.3.0 is the first release on npm; earlier
 versions were never published.
 
+## 0.7.1 (2026-12-25)
+
+- **Swaps at other venues work again on Base, BNB Chain, Robinhood Chain and Kinetiq Elysium.** Since 2026-12-15 the Router API
+  fills through RouterHouse's `GullyCoreFillRouterV2`; 0.7.0 and earlier know only v1 and refuse its transactions
+  (`UNTRUSTED_RESPONSE`). The address book has a new field, `fillRouterV2` (from RouterHouse's deployment record), and
+  `GullyCoreRouterClient` and `verifySwapCalldata` accept v2's `fill` with the same checks as v1, plus: no app fee.
+- README: the keyless RPC example uses Railhaus's public path, `https://rpc.railhaus.xyz/open/evm/<chain id>`.
+
 ## 0.7.0 (2026-12-22)
 
 - **Solana writes (devnet):** `@gullycore/sdk/solana` builds a transaction for every write: launch (each launch type), buy and

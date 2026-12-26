@@ -359,5 +359,12 @@ export function sdkDependencyFor(targetDir: string, searchFrom: readonly string[
       dir = parent;
     }
   }
-  return "^0.5.0";
+  return SDK_REGISTRY_RANGE;
 }
+
+/**
+ * The `@gullycore/sdk` range a scaffolded app installs from npm. It follows the SDK this CLI is built with
+ * (a test compares it to packages/sdk/package.json): it read "^0.5.0" until 0.8.4, a version that was never
+ * published under `@gullycore`, so `npm install` in a new app failed.
+ */
+export const SDK_REGISTRY_RANGE = "^0.7.1";
