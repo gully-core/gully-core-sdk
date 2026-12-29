@@ -148,7 +148,8 @@ export function judgeEndpoint(r: EndpointReport, chainId: number, recordedClock:
     return out;
   }
   /* Two reads a moment apart: a fast chain (Base) can move a few blocks in between. A parent chain's number is far away. */
-  const gap = r.contractNumber > r.rpcBlock ? r.contractNumber - r.rpcBlock : r.rpcBlock - r.contractNumber;
+  const head = r.rpcBlock ?? 0n;
+  const gap = r.contractNumber > head ? r.contractNumber - head : head - r.contractNumber;
   const same = gap <= CLOCK_READ_GAP;
   const observed = same ? "native" : "parent-l1";
   const detail = `contract NUMBER ${r.contractNumber}, eth_blockNumber ${r.rpcBlock}`;
