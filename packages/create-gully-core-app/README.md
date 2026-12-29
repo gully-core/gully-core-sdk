@@ -263,7 +263,7 @@ marker comment is gone, and `scaffold()` fails loudly if any marker survives.
 
 | Flag | Meaning |
 |---|---|
-| `--chain <name\|id>` | `base` / `8453`, `bnb` / `bsc` / `56`, `robinhood` / `4663`, `elysium` / `99901`, `anubis` / `6714`. Required. The list is the SDK address book's; `test/scaffold.test.ts` keeps the two in step. |
+| `--chain <name\|id>` | `base` / `8453`, `bnb` / `bsc` / `56`, `robinhood` / `4663`, `elysium` / `99901`, `anubis` / `6714`, `morion-testnet` / `7878787` (test network, nothing has value). Required. The list is the SDK address book's; `test/scaffold.test.ts` keeps the two in step. |
 | `--fee-wallet <address>` | Where the front end's swap fee is paid. Required when `--fee-bps > 0`. |
 | `--fee-bps <n>` | Fee in basis points of the swap **output**, `0..100`. Default `0`. |
 | `--features <set>` | `dex` (swap, pools, locks, airdrops), `launchpad` (launchpad, splits, locks, airdrops), `both` (everything), or a comma list of `swap,pools,launchpad,splits,locks,airdrops`. |

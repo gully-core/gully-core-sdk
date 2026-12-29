@@ -110,6 +110,7 @@ import { CHAIN_4663 } from "./generated/chain4663.js";
 import { CHAIN_6714 } from "./generated/chain6714.js";
 import { CHAIN_8453 } from "./generated/chain8453.js";
 import { CHAIN_99901 } from "./generated/chain99901.js";
+import { CHAIN_7878787 } from "./generated/chain7878787.js";
 import type { ContractBlockClock } from "../chains/clock.js";
 
 /**
@@ -760,6 +761,10 @@ const DEPLOYMENTS_TABLE = {
   /* Kinetiq Elysium (99901, Orbit L3 on HyperEVM, HYPE native). Gully Core release 3 (the public deployment record,
      broadcast 2026-11-09, every contract source-verified), chain facts read on chain 2026-11-09 (records/chain-99901.json). */
   99901: CHAIN_99901,
+  /* Morion Testnet (7878787, Orbit L3 on Arbitrum Sepolia). TEST NETWORK: isMainnet false, in no mainnet list and no
+     default. Gully Core release 3, broadcast 2026-12-22, every contract source-verified; code at every address and the
+     chain facts read on chain 2026-12-29 (records/chain-7878787.json). */
+  7878787: CHAIN_7878787,
 } as const;
 
 /**

@@ -5,10 +5,10 @@
    1. `pnpm pack` each package (workspace:* ranges become real versions) into .smoke/tarballs.
    2. A fresh project in .smoke/project installs the sdk, cli, create-app and create-hook tarballs and viem from the npm registry.
    3. Checks, all read-only (nothing is signed or sent):
-      - ESM import and CommonJS require of @gullycore/sdk resolve, with the five chains in the book;
+      - ESM import and CommonJS require of @gullycore/sdk resolve, with the six chains in the book (five mainnets, Morion Testnet);
       - the installed CLI's dependency on the SDK is a real version, not a workspace range;
       - a mainnet (Base, 8453 by default): every core contract in the book has code, the fee controller's
-        builderFee() is the published 0.30 %, and the quoter answers a quote (or, where no pool exists yet,
+        builderFee() is the rate the owner set for the date (0.125 % before 2027-03-01, then 0.30 %), and the quoter answers a quote (or, where no pool exists yet,
         refuses it on chain with a revert, which proves the contract and RPC path);
       - `gullycore chain list --json` and `gullycore --version` from the installed bin;
       - `cli --version` (the bin `npx @gullycore/cli` runs);
@@ -58,7 +58,7 @@ const d = require("@gullycore/sdk/deployments");
 process.stdout.write(JSON.stringify({ ids: sdk.GULLYCORE_CHAIN_IDS, same: d.GULLYCORE_DEPLOYMENTS === sdk.GULLYCORE_DEPLOYMENTS, vault: sdk.requireDeployment(8453).vault }));`);
 try {
   const r = JSON.parse(run("node", ["cjs.cjs"], project, { capture: true }));
-  check("require('@gullycore/sdk') (CommonJS)", [...r.ids].map(Number).sort((a, b) => a - b).join() === "56,4663,6714,8453,99901" && /^0x[0-9a-fA-F]{40}$/.test(r.vault), `chains ${r.ids.join(",")}`);
+  check("require('@gullycore/sdk') (CommonJS)", [...r.ids].map(Number).sort((a, b) => a - b).join() === "56,4663,6714,8453,99901,7878787" && /^0x[0-9a-fA-F]{40}$/.test(r.vault), `chains ${r.ids.join(",")}`);
 } catch (e) { check("require('@gullycore/sdk') (CommonJS)", false, String(e.stderr || e.message).slice(0, 300)); }
 
 /* CLI bin */
@@ -68,7 +68,7 @@ try { const v = run(bin("cli"), ["--version"], project, { capture: true }).trim(
 try {
   const out = JSON.parse(run(bin("gullycore"), ["chain", "list", "--json"], project, { capture: true }));
   const rows = out.result?.chains ?? [];
-  check("gullycore chain list --json", rows.filter((c) => c.deployed).length === 5, `${rows.length} rows, ${rows.filter((c) => c.deployed).length} deployed`);
+  check("gullycore chain list --json", rows.filter((c) => c.deployed).length === 6 && rows.find((c) => c.chainId === 7878787)?.network === "testnet", `${rows.length} rows, ${rows.filter((c) => c.deployed).length} deployed`);
 } catch (e) { check("gullycore chain list --json", false, String(e.stderr || e.message).slice(0, 300)); }
 
 /* ESM: quotes */
@@ -104,10 +104,13 @@ process.stdout.write(JSON.stringify(out, (_, v) => (typeof v === "bigint" ? Stri
 `);
 try {
   const r = JSON.parse(run("node", ["quote.mjs"], project, { capture: true }));
-  check("import '@gullycore/sdk' (ESM), five chains", [...r.ids].length === 5, r.ids.join(","));
+  check("import '@gullycore/sdk' (ESM), six chains", [...r.ids].length === 6, r.ids.join(","));
   const m = r.mainnet;
   check(`mainnet ${m.id}: code at every core contract`, Object.values(m.code).every((v) => v !== false), JSON.stringify(m.code));
-  check(`mainnet ${m.id}: builderFee() == 3000 pips (0.30 %)`, m.builderFee === 3000, `builderFee ${m.builderFee} pips`);
+  /* Founding rate (owner, 2026-12-08): 1250 pips for pools created before 2027-03-01 00:00 UTC, 3000 from then. Read 1250 on Base,
+     BNB Chain and Robinhood Chain on 2026-12-29. */
+  const wantFee = Date.now() < Date.UTC(2027, 2, 1) ? 1250 : 3000;
+  check(`mainnet ${m.id}: builderFee() == ${wantFee} pips`, m.builderFee === wantFee, `builderFee ${m.builderFee} pips`);
   check(`mainnet ${m.id}: quoter reached on chain (block ${m.block})`, m.quote.answered || /revert|PoolNotInitialized|execution reverted/i.test(m.quote.revert), m.quote.answered ? `out ${m.quote.amountOut}` : `no pool yet: ${m.quote.revert}`);
 } catch (e) { check("ESM quotes", false, String(e.stderr || e.message).slice(0, 600)); }
 

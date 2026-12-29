@@ -250,7 +250,7 @@ export async function runPoolCreate(argv: readonly string[]): Promise<number> {
     ["Hook", hookFlag ?? "none"],
     ["Permanent", "the pair, the fee setting and the hook are the pool's identity and cannot change"],
   ]);
-  if (newPoolFee !== null && newPoolFee !== ruleFee) out.line(ui.muted("The flat 0.30% for outside builders starts when fee controller V5 is live on this chain: gullycore fees shows what it charges today."));
+  if (newPoolFee !== null && newPoolFee !== ruleFee) out.line(ui.muted("The standard rate for outside builders is 0.30%. This chain sets another rate for new pools today, shown above."));
 
   const tx = { chainId: ctx.chainId, from: signer.address, to: positionManager, data: call, value: 0n };
   const confirm = { prompting: !yes && !out.json && canPrompt(), yes, what: "This opens the pool at this price. Its first price cannot be set again.", expected: `${token0.symbol}/${token1.symbol}` };

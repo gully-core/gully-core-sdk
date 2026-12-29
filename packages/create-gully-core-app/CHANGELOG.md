@@ -3,6 +3,7 @@
 ## 0.6.4 (2026-12-25)
 
 - The templates install `@gullycore/sdk` ^0.7.1 and `@gullycore/widgets` ^0.5.1: routed swaps through RouterHouse's fill router v2 work in new projects.
+- `--chain morion-testnet` (7878787) builds an app on the test network, where ETH and tokens have no value.
 
 ## 0.6.3 (2026-12-22)
 

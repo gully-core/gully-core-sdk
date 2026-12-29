@@ -93,6 +93,9 @@ export interface EndpointReport {
   readonly error: string | null;
 }
 
+/** Blocks a chain may move between the two reads of the contract-clock check. */
+const CLOCK_READ_GAP = 5n;
+
 /** Hides credentials in a URL path or query (keyed provider URLs embed them). */
 export function redactUrl(url: string): string {
   try {
@@ -144,7 +147,10 @@ export function judgeEndpoint(r: EndpointReport, chainId: number, recordedClock:
     out.push({ group: "clock", status: "warn", label, detail: "refused the contract-clock probe (creation eth_call); block-number maths cannot be checked here" });
     return out;
   }
-  const same = r.contractNumber === r.rpcBlock;
+  /* Two reads a moment apart: a fast chain (Base) can move a few blocks in between. A parent chain's number is far away. */
+  const head = r.rpcBlock ?? 0n;
+  const gap = r.contractNumber > head ? r.contractNumber - head : head - r.contractNumber;
+  const same = gap <= CLOCK_READ_GAP;
   const observed = same ? "native" : "parent-l1";
   const detail = `contract NUMBER ${r.contractNumber}, eth_blockNumber ${r.rpcBlock}`;
   if (recordedClock === null) {

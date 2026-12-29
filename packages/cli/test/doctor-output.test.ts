@@ -28,6 +28,9 @@ describe("doctor: contract clock", () => {
     expect(checks.find((c) => c.group === "clock")?.status).toBe("ok");
   });
 
+  it("a block that arrives between the two reads is not a clock fault", () => {
+    for (const n of [99n, 101n]) expect(judgeEndpoint({ ...base, chainId: 8453, contractNumber: n }, 8453, "native").find((c) => c.group === "clock")?.status).toBe("ok");
+  });
   it("fails a native chain whose NUMBER differs, and flags a timestamp skew", () => {
     const checks = judgeEndpoint({ ...base, chainId: 8453, contractNumber: 90n, contractTimestamp: 1_300n }, 8453, "native");
     expect(checks.filter((c) => c.status === "fail")).toHaveLength(1);

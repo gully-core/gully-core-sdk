@@ -25,7 +25,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { fillRouterV2Of, KIT, routerhouseRecord, TOP_LEVEL } from "./generate-deployments.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const CHAIN_IDS = [6714, 4663, 8453, 56, 99901];
+export const CHAIN_IDS = [6714, 4663, 8453, 56, 99901, 7878787];
+/* Test networks the Router API does not serve. The check asks the API, so a chain it starts to serve fails here until it leaves this list. */
+export const NO_ROUTER_API = [7878787];
 export const SOLANA_CLUSTERS = ["devnet"];
 const DEFAULT_DEPLOYMENTS = "https://raw.githubusercontent.com/gully-core/gully-core/main/deployments";
 const DEFAULT_MANIFEST = "https://gullycore.xyz/manifest.json";
@@ -99,6 +101,11 @@ export async function syncCheck({ deployments = process.env.GULLYCORE_DEPLOYMENT
     /* The fill router the live Router API names must be one of the book's two (2026-12-23: the API had moved to
        RouterHouse v2, the book knew only v1, and every swap at another venue was refused). */
     const rhWant = fillRouterV2Of(routerhouseRecord(id), id);
+    if (NO_ROUTER_API.includes(id)) {
+      const res = await fetch(`${routerApi}/v1/chains/${id}/sources`, { headers: { "user-agent": "gullycore-sdk-sync/1" } });
+      row(id, "the Router API does not serve this test network", res.status === 404 ? [] : [`HTTP ${res.status}: if it serves the chain now, take ${id} out of NO_ROUTER_API`]);
+      continue;
+    }
     const live = (await readJson(`${routerApi}/v1/chains/${id}/sources`)).data?.routers?.fillRouter ?? null;
     const known = [b?.fillRouter, b?.fillRouterV2].filter(Boolean).map((a) => a.toLowerCase());
     row(id, "live Router API's fill router is in the built address book", [
