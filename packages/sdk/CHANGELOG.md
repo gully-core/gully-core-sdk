@@ -5,7 +5,7 @@ versions were never published.
 
 ## 0.7.1 (2026-12-25)
 
-- **Swaps at other venues work again on Base, BNB Chain, Robinhood Chain and Kinetiq Elysium.** Since 2026-12-15 the Router API
+- **Swaps at other venues work again on Base, BNB Chain and Robinhood Chain.** (On Kinetiq Elysium they are paused: pools of Gully Core only.) Since 2026-12-15 the Router API
   fills through RouterHouse's `GullyCoreFillRouterV2`; 0.7.0 and earlier know only v1 and refuse its transactions
   (`UNTRUSTED_RESPONSE`). The address book has a new field, `fillRouterV2` (from RouterHouse's deployment record), and
   `GullyCoreRouterClient` and `verifySwapCalldata` accept v2's `fill` with the same checks as v1, plus: no app fee.
