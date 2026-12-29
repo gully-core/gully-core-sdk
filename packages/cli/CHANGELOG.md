@@ -9,6 +9,7 @@
 - **Fixed: `gullycore app` wrote `@gullycore/sdk` `^0.5.0` into a new project**, a version that is not on npm under this scope, so `npm install` failed outside a checkout. It now writes the SDK this CLI is built with (`^0.7.1`).
 - Depends on `@gullycore/sdk` 0.7.1 (routed swaps through RouterHouse's fill router v2).
 - `gullycore pool create` no longer says a chain with another fee rate is waiting for fee controller V5: Base, BNB Chain and Robinhood Chain charge 0.125% on new pools today.
+- `gullycore doctor` no longer fails on Base when a new block arrives between its two reads.
 - `gullycore chain list` shows Morion Testnet (7878787), marked as a testnet. `--chain morion-testnet` works; its ETH and tokens have no value.
 - README: vaults are not open yet, so they are listed under Coming soon.
 
