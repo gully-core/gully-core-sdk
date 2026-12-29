@@ -691,7 +691,7 @@ Tests cover fee attribution (validation, rounding parity with `BipsLibrary.calcu
 
 ### Executed against a real deployment
 
-The `SwapWidget` is the swap box on <https://app.gullycore.xyz>, which trades against the deployed contracts on HyperEVM, BNB Chain, Robinhood Chain and Base through the Gully Core router. This package's own unit suites assert every encoding by decoding it back, which proves the encoder agrees with itself and nothing more: they do not execute against a chain.
+The `SwapWidget` is the swap box on <https://app.gullycore.xyz>, which trades against the deployed contracts on BNB Chain, Robinhood Chain and Base through the Gully Core router. This package's own unit suites assert every encoding by decoding it back, which proves the encoder agrees with itself and nothing more: they do not execute against a chain.
 
 ---
 

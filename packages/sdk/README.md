@@ -249,7 +249,7 @@ It also carries the modules the rest of the product is built from, and they are 
 | `router/` | Typed client for the routing API, and `verifySwapCalldata`, which decodes the calldata the API returns and refuses anything but the swap you asked for. Check every router transaction with it before it is signed |
 | `api/` | Every public read of the Gully Core API by name: tokens, pools, trades, candles, launches, locks, splits, airdrops, revenue, stock prices. Answers come back as the API sent them, with where they came from |
 
-| `orders/` | Limit orders (`GullyCoreRangeOrders`) and DCA plans (`GullyCoreDCA`): build, read and cancel |
+| `orders/` | Limit orders (`GullyCoreRangeOrders`) and DCA plans (`GullyCoreDCA`): build, read and cancel. Not released yet |
 | `vaults/` | Managed vaults (`GullyCoreVaultFactory` and its vaults): create, deposit, withdraw, read. Not open yet: no vault exists on any chain |
 | `rewards/` | Liquidity rewards (`GullyCoreLiquidityRewardsHook`): fund a stream, read and claim earnings |
 | `stocks/` | Tokenized stocks: the market session, and each token's on-chain price beside its market price |
