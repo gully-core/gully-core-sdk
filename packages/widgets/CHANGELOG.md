@@ -1,5 +1,9 @@
 # Changelog — `@gullycore/widgets` (was `@gullylabs/core-widgets`)
 
+## Unreleased
+
+- The lock badge and `<gully-buys>` show the Gully Core icon with a plain link to gullycore.xyz. No tracking.
+
 ## 0.5.1 (2026-12-25)
 
 - **Routed fills through RouterHouse's fill router v2.** `RouterEndpointConfig` takes `fillRouterV2` (the address book's

@@ -1073,6 +1073,9 @@ input.gullycore-big-input--out { text-overflow: ellipsis; }
    ============================================================================ */
 .gullycore-brand { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 11px; color: var(--gullycore-text-muted); }
 .gullycore-brand__mark { flex: 0 0 auto; width: 24px; height: auto; margin: 4px; display: block; }
+.gullycore-brand__home { position: relative; display: inline-flex; align-items: center; color: inherit; font-weight: 600; text-decoration: none; }
+.gullycore-brand__home:hover { text-decoration: underline; }
+.gullycore-brand__home::after { content: ""; position: absolute; inset: -6px 0; }
 .gullycore-brand__spacer { flex: 1; }
 
 
