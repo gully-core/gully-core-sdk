@@ -39,6 +39,9 @@ import { WIDGET_CSS } from "../styles/css.js";
  *  on gullycore.xyz and docs.gullycore.xyz (checked 2026-12-20); the older kit path under /kit/ answered 404. */
 export const CORE_MARK_PATH = "/brand/02-icon/gully-core-icon-orange.svg";
 
+/** Where the mark links, and where the mark comes from when the tag has no `site`. */
+export const CORE_HOME = "https://gullycore.xyz";
+
 export const LOCK_BADGE_TAG = "gullycore-lock-badge";
 
 /* Gully Core chrome in the brand kit's colours and type: on dark grounds Gully Core emerald
@@ -282,20 +285,25 @@ export class GullyCoreLockBadgeElement extends ElementBase {
     }
     const brand = document.createElement("p");
     brand.className = "gullycore-brand";
-    const site = this.getAttribute("site");
-    if (site !== null && site.trim() !== "") {
-      /* The Gully Core icon (brand kit, 02-icon/gully-core-icon-orange.svg), as shipped, from the Gully Core site:
-         never redrawn, 24 px. It carries its own orange ground, so one file reads on a dark and a light host.
-         The width and height attributes are the file's viewBox and only reserve the shape; the CSS decides how
-         big it draws. */
-      const mark = document.createElement("img");
-      mark.className = "gullycore-brand__mark";
-      mark.src = `${site.trim().replace(/\/+$/, "")}${CORE_MARK_PATH}`;
-      mark.width = 220;
-      mark.height = 220;
-      mark.alt = "Gully Core";
-      brand.appendChild(mark);
-    }
+    const site = this.getAttribute("site")?.trim().replace(/\/+$/, "") || CORE_HOME;
+    const home = document.createElement("a");
+    home.className = "gullycore-brand__home";
+    home.href = `${CORE_HOME}/`;
+    home.target = "_blank";
+    home.rel = "nofollow noopener noreferrer";
+    /* The Gully Core icon (brand kit, 02-icon/gully-core-icon-orange.svg), as shipped, from the Gully Core site:
+       never redrawn, 24 px. It carries its own orange ground, so one file reads on a dark and a light host.
+       The width and height attributes are the file's viewBox and only reserve the shape; the CSS decides how
+       big it draws. */
+    const mark = document.createElement("img");
+    mark.className = "gullycore-brand__mark";
+    mark.src = `${site}${CORE_MARK_PATH}`;
+    mark.width = 220;
+    mark.height = 220;
+    mark.alt = "";
+    mark.referrerPolicy = "no-referrer";
+    home.append(mark, "Gully Core");
+    brand.appendChild(home);
     const src = document.createElement("span");
     src.textContent = "Live from the chain";
     brand.appendChild(src);

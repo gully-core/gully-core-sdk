@@ -145,8 +145,9 @@ export const BUYS_CSS = `
 .gb-msg { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--fg-2); background: var(--surface); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .gb-msg[data-tone="error"] { border-color: color-mix(in srgb, var(--sell) 40%, var(--line)); }
 .gb-retry { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
-.gb-brand { display: inline-flex; align-items: center; gap: 6px; }
-.gb-brand img { width: 16px; height: 16px; border-radius: 4px; }
+.gb-foot .gb-brand { position: relative; display: inline-flex; align-items: center; gap: 6px; color: var(--fg-2); }
+.gb-brand::after { content: ""; position: absolute; inset: -12px 0; }
+.gb-brand img { width: 20px; height: 20px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   .gb-row, .gb-chip, .gb-toast, .gb-live i { animation: none !important; }
@@ -370,8 +371,16 @@ export class GullyBuysElement extends ElementBase {
 
   #foot(s: BuysState, a: BuysAttributes): HTMLElement {
     const f = el("div", "gb-foot");
-    const brand = el("span", "gb-brand");
-    brand.appendChild(document.createTextNode("Live from Gully Core"));
+    /* The link back: the kit icon as the Gully Core site serves it, and a plain address. No id, no referrer. */
+    const brand = link("https://gullycore.xyz/", "", "gb-brand");
+    brand.rel = "nofollow noopener noreferrer";
+    const mark = document.createElement("img");
+    mark.src = "https://gullycore.xyz/brand/02-icon/gully-core-icon-orange.svg";
+    mark.alt = "";
+    mark.width = 20;
+    mark.height = 20;
+    mark.referrerPolicy = "no-referrer";
+    brand.append(mark, "Live from Gully Core");
     f.appendChild(brand);
     if (s.priceNote !== "") f.appendChild(el("span", undefined, s.priceNote));
     f.appendChild(el("span", "sp"));
