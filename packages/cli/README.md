@@ -59,7 +59,7 @@ gullycore chain list                                  # where Gully Core runs
 gullycore doctor --chain base                # RPCs, contract clock, address book, USD source
 gullycore swap quote --in ETH --out 0x3De9Cbf8E013897c4CAc6C0dc523abf965372358 --amount 0.001 --chain base
 gullycore pool list --chain base --json
-gullycore fees --chain base                  # the flat 0.30% rule beside what the chain charges
+gullycore fees --chain base                  # the 0.30% standard rate beside what the chain charges today
 gullycore launch --chain base                # step-by-step launch, priced by its opening market cap
 gullycore site create --chain base           # a hosted Launchpad, DEX, or both
 ```
@@ -170,7 +170,7 @@ Every amount is a decimal string of base units. Fields are only ever added withi
 
 Addresses come from `@gullycore/sdk`'s address book, and `gullycore chain list` shows exactly what it
 holds: Anubis (6714), Robinhood Chain (4663), Base (8453), BNB Chain (56) and
-Kinetiq Elysium (99901). HyperEVM (999) is planned and says "no deployment yet". Anubis's gasDAI pays for gas only, so native value is
+Kinetiq Elysium (99901), plus the test network Morion Testnet (7878787, `morion-testnet`), where nothing has value. HyperEVM (999) is planned and says "no deployment yet". Anubis's gasDAI pays for gas only, so native value is
 refused there and `launch` quotes in its ERC-20 DAI by default. No address is ever made up. `--network` is the same flag as
 `--chain`; `anubis`, `robinhood`, `base`, `bnb`, `elysium` or a chain id all work, and
 `gullycore config set network <chain>` sets a default.

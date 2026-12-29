@@ -42,7 +42,7 @@ const ADDRESS_KEYS = ["singleton", "l2Singleton", "proxyFactory", "multiSend", "
 
 describe("SAFE_CONTRACTS", () => {
   it("covers the chains whose canonical deployment was read, and every Gully Core chain", () => {
-    expect([...SAFE_CONTRACT_CHAIN_IDS].sort((a, b) => a - b)).toEqual([56, 999, 4663, 6714, 8453, 84532, 99901, 11155111]);
+    expect([...SAFE_CONTRACT_CHAIN_IDS].sort((a, b) => a - b)).toEqual([56, 999, 4663, 6714, 8453, 84532, 99901, 7878787, 11155111]);
     const book: Readonly<Record<number, GullyCoreDeployment>> = GULLYCORE_DEPLOYMENTS;
     for (const chainId of GULLYCORE_CHAIN_IDS as readonly number[]) {
       expect(safeContractsFor(chainId), `chain ${chainId}`).toBeDefined();

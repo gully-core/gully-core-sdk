@@ -144,6 +144,9 @@ export const SAFE_CONTRACTS: Readonly<Record<number, SafeContracts>> = {
   6714: CANONICAL_1_4_1,
   /* BNB Smart Chain (56): all nine read with code on 2026-10-10, both singletons `VERSION() == "1.4.1"`. */
   56: CANONICAL_1_4_1,
+  /* Morion Testnet (7878787): all nine read with code on 2026-12-29 (rpc.railhaus.xyz/open/evm/7878787, block 4,777; sizes as
+     the Base Sepolia note below). The test governance Safe answers VERSION() 1.4.1 and points at this SafeL2. */
+  7878787: CANONICAL_1_4_1,
   999: CANONICAL_1_4_1,
   4663: CANONICAL_1_4_1,
   8453: CANONICAL_1_4_1,

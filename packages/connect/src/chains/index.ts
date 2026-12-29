@@ -111,7 +111,8 @@ export const GULLYCORE_MAINNET_CHAINS = [
 /**
  * Gully Core target chains that are testnets.
  *
- * Empty: Gully Core has no testnet deployment. See the header of this file for the
+ * Empty: no switcher or default config offers a testnet. Morion Testnet (7878787) has a Gully Core deployment
+ * (`@gullycore/sdk`); add it to `chains` by hand to use it. See the header of this file for the
  * testnets that are unlisted and why their definitions were kept.
  */
 export const GULLYCORE_TESTNET_CHAINS = [] as const satisfies readonly Chain[]

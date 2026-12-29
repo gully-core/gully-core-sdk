@@ -70,11 +70,12 @@ describe("gullycore chain", () => {
   it("list: only the book's chains are deployed; every target is listed and none is invented", () => {
     const rows = chainRows();
     expect(rows.map((r) => r.chainId).slice(0, 6)).toEqual([6714, 4663, 8453, 56, 99901, 999]);
-    expect(rows.filter((r) => r.deployed).map((r) => r.chainId)).toEqual([6714, 4663, 8453, 56, 99901]);
+    expect(rows.filter((r) => r.deployed).map((r) => r.chainId)).toEqual([6714, 4663, 8453, 56, 99901, 7878787]);
     expect(rows.find((r) => r.chainId === 6714)?.network).toBe("mainnet");
     expect(rows.find((r) => r.chainId === 999)?.status).toBe("no deployment yet");
-    /* Morion is announced, not live: one row, "Soon", never deployed. The retired testnet is in no list. */
-    expect(rows.find((r) => r.chainId === 7878787)).toMatchObject({ name: "Morion Testnet", network: "testnet", deployed: false, status: "Soon" });
+    /* Morion Testnet is in the book and always marked as a testnet. The retired testnet is in no list. */
+    expect(rows.find((r) => r.chainId === 7878787)).toMatchObject({ name: "Morion Testnet", network: "testnet", deployed: true, status: "deployed" });
+    expect(resolveChain({ chain: "morion-testnet", env: {} })).toMatchObject({ chainId: 7878787, isMainnet: false });
     expect(CHAIN_TARGETS).not.toContain(485590);
     expect(Object.keys(CHAIN_SOON)).not.toContain("485590");
     expect(rows.find((r) => r.chainId === 6714)?.note).toMatch(/gasDAI/);

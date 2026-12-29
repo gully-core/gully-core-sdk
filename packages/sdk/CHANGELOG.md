@@ -9,6 +9,9 @@ versions were never published.
   fills through RouterHouse's `GullyCoreFillRouterV2`; 0.7.0 and earlier know only v1 and refuse its transactions
   (`UNTRUSTED_RESPONSE`). The address book has a new field, `fillRouterV2` (from RouterHouse's deployment record), and
   `GullyCoreRouterClient` and `verifySwapCalldata` accept v2's `fill` with the same checks as v1, plus: no app fee.
+- **Morion Testnet (7878787)** is in the address book, as a test network (`isMainnet: false`): `requireDeployment(7878787)`.
+  `GULLYCORE_CHAIN_IDS` now holds it too; use `GULLYCORE_MAINNET_CHAIN_IDS` where a testnet must not appear.
+- README: the fee for outside builders says 0.125% on Base, BNB Chain and Robinhood Chain, as those chains charge today.
 - README: the keyless RPC example uses Railhaus's public path, `https://rpc.railhaus.xyz/open/evm/<chain id>`.
 - README: managed vaults are not open yet, so they are listed under Coming soon.
 

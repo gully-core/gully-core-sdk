@@ -642,6 +642,19 @@ export const CHAIN_RPCS = {
    * the nodes serve no block older than roughly head-100_000, so identity here rests
    * on the live cross-check.
    */
+  /**
+   * Morion Testnet (7878787), an Orbit L3 on Arbitrum Sepolia, TEST NETWORK: its ETH has no value. ONE endpoint,
+   * Railhaus's open one (25 requests a second per visitor). Read 2026-12-29: eth_chainId 0x783883, and a TSTORE + TLOAD
+   * eth_call returned 1. In SINGLE_ENDPOINT_CHAINS: supply a node through `GULLYCORE_RPC_7878787` for redundancy.
+   */
+  morionTestnet: {
+    chainId: 7878787,
+    name: 'Morion Testnet',
+    supportsEip1153: true,
+    endpoints: [
+      { url: 'https://rpc.railhaus.xyz/open/evm/7878787', latencyMs: 329, eip1153: true },
+    ],
+  },
   /* Base Sepolia (84532): Gully Core's testnet from 2026-10-15 (Ethereum Sepolia reprices contract creation
      ~7.6x and caps a transaction at ~16.7 M gas). Probed 2026-10-15 by scripts/probe-rpcs.mjs: genesis
      0x0dcc9e08…34e4 on publicnode, thirdweb and nodies; the other two by the cross-check (sepolia.base.org prunes
@@ -719,7 +732,7 @@ export type ChainKey = keyof typeof CHAIN_RPCS
  * unreachable to us whenever that one host is. Treat a self-hosted or paid node via
  * `GULLYCORE_RPC_6714` as a REQUIREMENT there, not an optimisation.
  */
-export const SINGLE_ENDPOINT_CHAINS: readonly ChainKey[] = ['anubis', 'elysium']
+export const SINGLE_ENDPOINT_CHAINS: readonly ChainKey[] = ['anubis', 'elysium', 'morionTestnet']
 
 /**
  * Chains carrying FEWER than the five-endpoint target.
@@ -747,6 +760,8 @@ export const THIN_ENDPOINT_CHAINS: readonly ChainKey[] = [
   'sepolia',
   // One endpoint (Kinetiq's own), 2026-11-09: also in SINGLE_ENDPOINT_CHAINS.
   'elysium',
+  // Test network, one endpoint, 2026-12-29: also in SINGLE_ENDPOINT_CHAINS.
+  'morionTestnet',
 ]
 
 /** The number of public endpoints this file aims to carry per chain. */

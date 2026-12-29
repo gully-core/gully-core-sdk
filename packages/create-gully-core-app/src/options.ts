@@ -27,6 +27,8 @@ export const SUPPORTED_CHAINS: ReadonlyMap<number, string> = new Map<number, str
   [4663, "Robinhood Chain"],
   [99901, "Kinetiq Elysium"],
   [6714, "Anubis Network"],
+  /* Test network: nothing on it has value. */
+  [7878787, "Morion Testnet"],
 ]);
 
 /**
@@ -44,6 +46,7 @@ export const UNDEPLOYED_CHAINS: ReadonlyMap<number, string> = new Map<number, st
 
 /** Chain aliases accepted on the command line, so `--chain base` works. */
 const CHAIN_ALIASES: ReadonlyMap<string, number> = new Map([
+  ["7878787", 7878787],
   ["elysium", 99901],
   ["kinetiq", 99901],
   ["99901", 99901],
