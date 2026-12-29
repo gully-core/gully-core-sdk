@@ -29,8 +29,11 @@ gullycore launch --chain base        # step by step, nothing sent until you sign
 - Launch a coin
 - Open a hosted Launchpad or DEX site
 - Lock tokens and positions
-- Vaults
 - Scaffold an app or a hook
+
+### Coming soon
+
+- Vaults
 
 Docs: [docs.gullycore.xyz/cli](https://docs.gullycore.xyz/cli/)
 
@@ -67,7 +70,7 @@ gullycore site create --chain base           # a hosted Launchpad, DEX, or both
 | `gullycore pool list \| info \| create` | pools on a chain (API, or `--from-chain` logs), one pool in full, a new CL or Bin pool |
 | `gullycore liquidity add \| remove` | a CL position (`--range-pct`, `--full-range`, ticks) or a Bin spread, with slippage bounds |
 | `gullycore launch` | a launch-kit launch: opening market cap, protection, creator tax, listing, review, sign |
-| `gullycore vault list \| info \| pools \| create \| deposit \| withdraw \| harvest \| rebalance` | managed vaults: read the factory's vaults and the pools that can host one, make one on a CL pool with a price oracle (you become curator; the settings are fixed for good), deposit with exact approvals, withdraw pro rata, and send the two upkeep calls anyone may send |
+| `gullycore vault list \| info \| pools \| create \| deposit \| withdraw \| harvest \| rebalance` | managed vaults: read the factory's vaults and the pools that can host one, make one on a CL pool with a price oracle (you become curator; the settings are fixed for good), deposit with exact approvals, withdraw pro rata, and send the two upkeep calls anyone may send. Not open yet: no vault exists on any chain |
 | `gullycore router venues | quote | swap` | the venues the Router API fills through and the fee on each: no Gully fee on Gully Core pools, the fill router's 0.15% at any other venue; a routed quote; a routed swap (simulated, nothing sent until you sign) |
 | `gullycore stocks list | quote | venues | swap` | tokenised stocks: the price per share against a fair price, the check's verdict, the fee and the venues. Quote only on every mainnet; `swap` builds a transaction only on a test network (none today) |
 | `gullycore oracle feeds | read | pool` | prices read from the chain: the Cairn feeds on Kinetiq Elysium (beta, signers run by Gully Labs; a stale or paused feed is reported as that, never as a price) and a pool's average price from its price oracle hook |

@@ -33,11 +33,11 @@ console.log(applySlippage(result[0], 50)) // minimum out at 0.5 %
 - Launch a coin on a locked pool
 - Create a Launchpad or DEX on the shared core
 - Lock tokens and positions
-- Managed vaults
 - Address book for Base, BNB Chain, Robinhood Chain, Kinetiq Elysium and Anubis
 
 ### Coming soon
 
+- Managed vaults
 - Solana
 - HyperEVM
 
@@ -247,7 +247,7 @@ It also carries the modules the rest of the product is built from, and they are 
 | `api/` | Every public read of the Gully Core API by name: tokens, pools, trades, candles, launches, locks, splits, airdrops, revenue, stock prices. Answers come back as the API sent them, with where they came from |
 
 | `orders/` | Limit orders (`GullyCoreRangeOrders`) and DCA plans (`GullyCoreDCA`): build, read and cancel |
-| `vaults/` | Managed vaults (`GullyCoreVaultFactory` and its vaults): create, deposit, withdraw, read |
+| `vaults/` | Managed vaults (`GullyCoreVaultFactory` and its vaults): create, deposit, withdraw, read. Not open yet: no vault exists on any chain |
 | `rewards/` | Liquidity rewards (`GullyCoreLiquidityRewardsHook`): fund a stream, read and claim earnings |
 | `stocks/` | Tokenized stocks: the market session, and each token's on-chain price beside its market price |
 

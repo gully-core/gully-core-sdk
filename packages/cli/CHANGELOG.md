@@ -9,6 +9,7 @@
 - **Fixed: `gullycore app` wrote `@gullycore/sdk` `^0.5.0` into a new project**, a version that is not on npm under this scope, so `npm install` failed outside a checkout. It now writes the SDK this CLI is built with (`^0.7.1`).
 - Depends on `@gullycore/sdk` 0.7.1 (routed swaps through RouterHouse's fill router v2).
 - `gullycore chain list` shows Morion Testnet (7878787) as "Soon". Nothing can be read from or sent to it until it has a deployment record.
+- README: vaults are not open yet, so they are listed under Coming soon.
 
 ## 0.8.3 (2026-12-22)
 

@@ -3,7 +3,7 @@
 ## 0.3.0 (2026-12-22)
 
 - The connect button shows a wallet line icon.
-- Depends on `@gullycore/sdk` 0.7.0 (0.2.3 pinned 0.6.1, so an app on the latest SDK carried two copies).
+- Depends on `@gullycore/sdk` 0.7.1 (0.2.3 pinned 0.6.1, so an app on the latest SDK carried two copies).
 - `createGullyCoreConfig({ pollingInterval })`: head polling defaults to 20 s (viem's 4 s default ran into RPC rate limits
   with a few tabs open).
 

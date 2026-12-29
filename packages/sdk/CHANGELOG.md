@@ -10,6 +10,7 @@ versions were never published.
   (`UNTRUSTED_RESPONSE`). The address book has a new field, `fillRouterV2` (from RouterHouse's deployment record), and
   `GullyCoreRouterClient` and `verifySwapCalldata` accept v2's `fill` with the same checks as v1, plus: no app fee.
 - README: the keyless RPC example uses Railhaus's public path, `https://rpc.railhaus.xyz/open/evm/<chain id>`.
+- README: managed vaults are not open yet, so they are listed under Coming soon.
 
 ## 0.7.0 (2026-12-22)
 

@@ -40,7 +40,7 @@ the PancakeSwap Infinity core (forked). MIT licensed.
 
 | Package | What it is | npm |
 |---|---|---|
-| [`@gullycore/sdk`](packages/sdk) | The address book for every Gully Core chain, pool keys and ids, hook permission bitmaps, typed events, quotes, launches, locks, vaults, orders and the Router API client. ESM and CommonJS, with types. Only dependency: `viem`. | `npm i @gullycore/sdk viem` |
+| [`@gullycore/sdk`](packages/sdk) | The address book for every Gully Core chain, pool keys and ids, hook permission bitmaps, typed events, quotes, launches, locks, orders and the Router API client. ESM and CommonJS, with types. Only dependency: `viem`. | `npm i @gullycore/sdk viem` |
 | [`@gullycore/cli`](packages/cli) | The `gullycore` command: swap, pools, liquidity, launches, locks, fees and chains from a terminal. Every send is simulated first; it signs only with an encrypted keystore or a hardware wallet. | `npm i -g @gullycore/cli` |
 | [`@gullycore/create-app`](packages/create-gully-core-app) | The app template: scaffold a DEX, a Launchpad or both on Gully Core. | `npm create @gullycore/app@latest my-app` |
 | [`@gullycore/create-hook`](packages/create-gully-core-hook) | The hook starter: a Foundry project with a hook contract, a test and a deploy script. | `npm create @gullycore/hook@latest my-hook` |
