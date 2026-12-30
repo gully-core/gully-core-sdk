@@ -532,7 +532,7 @@ if (!r.ok) r.diagnostics;               // [{ sourceId: "GULLYCORE_INFINITY_CL",
 
 ## Cairn price feeds (Kinetiq Elysium)
 
-`@gullycore/sdk/cairn` (from 0.5.0) has the address book and fail-closed reads for **Cairn** (Gully Oracle) on
+`@gullycore/sdk/cairn` (from 0.5.0) has the address book and fail-closed reads for **Cairn** on
 Kinetiq Elysium 99901: 4 crypto feeds (ETH, BTC, USDC, HYPE / USD) and 12 stock feeds. Mainnet only; reading is free.
 
 > **Beta, signers run by Gully Labs.** Every signer is run by Gully Labs today. Stock feeds are **perp-implied**: the price at which the stock's perpetual trades on

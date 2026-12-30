@@ -8,7 +8,7 @@
 
    It also checks the built address book (dist/) against the records, field by field, so a stale build fails too.
 
-   Cairn (Gully Oracle) on Kinetiq Elysium 99901: the built @gullycore/sdk/cairn book == the live public feed list,
+   Cairn on Kinetiq Elysium 99901: the built @gullycore/sdk/cairn book == the live public feed list,
    and, when GULLY_OPS_GENERATED is set (gully-ops is private), records/gully-oracle-*-99901.json == the gully-ops records.
 
    node scripts/sync-check.mjs [--json]

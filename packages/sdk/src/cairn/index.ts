@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 /**
- * `@gullycore/sdk/cairn`: Cairn (Gully Oracle) price feeds on Kinetiq Elysium 99901 (mainnet only).
+ * `@gullycore/sdk/cairn`: Cairn price feeds on Kinetiq Elysium 99901 (mainnet only).
  * The address book (4 crypto feeds, 12 perp-implied stock feeds, council, batcher, fee contracts) and fail-closed reads.
  *
  *   import { readFeed, listFeeds } from "@gullycore/sdk/cairn";
