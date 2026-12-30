@@ -151,6 +151,9 @@ if (existsSync(join(app, "package.json"))) {
   writeFileSync(join(app, "package.json"), JSON.stringify(appPkg, null, 2));
   try { run("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error"], app, { capture: true }); check("scaffolded app: npm install", true); }
   catch (e) { check("scaffolded app: npm install", false, String(e.stderr || e.message).slice(0, 400)); }
+  /* Every chain the router API serves: the scaffolded app's swap box takes its quote. A box that lacks a chain's fill router refuses all of them. */
+  try { run("npx", ["vitest", "run", "src/lib/routing.live.test.ts"], app, { capture: true, env: { LIVE: "1" } }); check("scaffolded app: routed quotes accepted on every served chain", true); }
+  catch (e) { check("scaffolded app: routed quotes accepted on every served chain", false, String(e.stdout || "").slice(-1200) + String(e.stderr || e.message).slice(-600)); }
   try { run("npm", ["run", "build"], app, { capture: true }); check("scaffolded app: npm run build", existsSync(join(app, "dist", "index.html"))); }
   catch (e) { check("scaffolded app: npm run build", false, String(e.stdout || "").slice(-800) + String(e.stderr || e.message).slice(-1200)); }
 }
