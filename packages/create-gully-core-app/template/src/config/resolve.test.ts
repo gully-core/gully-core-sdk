@@ -46,7 +46,7 @@ describe("the shipped gullycore.config.ts", () => {
     expect(cfg.fee.bps).toBe(0);
     expect(cfg.routing.api).toBe(GULLYCORE_ROUTING_API);
     expect(cfg.routing.custom).toBe(false);
-    expect(cfg.routing.endpoint).toEqual({ baseUrl: `${GULLYCORE_ROUTING_API}/v1/chains`, fillRouter: GULLYCORE_DEPLOYMENTS[8453].fillRouter });
+    expect(cfg.routing.endpoint).toEqual({ baseUrl: `${GULLYCORE_ROUTING_API}/v1/chains`, fillRouter: GULLYCORE_DEPLOYMENTS[8453].fillRouter, fillRouterV2: GULLYCORE_DEPLOYMENTS[8453].fillRouterV2 });
     expect(cfg.routing.reason).toBeNull();
   });
 
@@ -156,6 +156,13 @@ describe("routed fills (resolveRouting)", () => {
   it("is off on a test network and where the book records no fill router, each with its reason", () => {
     expect(resolveRouting(undefined, { isMainnet: false, fillRouter: FILL }, noFee, []).reason).toMatch(/test network/);
     expect(resolveRouting(undefined, { isMainnet: true, fillRouter: null }, noFee, []).reason).toMatch(/no GullyCoreFillRouter/);
+  });
+
+  it("hands the widget the book's v2 router too, and never beside a full fork's own router", () => {
+    const v2 = "0x3333333333333333333333333333333333333333" as const;
+    expect(resolveRouting(undefined, { ...mainnet, fillRouterV2: v2 }, noFee, []).endpoint).toEqual({ baseUrl: `${GULLYCORE_ROUTING_API}/v1/chains`, fillRouter: FILL, fillRouterV2: v2 });
+    const own = "0x2222222222222222222222222222222222222222" as const;
+    expect(resolveRouting({ api: "gullycore", fillRouter: own }, { ...mainnet, fillRouterV2: v2 }, noFee, []).endpoint).not.toHaveProperty("fillRouterV2");
   });
 
   it("takes a fill-router override only as a full fork's claim, and refuses the zero address", () => {
