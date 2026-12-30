@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 /**
- * The Cairn (Gully Oracle) address book. MAINNET ONLY: Kinetiq Elysium 99901. No testnet feed is exported.
+ * The Cairn address book. MAINNET ONLY: Kinetiq Elysium 99901. No testnet feed is exported.
  *
  * A copy of three gully-ops records kept byte-identical in records/ (test/cairn.test.ts compares this book with them,
  * scripts/sync-check.mjs compares it with https://cairnfeeds.xyz/api/v1/feeds and, when GULLY_OPS_GENERATED is set,
