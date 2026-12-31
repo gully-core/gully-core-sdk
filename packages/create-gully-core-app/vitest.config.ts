@@ -28,10 +28,11 @@ import { defineConfig } from "vitest/config";
  * by a list of the files that happen to work today. A list is how these suites got lost in the
  * first place: a new pure-logic test would be added and silently run nowhere. With the glob open,
  * a new test is picked up automatically and only a genuinely React-dependent one has to be
- * argued for here. Both exclusions are the module under test pulling in the app stack, NOT the
+ * argued for here. The exclusions are the module under test pulling in the app stack, NOT the
  * test doing anything unusual:
  *   * chart.test.ts → chart.ts imports `react` (it exposes a hook)
  *   * tx.test.ts    → tx.ts imports `react` AND `wagmi`
+ *   * routing.test.ts, routing.live.test.ts → `@gullycore/widgets` (React); both run in the scaffold
  * Pulling React and wagmi into a SCAFFOLDER's devDependencies to reach two files would re-earn the
  * objection this comment opens with, and bloat a package whose job is to copy a directory.
  */
@@ -46,7 +47,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     include: ["test/**/*.test.ts", "template/src/config/**/*.test.ts", "template/src/lib/**/*.test.ts"],
-    exclude: ["**/node_modules/**", "template/src/lib/chart.test.ts", "template/src/lib/tx.test.ts"],
+    exclude: ["**/node_modules/**", "template/src/lib/chart.test.ts", "template/src/lib/tx.test.ts", "template/src/lib/routing.test.ts", "template/src/lib/routing.live.test.ts"],
     /* The scaffold suite walks and copies the whole template tree; on a loaded
        machine (or a Windows runner) that outlasts vitest's 5 s default. */
     testTimeout: 60_000,

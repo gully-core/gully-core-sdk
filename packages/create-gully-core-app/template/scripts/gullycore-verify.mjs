@@ -758,7 +758,21 @@ async function verifyRouting(client, config, contracts) {
 
   const bookFill = contracts.fillRouter ?? null;
   const override = raw?.fillRouter ?? null;
-  const fillRouter = override ?? bookFill;
+  /* The API fills through the book's router or its v2, chain by chain; a full fork's own router stands alone. */
+  const accepted = (override !== null ? [override] : [bookFill, contracts.fillRouterV2 ?? null]).filter((a) => a !== null).map((a) => getAddress(a));
+  const url = `${origin}/v1/chains/${config.chain.id}/sources`;
+  let answer = null;
+  let unreachable = null;
+  try {
+    const res = await fetch(url, { headers: { accept: "application/json" } });
+    /* The API wraps every answer in `data`, as the widget's own client expects. */
+    answer = { status: res.status, body: res.ok ? (await res.json())?.data : null };
+  } catch (e) {
+    unreachable = e instanceof Error ? e.message : String(e);
+  }
+  const named = answer?.body?.routers?.fillRouter;
+  const match = typeof named === "string" ? accepted.find((a) => a.toLowerCase() === named.toLowerCase()) : undefined;
+  const fillRouter = match ?? accepted[0] ?? null;
   if (fillRouter === null) {
     warn("fill router", `the SDK address book records no GullyCoreFillRouter on chain ${config.chain.id}; routed fills are off there`);
     return;
@@ -791,29 +805,18 @@ async function verifyRouting(client, config, contracts) {
   }
   if (paused === true) fail("fill router paused", "PAUSED — no routed fill can be executed until its owner unpauses it");
 
-  /* The API's own answer for this chain: served, and naming this fill router. */
-  const url = `${origin}/v1/chains/${config.chain.id}/sources`;
-  try {
-    const res = await fetch(url, { headers: { accept: "application/json" } });
-    if (res.status === 404) {
-      warn("router API", `${url} answers 404: the API does not serve chain ${config.chain.id}; the swap box stays on Gully Core pools`);
-      return;
-    }
-    if (!res.ok) {
-      warn("router API", `${url} answered ${res.status}; the swap box stays on Gully Core pools until it answers`);
-      return;
-    }
-    /* The API wraps every answer in `data`, as the widget's own client expects. */
-    const body = (await res.json())?.data;
-    const named = body?.routers?.fillRouter;
-    if (typeof named !== "string" || getAddress(named) !== getAddress(fillRouter)) {
-      fail("router API", `names fill router ${named ?? "none"}, not ${fillRouter}; the swap box refuses its answers (FILL_ROUTER_MISMATCH)`);
-      return;
-    }
-    const venues = (body?.sources ?? []).filter((v) => v?.enabled === true).map((v) => v.name);
-    pass("router API", `serves chain ${config.chain.id} with the same fill router; venues: ${venues.length === 0 ? "none enabled" : venues.join(", ")}`);
-  } catch (e) {
-    warn("router API", `${url} could not be reached (${e instanceof Error ? e.message : String(e)}); the swap box stays on Gully Core pools until it can`);
+  /* The API's own answer for this chain: served, and naming a fill router the book records. */
+  if (unreachable !== null) {
+    warn("router API", `${url} could not be reached (${unreachable}); the swap box stays on Gully Core pools until it can`);
+  } else if (answer.status === 404) {
+    warn("router API", `${url} answers 404: the API does not serve chain ${config.chain.id}; the swap box stays on Gully Core pools`);
+  } else if (answer.body === null) {
+    warn("router API", `${url} answered ${answer.status}; the swap box stays on Gully Core pools until it answers`);
+  } else if (match === undefined) {
+    fail("router API", `names fill router ${named ?? "none"}, not ${accepted.join(" or ")}; the swap box refuses its answers (FILL_ROUTER_MISMATCH)`);
+  } else {
+    const venues = (answer.body?.sources ?? []).filter((v) => v?.enabled === true).map((v) => v.name);
+    pass("router API", `serves chain ${config.chain.id} through ${match}; venues: ${venues.length === 0 ? "none enabled" : venues.join(", ")}`);
   }
 }
 

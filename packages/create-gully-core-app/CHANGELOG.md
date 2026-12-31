@@ -1,5 +1,12 @@
 # Changelog — `@gullycore/create-app` (was `@gullylabs/create-core-app`)
 
+## 0.6.5 (2026-12-30)
+
+- Routed swaps work in new projects on Base, BNB Chain and Robinhood Chain. The template did not hand the swap box the second fill
+  router, so it refused every routed quote there (`FILL_ROUTER_MISMATCH`) and stayed on Gully Core pools. Projects made with 0.6.4:
+  pass `fillRouterV2` from the SDK address book in `src/config/resolve.ts`.
+- The Fees page and `gullycore:verify` read the fee from the router the API fills through on that chain.
+
 ## 0.6.4 (2026-12-25)
 
 - The templates install `@gullycore/sdk` ^0.7.1 and `@gullycore/widgets` ^0.5.1: routed swaps through RouterHouse's fill router v2 work in new projects.

@@ -78,7 +78,7 @@ function RoutingFees(): ReactElement | null {
                 </dd>
               </dl>
               <p className="state-hint">
-                This fee is the protocol&rsquo;s, charged by Gully Core&rsquo;s fill router on the input of a routed fill; this app does not earn it.
+                This fee is the protocol&rsquo;s, charged by the fill router on the input of a routed fill; this app does not earn it.
                 A routed quote shows it as its own line beside the price impact, never folded into either.
               </p>
             </>

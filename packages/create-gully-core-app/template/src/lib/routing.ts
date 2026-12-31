@@ -54,7 +54,7 @@ export async function routerService(
 export function useRouterService(): AsyncState<RouterService> {
   const cfg = resolveConfig();
   const endpoint = cfg.routing.endpoint;
-  return useAsync(() => routerService(endpoint, cfg.core.chainId), [endpoint?.baseUrl, endpoint?.fillRouter]).state;
+  return useAsync(() => routerService(endpoint, cfg.core.chainId), [endpoint?.baseUrl, endpoint?.fillRouter, endpoint?.fillRouterV2]).state;
 }
 
 /* ---------------------------------------------------------------- the fee --- */
@@ -85,10 +85,24 @@ export interface FillRouterFee {
   readonly pending: { readonly feeBps: number; readonly effectiveAt: number } | null;
 }
 
-/** Reads the routing fee off the fill router the app would accept calldata for, or `null` when there is none. */
+/**
+ * The router the API fills through on this chain: the book's `fillRouter` on some chains, its v2 on others, and their fees
+ * differ. `null` when the API does not serve the chain or names any other contract. Throws on transport failure.
+ */
+export async function namedFillRouter(endpoint: RouterEndpointConfig, chainId: number, get: typeof fetch = fetch): Promise<Address | null> {
+  const res = await get(`${endpoint.baseUrl}/${chainId}/sources`, { headers: { accept: "application/json" } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`the router API answered ${res.status}`);
+  const named = ((await res.json()) as { data?: { routers?: { fillRouter?: unknown } } }).data?.routers?.fillRouter;
+  if (typeof named !== "string") return null;
+  return [endpoint.fillRouter, endpoint.fillRouterV2].find((a) => a?.toLowerCase() === named.toLowerCase()) ?? null;
+}
+
+/** Reads the routing fee off the fill router this chain's fills go through, or `null` when there is none. */
 export async function readFillRouterFee(): Promise<FillRouterFee | null> {
-  const endpoint = resolveConfig().routing.endpoint;
-  const address = endpoint?.fillRouter ?? resolveConfig().contracts.fillRouter ?? null;
+  const cfg = resolveConfig();
+  const endpoint = cfg.routing.endpoint;
+  const address = (endpoint === undefined ? null : await namedFillRouter(endpoint, cfg.core.chainId)) ?? endpoint?.fillRouter ?? cfg.contracts.fillRouterV2 ?? cfg.contracts.fillRouter ?? null;
   if (address === null) return null;
   const client = publicClient();
   const [feeBps, maxFeeBps, pending] = await Promise.all([

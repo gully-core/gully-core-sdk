@@ -70,7 +70,7 @@ export const GULLYCORE_ROUTING_API = "https://app.gullycore.xyz";
  * when they are on.
  */
 export interface ResolvedRouting {
-  readonly endpoint: { readonly baseUrl: string; readonly fillRouter: Address; readonly apiKey?: string } | undefined;
+  readonly endpoint: { readonly baseUrl: string; readonly fillRouter: Address; readonly fillRouterV2?: Address; readonly apiKey?: string } | undefined;
   /** The API origin asked, or `null` when routing is off by config. */
   readonly api: string | null;
   /** `true` when `routing.api` names an origin other than Gully Core's. */
@@ -648,7 +648,7 @@ export function resolveRouter(
  */
 export function resolveRouting(
   raw: RoutingConfig | undefined,
-  chain: { readonly isMainnet: boolean; readonly fillRouter: Address | null },
+  chain: { readonly isMainnet: boolean; readonly fillRouter: Address | null; readonly fillRouterV2?: Address | null },
   fee: { readonly bps: number },
   problems: ConfigProblem[],
 ): ResolvedRouting {
@@ -695,8 +695,10 @@ export function resolveRouting(
     return off("Routed fills are off: the SDK address book records no GullyCoreFillRouter on this chain.", origin, custom, customFillRouter);
   }
   const apiKey = raw?.apiKey?.trim();
+  /* The router API fills through the book's router or its v2, chain by chain; a full fork's own router stands alone. */
+  const v2 = override === null ? (chain.fillRouterV2 ?? null) : null;
   return {
-    endpoint: { baseUrl: `${origin}/v1/chains`, fillRouter: getAddress(fillRouter), ...(apiKey === undefined || apiKey === "" ? {} : { apiKey }) },
+    endpoint: { baseUrl: `${origin}/v1/chains`, fillRouter: getAddress(fillRouter), ...(v2 === null ? {} : { fillRouterV2: getAddress(v2) }), ...(apiKey === undefined || apiKey === "" ? {} : { apiKey }) },
     api: origin,
     custom,
     customFillRouter,
@@ -901,7 +903,7 @@ export function resolveConfig(input: GullyCoreDexConfig = config): ResolvedConfi
 
   const fee = resolveFee(input.fee, problems);
   const routing: ResolvedRouting = deployed
-    ? resolveRouting(input.routing, { isMainnet: core.isMainnet, fillRouter: contracts.fillRouter ?? null }, fee, problems)
+    ? resolveRouting(input.routing, { isMainnet: core.isMainnet, fillRouter: contracts.fillRouter ?? null, fillRouterV2: contracts.fillRouterV2 ?? null }, fee, problems)
     : { endpoint: undefined, api: null, custom: false, customFillRouter: false, reason: "Gully Core is not deployed on the configured chain." };
   const resolved: ResolvedConfig = {
     brand: input.brand,
